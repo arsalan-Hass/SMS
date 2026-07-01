@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DataAccess</RootNamespace>
+    <AssemblyName>DataAccess</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AuthorizeNet">
+      <HintPath>..\ExternalLibrary\AuthorizeNet.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Activities" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Base.cs" />
+    <Compile Include="Class1.cs" />
+    <Compile Include="Module\Account\Account.cs" />
+    <Compile Include="Module\AdmissionInfo\AdmissionInfo.cs" />
+    <Compile Include="Module\AttendanceRecord\AttendanceRecord.cs" />
+    <Compile Include="Module\Cash\Cash.cs" />
+    <Compile Include="Module\Dashboard\Dashboard.cs" />
+    <Compile Include="Module\DisciplineInfo\DisciplineInfo.cs" />
+    <Compile Include="Module\DocumentsInfo\DocumentsInfoRecord.cs" />
+    <Compile Include="Module\Document\DocumentUpload.cs" />
+    <Compile Include="Module\EducationInfo\EducationInfo.cs" />
+    <Compile Include="Module\Employee\Employee.cs" />
+    <Compile Include="Module\IncomeModuleInfo\IncomeModuleInfo.cs" />
+    <Compile Include="Module\ItemRequirementOrder\ItemRequirementOrder.cs" />
+    <Compile Include="Module\Items\Items.cs" />
+    <Compile Include="Module\JournalVoucher\CashDepositAccount.cs" />
+    <Compile Include="Module\JournalVoucher\CashInterAccountTransfer.cs" />
+    <Compile Include="Module\JournalVoucher\CashPaymentAccount.cs" />
+    <Compile Include="Module\JournalVoucher\MonthlySalaryTransfer.cs" />
+    <Compile Include="Module\LedgerAccount\LedgerAccount.cs" />
+    <Compile Include="Module\POS\POS.cs" />
+    <Compile Include="Module\PurchaseOrder\PurchaseOrder.cs" />
+    <Compile Include="Module\RegistrationInfo\RegistrationInfo.cs" />
+    <Compile Include="Module\Reports\Filter.cs" />
+    <Compile Include="Module\Reports\FilterSMS.cs" />
+    <Compile Include="Module\SalaryCreate\SalaryCreate.cs" />
+    <Compile Include="Module\Settings\Asset.cs" />
+    <Compile Include="Module\Settings\ChartOfAccount.cs" />
+    <Compile Include="Module\Settings\Division.cs" />
+    <Compile Include="Module\Settings\Department.cs" />
+    <Compile Include="Module\Settings\EmailTemplate.cs" />
+    <Compile Include="Module\Settings\Ercot.cs" />
+    <Compile Include="Module\Settings\ExpenseHeadTypes.cs" />
+    <Compile Include="Module\Settings\GeneralSetting.cs" />
+    <Compile Include="Module\Settings\InstitutionName.cs" />
+    <Compile Include="Module\Settings\IssuanceItem.cs" />
+    <Compile Include="Module\Settings\ItemSubType.cs" />
+    <Compile Include="Module\Settings\ItemType.cs" />
+    <Compile Include="Module\Settings\JobTitle.cs" />
+    <Compile Include="Module\Settings\MilkSaleConsumption.cs" />
+    <Compile Include="Module\Settings\PaymentLoan.cs" />
+    <Compile Include="Module\Settings\Project.cs" />
+    <Compile Include="Module\Settings\Section.cs" />
+    <Compile Include="Module\Settings\ServicesType.cs" />
+    <Compile Include="Module\Settings\SubStore.cs" />
+    <Compile Include="Module\Settings\TdspHolidays.cs" />
+    <Compile Include="Module\Settings\Unit.cs" />
+    <Compile Include="Module\StudentInfo\StudentInfo.cs" />
+    <Compile Include="Module\Supplier\Supplier.cs" />
+    <Compile Include="Module\VisitorInfo\GuestInfo.cs" />
+    <Compile Include="Module\WorkersInfo\WorkersInfo.cs" />
+    <Compile Include="Module\TeacherInfo\TeacherInfo.cs" />
+    <Compile Include="Module\User\Privilege.cs" />
+    <Compile Include="Module\Settings\Tdsp.cs" />
+    <Compile Include="Module\User\Users.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Settings\Errors.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessObject\BusinessObject.csproj">
+      <Project>{a7b2344c-0073-4f75-ac52-964049a52521}</Project>
+      <Name>BusinessObject</Name>
+    </ProjectReference>
+    <ProjectReference Include="Entity\Entity.csproj">
+      <Project>{b5490eef-3c33-424c-9386-69764bdcf295}</Project>
+      <Name>Entity</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,258 @@
+﻿
+@{
+    var Title = "";
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+
+    var Display = "";
+    var Query = TempData["ViewMode"] == null ? "" : TempData["ViewMode"].ToString();
+
+    if (Query == "1")
+    {
+        Display = "none";
+        Title = ViewBag.Title;
+
+    }
+    else
+    {
+        Display = "inline-block";
+        Title = RHome.POReveivedOrderList;
+    }
+    ViewBag.Title = Title;
+}
+
+@*<h2>@RHome.POPendingListTitle</h2>*@
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@Title</h2></div>
+
+</div>
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass ">
+            <div id="ReceivedOrdergrid"></div>
+        </div>
+        
+        @*<div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>*@
+    </div>
+
+</div>
+
+
+<div id="ConfirmAlertOrder" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomOrderAlert" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Update Quantity Modal *@
+<div id="UpdateQuantity" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12" style=" text-align: center;">
+                        <label>@RHome.POQuantity:</label>
+                        <input type="hidden" id="ItemId" />
+                        <input type="text" id="UpateQuanity" class="form-controll" />
+                        <input type="hidden" id="Update_type" />
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateQuantity();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Update Charges Modal *@
+<div id="UpdateCharges" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row updatequantity">
+                    <div class="col-sm-10">
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right"><label>@RHome.POFare</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" maxlength="10" id="FarePrice" class="form-controll"/>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right "><label>@RHome.POLabor</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" maxlength="10" id="LaborPrice" class="form-controll" />
+
+                            </div>
+                        </div>
+
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right "><label>@RHome.POCommission</label></div>
+                            <div class="col-md-8 position-float-right">
+                            <input type="text" maxlength="10" id="CommissionPrice" class="form-controll" />
+
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right "><label>@RHome.POMiscellaneous</label></div>
+                            <div class="col-md-8 position-float-right">
+                            <input type="text" maxlength="10" id="MiscellaneousPrice" class="form-controll" />
+
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right "><label>@RHome.IssuanceDiscount</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" maxlength="10" id="Discount" class="form-controll"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="updateChargesagainstPONum();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="template">
+        <div class="orders inner-grid"></div>
+    </script>
+
+<script type="text/x-kendo-template" id="template1">
+    <div class="orders1 inner-grid"></div>
+</script>
+
+
+<script type="text/x-kendo-template" id="ReceivedItemTemplate">
+
+    <tr class="pointer table " >
+        <td class="td-urdu-direction" align="center" valign="middle" title="#:Name#">#:Name#</td>
+        <td class="td-urdu-direction" align="center" valign="middle" title="#:ItemWiseComment#">#:ItemWiseComment#</td>
+        <td align="center" valign="middle"  title="#:RequestQuantity#">#:RequestQuantity#</td>
+        <td align="center" valign="middle"  title="#:ApprovedQuantity#">#:ApprovedQuantity#</td>
+        <td align="center" valign="middle" title="#:OldPrice#">#:OldPrice#</td>
+        <td align="center" valign="middle"  title="#:Rate#">#:Rate#</td>
+        <td align="center" valign="middle"  title="#:ItemTotal#">#:ItemTotal#</td>
+       
+
+       
+        <input class="PurchaseDetailId" type="hidden" />
+       
+    </tr>
+
+</script>
+
+<script>
+
+    var POQuantity = '@RHome.POQuantity';
+    var POTotal = '@RHome.POTotal';
+    var PORate = '@RHome.PONewRateAmount';
+    var PORequestNo = '@RHome.PORequestNo';
+    var POItem = '@RHome.POItemTitle';
+    var POOrderDate = '@RHome.POOrderDate';
+    var Action = '@RHome.Action';
+    var POItemName = '@RHome.POItemName';
+    var PORecevied = '@RHome.PORecevied';
+    var POReject = '@RHome.POReject'
+    var POStatusConfirmMsg = '@RHome.POStatusConfirmMsg'
+    var POOrderConfirmMsg = '@RHome.POOrderConfirmMsg'
+    var PORequestedBy = '@RHome.PORequestedBy'
+    var POApprovedBy = '@RHome.POApprovedBy'
+    var POApproveQuantity = '@RHome.POApproveQuantity'
+    var POReceivedBy = '@RHome.POReceivedBy'
+    var POReceivedDate = '@RHome.POReceivedDate'
+    var POPaymentTitle = '@RHome.POPaymentTitle'
+    var POReceiveQuantity = '@RHome.POReceiveQuantity'
+    var POPaymentConfirm = '@RHome.POPaymentConfirm'
+    var PrintTitle = '@RHome.Print'
+    var POOrderNo = '@RHome.POOrderNo'
+    var ViewMode = '@Display';
+    var SupplierTitle = '@RHome.SupplierTitle';
+    var POOLRate = '@RHome.POOldRateAmount';
+    var POReceivedItemTotal = '@RHome.POReceivedItemTotal';
+    var NoRecordFound = '@RHome.NoRecordFound';
+    var ItemWiseDetail = '@RHome.ItemWiseDetail';
+    var DeptTitle = '@RHome.DeptTitle';
+    var SectinName = '@RHome.SectionTitle'
+    var Fare = '@RHome.POFare';
+    var Labor = '@RHome.POLabor';
+    var Commission = '@RHome.POCommission';
+    var Misc = '@RHome.POMiscellaneous'
+    var OrderTotal = '@RHome.POOrderTotal'
+    var TotalDiscount = '@RHome.IssuanceDiscount'
+
+
+
+
+</script>
+<script src="~/Scripts/PuchaseOrder/ReceivedOrderList.js"></script>
+
+
+

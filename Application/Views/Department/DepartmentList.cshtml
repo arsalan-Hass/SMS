@@ -1,0 +1,237 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.DeptList;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.DeptList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/Department/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="FindDepartmentImportDoc(this);" data-priv="true" id="ItemImportFilter" title="@RHome.DataImport"><img src="~/Images/cloud-computing.svg"></span>   
+        <span class="cloudicon1 webprductsicon webprductsiconenroll newiconpromo" onclick="btnDepartmentDocExport_onclick();" data-priv="true" id="ActionButtonExport" title="@RHome.DataExport"><img src="/Images/cloud-computing1.png"></span>
+          @*<span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="@RHome.Delete"><img src="~/Images/close.svg"></span>*@
+        @*<span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="Activate/Deactivate"><img src="~/Images/turn-off.svg" /></span>
+
+            <span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListDepartments"></div>
+        </div>
+        @*<div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>*@
+    </div>
+
+</div>
+
+
+<div id="CustomAlertDepartmentDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomDepartmentAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ItemImport" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-header custommodalheader">
+            Department Import Document
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            @using (Ajax.BeginForm("SaveDepartmentImportDocument", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmDepartmentDocImport", enctype = "multipart/form-data", autocomplete = "off" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 addrep position-float-right">
+                            <div class="col-md-12">
+                                <div class="col-md-12 downloadtext">
+                                    <span class="downloadicon" id="TemplateDownloadButton" onclick="btn_SampleDownload()" title="Template sample download" data-dl="false"><img style="width:30px ; margin-right:15px " src="/Images/download-icon.png"> Download sample template</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 upload position-float-right">
+                                    <label class="col-md-3 control-label  m_top">
+                                        Select file
+                                    </label>
+                                    <input type="file" id="Path" name="PathDepartment" class="notChanged" />
+                                    @*<span style="color: red; display: none;" id="IncorrectionExtension">Incorrect File - only .xls files allowed</span>*@
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="ImportConfirm" type="button" onclick="SaveDepartmentDoc();" class="exportbtn" disabled="disabled">Yes,Import</button>
+                                </div>
+
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="btnCancel" type="button" onclick="ResetImportModal();" data-dismiss="modal" class="modalok">Go Back</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+<div id="ItemExport" class="modal fade" role="dialog">
+    <div class="modal-dialog customermodalmain">
+        <div class="modal-header custommodalheader">
+            Export Department Documents
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="ExAll" class=""><input type="radio" id="exportall" name="radio-group" class="clsRadio"><label for="exportall">Export All Department</label></div>
+                        <div id="ExOnly" class="mar-top10" style="display: none;"><input type="radio" id="exportonly" name="radio-group" class="clsRadio"><label for="exportonly">Only Selected Department</label></div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnYes" type="button" data-dismiss="modal" class="exportbtn" onclick="btnDepartmentDocExport_Callback();">Yes, Export</button></div>
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok">Go Back</button></div>
+                </div>
+            </div>
+        </div>
+    </div>  
+</div>
+
+
+
+@* Unit List Template PopUp *@
+<script type="text/x-kendo-template" id="DepartmentListTemplate">
+
+    @*# var _statusclass = ''; #
+
+        #  if (Status.toLowerCase() == "active" ) {#
+        #_statusclass = "statusactive";#
+        #  } else if (Status.toLowerCase() == "inactive") {#
+        #_statusclass = "statusinactive";#
+        #  } #
+
+        # var src_ = ''; #
+        # var lockspan = 'none'; #
+
+        #  if (IsLocked) {#
+        #  src_ = "../../Images/userlocked.svg";#
+        # lockspan = 'inline-block'; #
+        #  } else {#
+        #   src_ = "";#
+        #  } #*@
+
+
+    <tr class="pointer table" data-id="#:DepartmentId#">
+
+        @*<td align="center" valign="middle" class="withoutstatus">
+            <input type="checkbox" id="#:DepartmentId#" name="radio-group" class="clsAction">
+            <label for="#:DepartmentId#"></label>
+        </td>*@
+
+        <td align="center" valign="middle" data-ItemId="#:DepartmentId#" onclick="DepartClickEvent(this)" title="#:DepartmentCode#">#:DepartmentCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:DepartmentId#" onclick="DepartClickEvent(this)" title="#:Title#">#:Title#</td>
+        <td align="center" valign="middle" data-ItemId="#:DepartmentId#" onclick="DepartClickEvent(this)" title="#:Title#">#:ResponseName#</td>
+        <td align="center" valign="middle" data-ItemId="#:DepartmentId#" onclick="DepartClickEvent(this)" title="#:UserLoginID#">#:UserLoginID#</td>
+        <td valign="middle" onclick="DepartClickEvent(this)" data-ItemId="#:DepartmentId#" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "MM/dd/yyyy")#</td>
+
+        <td class="text-rightuser" style="text-align: center;">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:DepartmentId#" onclick="DepartClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:DepartmentId#" onclick="ConfirmDeleteDepart(this)"><img src="../../Images/close.svg"></span>
+
+            @*<span class="circle-small userlock bg-red webprductsicon webprductsiconenroll" title="Locked" onclick="" style="display:#:lockspan#"><img src="#:src_#"></span>*@
+
+        </td>
+        <input class="clsDepartmentId" type="hidden" value="#:DepartmentId#" />
+
+    </tr>
+
+</script>
+<script>
+    @*// var userid__ = '@Model.UserID';*@
+    @*var LanguageParam = "@LanguageValue.ToString()";*@
+    var Departmentcode = "@RHome.Departmentcode";
+    var unitName = "@RHome.DeptTitle";
+    var unitdesc = "@RHome.Description";
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.DeptDeleteConfirm"
+    var ConfirmDeleteMsg = "@RHome.DeptDeleteConfirm"
+    var Atleastone = "@RHome.OneDept"
+    var updateMsg = "@RHome.DeptUpdateMsg"
+    var UnitDeleteMsg = "@RHome.DeptDeleteMsg"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var ResponseName = '@RHome.DeptResponseName'
+    var NoRecordFound = '@RHome.NoRecordFound'
+
+</script>
+<script src="~/Scripts/Department/DepartmentList.js"></script>

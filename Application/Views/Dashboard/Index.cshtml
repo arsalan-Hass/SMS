@@ -1,0 +1,303 @@
+﻿
+@{
+    ViewBag.Title = RHome.DashboardTitle;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+  
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .Floatings {
+        float: right !important;
+    }
+</style>
+<div class="row ">
+  <div class="container"><div class="position-float-right col-md-12  col-lg-12 col-sm-12 dashboardtitle">        <h2 class="pageheading">@RHome.DashboardTitle</h2></div></div>
+
+</div>
+<div id="divSearchResult"  >
+    <div class="row contentdiv">
+        <div class="container dashboard">
+            <div class="row">
+
+                @*<div class="col-sm-1" hidden><span id="btn_exportpdf" class="cloudicon" title="Export"><img src="~/Images/cloud-computing.svg"></span></div>
+            <div class="col-sm-3 col-lg-2" hidden><select class="selectuser"><option>All Texas Utilities</option>	<option>AEP</option></select></div>
+            <div class="col-sm-3  col-lg-2" hidden> <input type="text" id="filterdate" class="selectuser">	</div>*@
+            </div>
+            <div class="row" id="ChartsDiv" hidden>
+                <header style="display:none;margin-top:20px;"><p> header</p></header>
+                <footer style="display:none"><p> Footer</p></footer>
+                <div class="col-md-6 marbtm25"><div class="graphbox"><div id="container"></div></div></div>
+                <div class="col-md-6 marbtm25"><div class="graphbox" style="page-break-before:always;"> <div id="container2"></div></div></div>
+                <div class="col-md-4 marbtm25"><div class="graphbox"><div id="container3"></div></div></div>
+                <div class="col-md-4 marbtm25">
+                    <div class="graphbox1">
+                        <h2 class="plantableheading">Plans</h2>
+                        <div>
+                            <table class="plandashboardtable">
+                                <thead><tr><th>Name</th><th>Enrolled</th></tr></thead>
+                                <tbody>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                    <tr><td>EDEN1244 </td><td>234</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-4 marbtm25 plantablehidden">
+                    <div class="graphbox">
+                        <div id="container5">
+                            <p>Plans</p>
+                            <table class="table table-bordered" style="width:450px;">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Enrolled</th>
+
+                                </tr>
+                                <tr>
+                                    <td>Alfreds Futterkiste</td>
+                                    <td>1</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Centro Moctezuma</td>
+                                    <td>3</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Ernst Handel</td>
+                                    <td>8</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Island Trading</td>
+                                    <td>6</td>
+
+                                </tr>
+                                <tr>
+                                    <td>Island Trading</td>
+                                    <td>6</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td>Island Trading</td>
+                                    <td>6</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td>Island Trading</td>
+                                    <td>6</td>
+
+                                </tr>
+
+                            </table>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 marbtm25 "><div class="graphbox"><div id="container4"></div></div></div>
+            </div>
+            @*<button class="k-button" id="ExportBtn">Export Grid</button>*@
+            
+            <div id="accordion">
+                <div class="col-md-12">
+                    <div class="row">
+                        @if (@Session["Lang"].ToString() == "ur-PK")
+                        {
+                            <div class="col-md-4 tableprntdiv data-tables Floatings">
+                                <div class="graphbox row">
+                                    <div class="col-sm-12 position-float-right">		<h2 class="dashpageheading">@RHome.TotalStudents</h2></div>
+                                    <div class="@RtlClass col-sm-12 Total">
+                                        <h1 id="TotalAmount" class="totalitemcount">@ViewBag.TotalStudent</h1>
+                                        <div id="Inventorygrid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 tableprntdiv data-tables Floatings">
+                                <div class="graphbox row">
+                                    <div class="col-sm-12 position-float-right">		<h2 class="dashpageheading">@RHome.TotalTeachers</h2></div>
+                                    <div class="@RtlClass col-sm-12 Total">
+                                        <h1 id="TotalAmount" class="totalitemcount">@ViewBag.TotalTeacher</h1>
+                                        <div id="Inventorygrid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 tableprntdiv data-tables Floatings">
+                                <div class="graphbox row">
+                                    <div class="col-sm-12 position-float-right">		<h2 class="dashpageheading">@RHome.TotalWorkers</h2></div>
+                                    <div class="@RtlClass col-sm-12 Total">
+                                        <h1 id="TotalAmount" class="totalitemcount">@ViewBag.TotalWorker</h1>
+                                        <div id="Inventorygrid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-md-4 tableprntdiv data-tables">
+                                <div class="graphbox row">
+                                    <div class="col-sm-12 position-float-right">		<h2 class="dashpageheading">@RHome.TotalStudents</h2></div>
+                                    <div class="@RtlClass col-sm-12 Total">
+                                        <h1 id="TotalAmount" class="totalitemcount">@ViewBag.TotalStudent</h1>
+                                        <div id="Inventorygrid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 tableprntdiv data-tables">
+                                <div class="graphbox row">
+                                    <div class="col-sm-12 position-float-right">		<h2 class="dashpageheading">@RHome.TotalTeachers</h2></div>
+                                    <div class="@RtlClass col-sm-12 Total">
+                                        <h1 id="TotalAmount" class="totalitemcount">@ViewBag.TotalTeacher</h1>
+                                        <div id="Inventorygrid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 tableprntdiv data-tables Floatings">
+                                <div class="graphbox row">
+                                    <div class="col-sm-12 position-float-right">		<h2 class="dashpageheading">@RHome.TotalWorkers</h2></div>
+                                    <div class="@RtlClass col-sm-12 Total">
+                                        <h1 id="TotalAmount" class="totalitemcount">@ViewBag.TotalWorker</h1>
+                                        <div id="Inventorygrid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+
+                    </div>
+
+                </div>
+            </div>
+            
+           
+
+
+        </div>
+    </div>
+</div>
+
+
+<script type="text/x-kendo-template" id="NotReceivedgridTemplate">
+    
+    # var Onclickevent = ''; #
+
+    #  if (OrderStatus == "Approval Pending") {#
+    #   Onclickevent = "OrderClickEvent(this)";#
+    #  }#
+    @*else if (Status.toLowerCase() == "inactive" || Status == "ان ایکٹو") {#
+    #   Onclickevent = "statusinactive";#
+    #  } #*@
+
+    <tr class="pointer table" style="cursor: pointer">
+
+        <td class="td-urdu-direction" align="center" valign="middle"  data-ItemId="#:MergeOrderID #" data-Status="#:OrderStatus#" onclick="OrderClickEvent(this)" title="#:MergeOrderID#">#:MergeOrderID#</td>
+        @*<td align="center" valign="middle" data-ItemId="#:PurchaseOrderMasterID #" title="#:Name#">#:Name#</td>*@
+        <td align="center" valign="middle"  data-ItemId="#:MergeOrderID #" data-Status="#:OrderStatus#"  onclick="OrderClickEvent(this)" title="#:OrderStatus#">#:OrderStatus#</td>
+        <td valign="middle"  data-ItemId="#:MergeOrderID #" data-Status="#:OrderStatus#" onclick="OrderClickEvent(this)"  title="#:ModifiedDate#">#:kendo.toString(kendo.parseDate(ModifiedDate), "MM/dd/yyyy")#</td>
+        <td align="center"  data-ItemId="#:MergeOrderID #" data-Status="#:OrderStatus#" onclick="OrderClickEvent(this)" valign="middle"  title="#:Total#">#:Total#</td>
+        <input class="PurchaseDetailId" type="hidden" />
+
+
+    </tr>
+
+</script>
+
+
+<script type="text/x-kendo-template" id="TopIssuanceTemplate">
+    
+    <tr class="pointer table" data-id="#:ItemIssuanceID #">
+        <td class="td-urdu-direction" style="display:none" align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:ItemIssuanceID#">#:ItemIssuanceID#</td>
+        <td class="td-urdu-direction" align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" onclick="TopIssuanceClickEvent(this)" title="#:RequestNumber#">#:RequestNumber#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" onclick="TopIssuanceClickEvent(this)" title="#:ItemName_en#">#:ItemName_en#</td>
+    <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" onclick="TopIssuanceClickEvent(this)" title="#:Quantity#">#:Quantity#</td>
+        <td valign="middle" data-ItemId="#:ItemIssuanceID#" onclick="TopIssuanceClickEvent(this)" title="#:Department#">#if(Department != null){# #: Department # #}else{# #: 'N/A' # #}#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" onclick="TopIssuanceClickEvent(this)" title="#:Amount#">#:Amount#</td>
+        <input class="PurchaseDetailId" type="hidden" value="#:ItemIssuanceID #" />
+
+
+    </tr>
+
+</script>
+
+<script type="text/x-kendo-template" id="LastReceiptTemplate">
+    <tr class="pointer table" style="cursor: pointer">
+        
+        <td class="td-urdu-direction" align="center" valign="middle" data-ItemId="#:MergeOrderID#" data-Status="#:OrderStatus#" onclick="lastDayReceiptClickEvent(this)" title="#:MergeOrderID#">#:MergeOrderID#</td>
+       
+    @*<td align="center" valign="middle" data-ItemId="#:PurchaseOrderMasterID #" title="#:UserLoginID#">#:UserLoginID#</td>*@
+        <td valign="middle" data-ItemId="#:MergeOrderID#" data-Status="#:OrderStatus#" onclick="lastDayReceiptClickEvent(this)" title="#:ModifiedDate#">#:kendo.toString(kendo.parseDate(ModifiedDate), "MM/dd/yyyy")#</td>
+        <td align="center" valign="middle" data-ItemId="#:MergeOrderID#" data-Status="#:OrderStatus#" onclick="lastDayReceiptClickEvent(this)" title="#:TotalQuantity#">#:TotalQuantity#</td>
+         <td align="center" valign="middle" data-ItemId="#:MergeOrderID#" data-Status="#:OrderStatus#" onclick="lastDayReceiptClickEvent(this)" title="#:Total#">#:Total#</td>
+        <input class="PurchaseDetailId" type="hidden"  />
+
+
+    </tr>
+
+</script>
+<script src="https://kendo.cdn.telerik.com/2017.3.913/js/pako_deflate.min.js"></script>
+
+    <script>
+        var POQuantity = '@RHome.POQuantity';
+        var POTotal = '@RHome.POTotal';
+        var PORate = '@RHome.PORate';
+        var PORequestNo = '@RHome.PORequestNo';
+        var POItem = '@RHome.POItemTitle';
+        var POOrderDate = '@RHome.POOrderDate';
+        var Action = '@RHome.Action';
+        var POItemName = '@RHome.POItemName';
+        var PORecevied = '@RHome.PORecevied';
+        var POReject = '@RHome.POReject'
+        var POStatusConfirmMsg = '@RHome.POStatusConfirmMsg'
+        var POOrderConfirmMsg = '@RHome.POOrderConfirmMsg'
+        var PORequestedBy = '@RHome.PORequestedBy'
+        var POApprovedBy = '@RHome.POApprovedBy'
+        var POApproveQuantity = '@RHome.POApproveQuantity'
+        var POReceiveQuantity = '@RHome.POReceiveQuantity'
+        var POReceivedOrderMsg = '@RHome.POReceivedOrderMsg'
+        var POReceivedOrderItemMsg = '@RHome.POReceivedOrderItemMsg'
+        var POOrderItemPendingMsg = '@RHome.POOrderItemPendingMsg'
+        var Quanity = '@RHome.Quanity'
+        var PrintTitle = '@RHome.Print'
+        var DeptTitle = '@RHome.DeptTitle'
+        var ItemName = '@RHome.ItemName'
+        var OrderStatus = '@RHome.Status'
+        var NoRecordFound = '@RHome.NoRecordFound'
+
+        var Pagetype = ''
+        
+        if('@Session["Lang"].ToString()' == "ur-PK")
+        {
+            Pagetype = 'ItemName_ur'
+        }
+        else
+        {
+            Pagetype = 'ItemName_en'
+        }
+    </script>
+
+<script src="https://kendo.cdn.telerik.com/2017.3.913/js/pako_deflate.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/Dashboard/Dashboard.js"></script>
+
+
+

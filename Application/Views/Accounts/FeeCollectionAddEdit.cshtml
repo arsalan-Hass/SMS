@@ -1,0 +1,370 @@
+﻿@model BusinessObject.Module.Account.FeeCollection
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.AddFeeCollection;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("FeeCollectionAddEdit", "Account", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveFeeCollection", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.FeeCollections.FeeCollectID)
+        @Html.HiddenFor(model => Model.FeeCollections.Acc_Trans_ID)
+
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left  rtl-float">
+                    <span id="CustomSignatures_Btn" style="display:none">
+                        <a href="#/" onclick="CustomSignatures()" data-priv="true" title="@RHome.Signature"> <span class="Signatureicon webprductsiconenroll webprductsicon"><img src="~/Images/signature.png"></span></a>
+                    </span> <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveFeeCollection()" data-priv="true" id="FeeCollectionDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">                   
+                    <div class="row">
+                       
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{var selectList2 = new SelectList(new List<SelectListItem>
+                                { new SelectListItem { Text = @RHome.Cash, Value = @RHome.Cash }, new SelectListItem { Text = RHome.Cheque, Value =  RHome.Cheque }, new SelectListItem { Text = RHome.POS2, Value = RHome.POS2 }, }, "Value", "Text");}
+                                @Html.DropDownListFor(model => Model.FeeCollections.CollectType, selectList2, "--Select--", new { data_required = "true", @id = "CollectType", @class = "input__field input__field--yoshiko selectuser3 addselect  kendo-dropdown-custom notChangedR DDRequired", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.PaymentInstrument*" style="margin-top: -10px;"></span>
+                            </span>
+                        </div>
+                        <div id="div_ChequeDate" style="display:none" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.ChequeDate, new { data_required = "true", @id = "ChequeDate", @class = "input__field input__field--yoshiko notChanged datepicker2", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ChequeDate">@RHome.ChequeDate</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right" id="Div_CardChequeNo" style="display:none">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.CollectionCode, new { data_required = "true", @id = "CollectionCode", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span id="changename" class="input__label-content input__label-content--yoshiko" data-content="@RHome.Cheque/@RHome.Slip* #">@RHome.Cheque/@RHome.Slip* #</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.FeeCollect_Code, new { data_required = "false", @id = "FeeCollectionCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.CreatedAt, new { data_required = "true", @id = "FeeCollect_Date", @class = "input__field input__field--yoshiko notChanged datepicker", @Value = @DateTime.Now.ToString("dd/MM/yyyy h:mm tt") })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.FeeCollections.CurrencyID, new SelectList(Model.Currency, "CurrencyID", "CurrencyCode", 166), new { @id = "CurrencyID", @class = "input__field input__field--yoshiko selectuser3 addselect  kendo-dropdown-custom DDRequired notChangedR", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Currency"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div id="div_ChequeDataAccount" style="display:none" class="row">
+
+                        <div id="div_NIC1" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.AccountNumber, new { data_required = "true", @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged disablefield", onkeypress = "return DigitsOnly(event)", @maxlength = 10, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber*">@RHome.AcctNumber*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.AccountTitle, new { @id = "AccountTitle", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 20, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.Balance, new { @id = "AccountBalance", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AccountBalance">@RHome.AccountBalance</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.StudCode, new { data_required = "true", @id = "StudCode", @class = "input__field input__field--yoshiko notChanged FCapital", @onblur = "return checkStudCode(this.value);", @maxlength = 7, onkeyup = "FetchStudentCode(this.value);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StudentCode*">@RHome.StudentCode*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-2 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.StudName, new { @id = "StudName", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 50, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StuName">@RHome.StuName</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-2 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FatherName, new { @id = "FatherName", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 50, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.FatherName">@RHome.FatherName</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div style="display:none" class="col-md-2 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.Gender, new { @id = "Gender", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 50, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StuName">@RHome.StuName</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-2 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.StudClass, new { @id = "StudClass", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StudentClass">@RHome.StudentClass</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-2 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.AdmissionDate, new { @id = "AdmissionDate", @class = "input__field input__field--yoshiko notChanged datepicker disablefield", @maxlength = 10, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="DOB">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AdmissionDate*">@RHome.AdmissionDate*</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{ var selectList4 = new SelectList(new List<SelectListItem>
+                                { new SelectListItem { Text = @RHome.Field, Value = @RHome.Field }, new SelectListItem { Text = @RHome.Straight, Value = @RHome.Straight },  new SelectListItem { Text = @RHome.TurkishDomain, Value = @RHome.TurkishDomain }, }, "Value", "Text", @RHome.Straight);}
+                                @Html.DropDownListFor(model => Model.FeeCollections.FeeHead, selectList4, "--Select--", new { data_required = "true", @id = "FeeHead", @class = "input__field input__field--yoshiko selectuser3 addselect  kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.FeeType*"></span>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{ var selectList3 = new SelectList(new List<SelectListItem>
+                                { new SelectListItem { Text = @RHome.Admission, Value =  @RHome.Admission}, new SelectListItem { Text = @RHome.Monthly, Value = @RHome.Monthly },new SelectListItem { Text = @RHome.Security, Value =  @RHome.Security },new SelectListItem { Text = @RHome.Fine, Value =@RHome.Fine },new SelectListItem { Text = @RHome.POMiscellaneous, Value = @RHome.POMiscellaneous }, }, "Value", "Text", @RHome.Monthly);}
+                                @Html.DropDownListFor(model => Model.FeeCollections.FeeType, selectList3, "--Select--", new { data_required = "true", @id = "FeeType", @class = "input__field input__field--yoshiko selectuser3  notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Fee*"></span>
+                            </span>
+                        </div>
+                        <div id="div_DateStart" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.FeeFromDate, new { data_required = "true", @id = "FeeFromDate", @class = "input__field input__field--yoshiko notChanged datepicker ", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StartMonth">@RHome.StartMonth</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.FreeToDate, new { data_required = "true", @id = "FreeToDate", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.EndMonth">@RHome.EndMonth</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.Amount, new { data_required = "true", @id = "Amount", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount*">@RHome.Amount*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.FeeCollections.Remarks, new { data_required = "false", @id = "Remarks", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 150 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Notes*">@RHome.Notes*</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>                  
+                </div>
+            </div>
+        </div>
+                                    }
+</div>
+
+<div id="CustomAlertFeeCollectionDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomFeeCollectionAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="CustomSignatures2" class="modal fade" role="dialog">
+    <div class="modal-dialog2">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="divAlertMessageSignature" style="text-align: center;font-size: large;"></div>
+                        <div class="row" id="divAlertSignature2">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-1" class="signature-pad" width=100 height=100></canvas>
+                                        <div id="divsignature-pad-1" class="signature-pad" width="100" height="100" style="display:none"><img src="" /></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-2" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-2" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-3" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-3" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-4" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-4" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOkSignature" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var FeeCollectionID = ""; var FeeCollectionType = ""; var AccountNumber = "";}
+@if (Model.FeeCollections != null) { FeeCollectionID = Model.FeeCollections.FeeCollectID.ToString(); AccountNumber = Model.FeeCollections.AccountNumber; }
+
+<script>
+    var AccountNumber_ = '@AccountNumber';
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var createdby = '@RHome.UploadedBy'
+    var Culture = '@Culture';
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var DocDate = '@RHome.UploadedDate'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var FeeCollectionCode_ = '@FeeCollectionType';
+    var FeeCollectionID_ = '@FeeCollectionID';
+    var InvalidCode = '@RHome.InvalidCode';
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var Required = '@RHome.Required';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var MsgRightAccount_ = '@RHome.MsgRightAccount'
+    var CodeNumber_ = '@RHome.CardNo'
+    var CodeNumber_ = '@RHome.Code'
+    var PageType_ = '@ViewBag.Page';
+    var MsgChequeVerified_ = '@RHome.MsgChequeVerified';
+    var MsgChequeVerifiedNot_ = '@RHome.MsgChequeVerifiedNot';
+
+    var Cash_ = '@RHome.Cash';
+    var POS_ = '@RHome.POS2';
+    var Cheque_ = '@RHome.Cheque';
+    var MsgAccountExitsNot_ = '@RHome.MsgRightAccount'
+    var AccountTitle_ = "@RHome.AcctTitle";
+</script>
+
+<script src="~/Scripts/Accounts/FeeCollectionAddEdit.js"></script>
+<script src="~/Content/AdminPortalTheme/assets/js/signature_pad.min.js"></script>

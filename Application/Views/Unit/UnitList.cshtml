@@ -1,0 +1,160 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.UnitList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.UnitList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/Unit/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+       @* <span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="Delete"><img src="~/Images/close.svg"></span>*@    
+    @*<span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="Activate/Deactivate"><img src="~/Images/turn-off.svg" /></span>
+            
+            <span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListUnits"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+<div id="CustomAlertUnitDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomUnitAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* Unit List Template PopUp *@
+<script type="text/x-kendo-template" id="UnitListTemplate">
+
+    @*# var _statusclass = ''; #
+
+        #  if (Status.toLowerCase() == "active" ) {#
+        #_statusclass = "statusactive";#
+        #  } else if (Status.toLowerCase() == "inactive") {#
+        #_statusclass = "statusinactive";#
+        #  } #
+
+        # var src_ = ''; #
+        # var lockspan = 'none'; #
+
+        #  if (IsLocked) {#
+        #  src_ = "../../Images/userlocked.svg";#
+        # lockspan = 'inline-block'; #
+        #  } else {#
+        #   src_ = "";#
+        #  } #*@
+
+
+    <tr class="pointer table" data-id="#:UnitId#">
+
+        @*<td align="center" valign="middle" class="withoutstatus">
+            <input type="checkbox" id="#:UnitId#" name="radio-group" class="clsAction">
+            <label for="#:UnitId#"></label>
+        </td>*@
+    
+        
+        <td align="center" valign="middle" data-ItemId="#:UnitId#" onclick="UnitClickEvent(this)" title="#:UnitCode#">#:UnitCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:UnitId#" onclick="UnitClickEvent(this)" title="#:Title#">#:Title#</td>
+        <td align="center" valign="middle" data-ItemId="#:UnitId#" onclick="UnitClickEvent(this)" title="#:UserLoginID#">#:UserLoginID#</td>
+        <td valign="middle" onclick="ItemClickEvent(this)" data-ItemId="#:UnitId#" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "MM/dd/yyyy")#</td>
+        
+        <td class="text-rightuser" style="text-align: center;">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:UnitId#" onclick="UnitClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:UnitId#" onclick="ConfirmDeleteUnit(this)"><img src="../../Images/close.svg"></span>
+
+            @*<span class="circle-small userlock bg-red webprductsicon webprductsiconenroll" title="Locked" onclick="" style="display:#:lockspan#"><img src="#:src_#"></span>*@
+
+        </td>
+        <input class="clsUnitID" type="hidden" value="#:UnitId#" />
+
+    </tr>
+
+</script>
+<script>
+    @*// var userid__ = '@Model.UserID';*@
+    @*var LanguageParam = "@LanguageValue.ToString()";*@
+    var unitcode = "@RHome.UnitCode";
+    var unitName = "@RHome.UnitTitle";
+    var unitdesc = "@RHome.Description";
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.UnitDeleteConfirm"
+    var ConfirmDeleteMsg = "@RHome.UnitDeleteConfirm"
+    var Atleastone = "@RHome.OneUnit"
+    var updateMsg = "@RHome.SupplierUpdateMsg"
+    var UnitDeleteMsg = "@RHome.UnitDeleteMsg"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var NoRecordFound = '@RHome.NoRecordFound';
+
+
+</script>
+<script src="~/Scripts/Unit/UnitList.js"></script>

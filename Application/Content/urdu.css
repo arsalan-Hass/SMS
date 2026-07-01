@@ -1,0 +1,540 @@
+@font-face {
+    font-family: 'Tagesschrift';
+    src: url('../fonts/Jameel_Noori_Nastaleeq.ttf');
+}
+
+body {
+    font-family: 'Tagesschrift';
+}
+
+@font-face {
+    font-family: 'Tagesschrift';
+    src: url('tagesschrift.ttf');
+}
+
+.k-pager-wrap.k-grid-pager.k-widget.k-floatwrap {
+    direction: ltr;
+}
+
+    .k-pager-wrap.k-grid-pager.k-widget.k-floatwrap > a, .k-pager-wrap.k-grid-pager.k-widget.k-floatwrap > ul {
+        float: none;
+    }
+
+        .k-pager-wrap.k-grid-pager.k-widget.k-floatwrap > a.k-link.k-pager-nav {
+            transform: rotate(180deg);
+        }
+
+.k-pager-numbers > li {
+    float: left !important;
+}
+
+.position-float-right {
+    float: right;
+    text-align: right;
+}
+
+    .position-float-right .inactivecheck {
+        float: right;
+    }
+
+.position-float-left {
+    float: left !important;
+    text-align: left;
+}
+
+.input__label-content--yoshiko {
+    text-align: right;
+}
+
+.input__label--yoshiko {
+    left: 0px;
+}
+
+#divpass_ input {
+    width: 100%;
+}
+
+.input select {
+    direction: rtl;
+    background-position: 5% !important;
+}
+
+input + label span {
+    direction: rtl;
+    text-align: right;
+    float: right;
+    background-position: 5% !important;
+}
+
+input, textarea {
+    text-align: right;
+    /*direction: rtl;*/
+}
+
+.pageheading {
+    float: right;
+    text-align: right;
+}
+
+span.input__span_eye {
+    right: auto !important;
+    left: 0;
+    border-left: 0 !important;
+    border-right: 1px solid #c5c5c5 !important;
+}
+
+.mm-menu.mm-offcanvas.mm-opened {
+    display: block !important;
+    left: auto !important;
+}
+
+html.mm-opening .mm-menu.mm-opened ~ .mm-slideout {
+    transform: translate3d(-250px,0,0);
+}
+
+.searchfield {
+    background-position: 5%;
+}
+
+.mm-listview li {
+    text-align: right;
+}
+
+.mm-listview .textcenter.userimg {
+    text-align: center;
+}
+
+.mm-next:after {
+    right: auto;
+    transform: rotate(-45deg);
+}
+
+.k-rtl .k-filtercell > .k-operator-hidden, .k-rtl .k-filtercell > span {
+    padding: 0px !important;
+}
+
+.k-rtl .k-filter-row th:first-child, .k-rtl .k-grid tbody td:first-child, .k-rtl .k-grid tfoot td:first-child, .k-rtl .k-grid-header .k-header:first-child {
+    border-left-width: 0px !important;
+}
+
+.k-grid-header th.k-header > .k-link, .k-grid td {
+    text-align: right !important;
+}
+
+.top-links > ul > li, .login-lang {
+    float: left !important;
+}
+
+li.welcome {
+    text-align: left !important;
+}
+
+.hamburger {
+    padding: 35px 0 15px 5px;
+}
+
+.k-combobox .k-select, .k-numeric-wrap .k-select, .k-picker-wrap .k-select {
+    border-width: 0 1px 0 0px !important;
+}
+
+.k-dropdown-wrap .k-select, .k-numeric-wrap .k-select, .k-picker-wrap .k-select {
+    right: auto;
+    left: 0px;
+}
+
+.upload input {
+    direction: ltr !important;
+}
+
+#DivListDocument .table-header-cell-left .k-link, #DivListDocument .k-grid-header .k-header > .k-link {
+    text-align: right !important;
+}
+
+.selectlbldate + span > small {
+    position: absolute;
+    top: 53px;
+    right: 15px;
+}
+
+.input__label-content--yoshiko::after {
+    left: 10px !important;
+}
+
+.selectlbldate::after {
+    left: 0px !important;
+}
+
+[type="checkbox"]:checked + label::before, [type="checkbox"]:not(:checked) + label::before {
+    left: auto;
+    right: 0px;
+}
+
+[type="checkbox"]:checked + label::after, [type="checkbox"]:checked + label::after, [type="checkbox"]:not(:checked) + label::after {
+    left: auto;
+    right: 5px;
+}
+
+[type="checkbox"]:checked + label, [type="checkbox"]:not(:checked) + label {
+    padding-right: 38px;
+    padding-left: 0px !important;
+}
+
+#DivListUsers td:nth-child(1), #companiesGrid td:nth-child(1), #brokersGrid td:nth-child(1) {
+    text-align: right !important;
+}
+
+.language-selector select {
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+li.top-logout {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.td-urdu-direction {
+    direction: ltr;
+}
+
+.k-icon.k-i-expand:before {
+    transform: translateX(0%) translateY(0%) rotate(-55deg);
+}
+
+a.k-icon.k-i-collapse:before {
+    transform: translateX(0%) translateY(0%) rotate(95deg) !important;
+}
+
+.showitemdetail2 {
+    position: absolute;
+    z-index: 1;
+    right: auto;
+    left: 0;
+    top: -3px;
+}
+
+.innergrid-action-btn > span {
+    float: right;
+}
+
+.mergeandapp {
+    float: left !important;
+}
+
+.mm-listview > li.mm-vertical.mm-opened > .mm-next:after, .mm-vertical .mm-listview > li.mm-opened > .mm-next:after {
+    right: auto;
+}
+
+.calendersearchdiv {
+    margin-left: 18px;
+    margin-right: 0px;
+}
+
+.filterbutton .closeicon img {
+    padding: 3px;
+    margin-top: 6px;
+    margin-right: 4px;
+}
+
+.filterbutton .closeicon {
+    margin-left: 7px;
+}
+
+.calendersearchdiv input {
+    padding-right: 5px !important;
+}
+
+.updatequantity label {
+    padding-top: 9px;
+    padding-right: 55px;
+    padding-left: 0px;
+}
+
+.miqdar {
+    text-align: center;
+    width: 60%;
+    margin: 0 auto;
+    display: block;
+    float: none;
+}
+
+    .miqdar label {
+        padding-top: 9px;
+    }
+
+.wasoliradiodiv [type="radio"]:checked + label:before, .wasoliradiodiv [type="radio"]:not(:checked) + label:before {
+    left: auto;
+    right: 0;
+}
+
+.wasoliradiodiv [type="radio"]:checked + label, .wasoliradiodiv [type="radio"]:not(:checked) + label {
+    padding-left: 0;
+    padding-right: 35px;
+}
+
+    .wasoliradiodiv [type="radio"]:checked + label:after, .wasoliradiodiv [type="radio"]:checked + label::after, .wasoliradiodiv [type="radio"]:not(:checked) + label::after {
+        left: auto;
+        right: 5px;
+    }
+
+.wasoliradiodivaffairs [type="radio"]:checked + label:before, .wasoliradiodivaffairs [type="radio"]:not(:checked) + label:before {
+    left: auto;
+    right: 0;
+}
+
+.wasoliradiodivaffairs [type="radio"]:checked + label, .wasoliradiodivaffairs [type="radio"]:not(:checked) + label {
+    padding-left: 0;
+    padding-right: 35px;
+}
+
+    .wasoliradiodivaffairs [type="radio"]:checked + label:after, .wasoliradiodivaffairs [type="radio"]:checked + label::after, .wasoliradiodivaffairs [type="radio"]:not(:checked) + label::after {
+        left: auto;
+        right: 5px;
+    }
+.downloadicon {
+    cursor: pointer;
+    display: table-footer-group;
+}
+
+.m_top {
+    text-align: left;
+    width: auto;
+}
+
+.deptright {
+    float: right !important;
+}
+
+.table-editable {
+    position: relative;
+    direction: rtl;
+    text-align: left;
+}
+
+    .table-editable .glyphicon {
+        font-size: 20px;
+    }
+
+.table-remove {
+    color: #700;
+    cursor: pointer;
+}
+
+    .table-remove:hover {
+        color: #f00;
+    }
+
+.table-up,
+.table-down {
+    color: #007;
+    cursor: pointer;
+}
+
+    .table-up:hover,
+    .table-down:hover {
+        color: #00f;
+    }
+
+.table-add {
+    color: #070;
+    cursor: pointer;
+    position: absolute;
+    top: 8px;
+    left: 0;
+}
+
+    .table-add:hover {
+        color: #0b0;
+    }
+
+.buttom-line {
+    outline: 0;
+    border-width: 0 0 2px;
+    float: right !important;
+}
+
+.buttom-line-left {
+    outline: 0;
+    border-width: 0 0 2px;
+    float: left !important;
+}
+
+.nav-rtl {
+    padding-left: 40px;
+    padding-right: 0px;
+}
+
+    .nav-rtl li {
+        float: right;
+    }
+
+.table {
+    direction: rtl !important;
+}
+
+.add-record {
+    direction: rtl;
+    float: left !important;
+}
+
+.add-record2 {
+    direction: rtl;
+    float: left !important;
+}
+
+.add-record3 {
+    direction: rtl;
+    float: left !important;
+}
+
+.add-ActivitiecRIMSCU {
+    direction: rtl;
+    float: left !important;
+}
+
+.add-NameDiseaseIllnesses {
+    direction: rtl;
+    float: left !important;
+}
+
+.rtl-float {
+    direction: rtl;
+    float: left !important;
+}
+
+.text-align-ur {
+    text-align: right !important;
+}
+
+.font-size-30px {
+    font-size: 30px;
+}
+
+.font-size-20px {
+    font-size: 20px;
+}
+
+.nav-font-size {
+    font-size: 24px;
+}
+
+.checkboxincreasesize input[type=checkbox] {
+    transform: scale(2);
+    -ms-transform: scale(2);
+    -webkit-transform: scale(2);
+    padding: 10px;
+}
+
+.row.margintopinminus {
+    margin-top: -180px;
+}
+
+.row.validationerror {
+    margin-top: -100px;
+}
+
+.row.margintopincrease {
+    margin-top: 50px;
+}
+
+.leftheading {
+    margin-left: 25px;
+    text-align: left;
+}
+
+.padding0 {
+    padding-right: 0px;
+}
+
+.col-md-4.displayflex {
+    align-items: center;
+    display: grid;
+    justify-content: center;
+    margin-top: -25px;
+    margin-left: 0px;
+    float: left !important;
+}
+
+    .col-md-4.displayflex h4 {
+        text-align: center;
+        padding-left: 60px;
+    }
+
+    .col-md-4.displayflex h2 {
+        text-align: center;
+        margin-left: 35px;
+    }
+
+.widthheight150 {
+    width: 250px !important;
+    height: 220px !important;
+}
+
+    .widthheight150.file-over {
+        margin-top: 0;
+    }
+
+.widthheight170 {
+    width: 170px !important;
+    height: 170px !important;
+}
+
+    .widthheight170.file-over {
+        margin-top: 0;
+    }
+
+.col-md-4.floatright {
+    float: left;
+}
+
+.messageicon.iconcsschange.newmsgicon {
+    display: inline-block;
+    text-align: center;
+    border-radius: 50%;
+    width: 29px;
+    height: 29px;
+    margin-left: 3px;
+    cursor: pointer;
+    padding: 5px;
+    padding-top: 0px;
+}
+
+    .messageicon.iconcsschange.newmsgicon img {
+        width: 20px;
+        height: 20px;
+        margin-top: 0px;
+        margin-left: 0px;
+    }
+
+.marginleft50px {
+    margin-left: 60px;
+}
+
+.input__label--yoshiko2 {
+    display: block;
+    width: 100%;
+    text-align: left;
+    position: absolute;
+    bottom: 100%;
+    padding-top: 10px;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-transform: translate3d(0, 36px, 0);
+    transform: translate3d(0, 36px, 0);
+    -webkit-transition: -webkit-transform 0.30s;
+    transition: transform 0.30s;
+    transition-timing-function: ease;
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out;
+}
+
+.widthheightStd250 {
+    width: 390px !important;
+    height: 290px !important;
+    margin-top: -50px !important;
+    margin-right: 85px;
+}

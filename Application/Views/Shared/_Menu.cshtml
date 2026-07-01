@@ -1,0 +1,207 @@
+﻿@{
+    //var value = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    List<Entity.GetMenuByPrivilages_Result> Model = (List<Entity.GetMenuByPrivilages_Result>)Session[REPPortal.Properties.Resources.AdminPrivilages];
+
+    Entity.User user_ = (Entity.User)Session[REPPortal.Properties.Resources.AdminSessionUsers];
+
+    string pictureUrl = user_.ProfilePictureURL;
+    Layout = null;
+    var Parents =  (List<Entity.GetMenuByPrivilages_Result>) Session[REPPortal.Properties.Resources.AdminPrivParents];
+
+}
+
+
+<div class="col-sm-1 position-float-right">
+    <nav id="menu" style="display:none;">
+       @* <span class="logout" id="SecondLogin"><a class="hvr-outline-in" href="/Base/LogoutBase" >@RHome.Logout</a></span>*@
+
+     
+
+        <ul>
+
+
+            @if (pictureUrl.IsEmpty())
+            {
+                
+                <li class="textcenter userimg" id="0" href="#" onclick="mainMenu_Click(0);"><img class="width100per" id="ProfileImage" src="~/Files/ProfilePicture/default.jpg" onerror="this.onerror = ''; this.src = '~/Files/ProfilePicture/default.jpg'; return true;" /></li>
+            }
+            else
+            {
+                <li class="textcenter userimg">
+                    <img class="width100per " id="ProfileImage" src="@Url.Content(string.Format(pictureUrl))">
+                </li>
+            }
+
+
+
+
+            @{
+
+                if (Session["Lang"].ToString() == "ur-PK")
+                {
+                    foreach (var item in Parents)
+                    {
+
+                        var Childrens0 = Model.Where(m => m.UMenuTitle == item.UMenuTitle && m.MenuType == 0);
+
+                        if (Childrens0.Count() != 0)
+                        {
+                            foreach (var itemchild_0 in Childrens0)
+                            {
+                                if (itemchild_0.UTitle != "پروفائل")
+                                {
+                                <li> <a href='~/@itemchild_0.TargetLink' title="@itemchild_0.UTitle"> @itemchild_0.UTitle </a> </li>
+                                }
+                            }
+
+                        }
+
+                        var Childrens = Model.Where(m => m.UMenuTitle == item.UMenuTitle && m.MenuType == 1);
+
+                        if (Childrens.Count() == 0)
+                        {
+                            @*<li><span>@item.MenuTitle</span></li>*@
+                        }
+                        else
+                        {
+                            <li>
+                                <span title="@item.UMenuTitle">@item.UMenuTitle</span>
+                                @if (Childrens.Count() > 0)
+                                {
+                                    <ul>
+                                        @foreach (var itemchild in Childrens)
+                                        {
+                                            if (itemchild.DetailID == 8)
+                                            { }
+                                            var Childrens2 = Model.Where(m => m.MenuRef == itemchild.DetailID && m.MenuType == 2);
+
+                                            if (Childrens2.Count() == 0)
+                                            {
+                                                if (itemchild.UTitle != "اشیاء  وصول کریں")
+                                                {
+                                                <li> <a href='~/@itemchild.TargetLink' title="@itemchild.UTitle" class="@(Request.FilePath.Contains(itemchild.TargetLink) ? "active" : "") "> @itemchild.UTitle </a> </li>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <li>
+                                                    <span title="@itemchild.UTitle">@itemchild.UTitle</span>
+                                                    <ul>
+                                                        @foreach (var itemchild2 in Childrens2)
+                                                        {
+                                                            <li>
+                                                                <a href='~/@itemchild2.TargetLink' title="@itemchild2.UTitle" class="@(Request.FilePath.Substring(1) == itemchild2.TargetLink ? "active" : "") "> @itemchild2.UTitle </a>
+                                                            </li>
+                                                        }
+                                                    </ul>
+                                                </li>
+                                            }
+
+
+                                        }
+                                    </ul>
+                                }
+                            </li>
+                        }
+
+                    }
+
+                }
+                else
+                {
+                    foreach (var item in Parents)
+                    {
+
+                        var Childrens0 = Model.Where(m => m.MenuTitle == item.MenuTitle && m.MenuType == 0);
+
+                        if (Childrens0.Count() != 0)
+                        {
+                            foreach (var itemchild_0 in Childrens0)
+                            {
+                                if(itemchild_0.Title != "Profile")
+                                {
+                                 <li> <a href='~/@itemchild_0.TargetLink' title="@itemchild_0.Title"> @itemchild_0.Title </a> </li>
+                                }
+                            }
+                        }
+
+                        var Childrens = Model.Where(m => m.MenuTitle == item.MenuTitle && m.MenuType == 1);
+
+                        if (Childrens.Count() == 0)
+                        {
+                        @*<li><span>@item.MenuTitle</span></li>*@
+                        }
+                        else
+                        {
+                        <li>
+                            <span title="@item.MenuTitle">@item.MenuTitle</span>
+                            @if (Childrens.Count() > 0)
+                            {
+                                <ul>
+                                    @foreach (var itemchild in Childrens)
+                                    {
+                                        if (itemchild.DetailID == 8)
+                                        { }
+                                        var Childrens2 = Model.Where(m => m.MenuRef == itemchild.DetailID && m.MenuType == 2);
+
+                                        if (Childrens2.Count() == 0)
+                                        {
+                                            if (itemchild.Title != "Add Items Receive")
+                                            {
+                                            <li> <a href='~/@itemchild.TargetLink' title="@itemchild.Title" class="@(Request.FilePath.Contains(itemchild.TargetLink) ? "active" : "") "> @itemchild.Title </a> </li>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <li>
+                                                <span title="@itemchild.Title">@itemchild.Title</span>  
+                                                <ul>
+                                                    @foreach (var itemchild2 in Childrens2)
+                                                    {
+
+                                                        <li>
+                                                            <a href='~/@itemchild2.TargetLink' title="@itemchild2.Title" class="@(Request.FilePath.Substring(1) == itemchild2.TargetLink ? "active" : "") "> @itemchild2.Title </a>
+                                                        </li>
+
+                                                    }
+                                                </ul>
+                                            </li>
+                                        }
+
+
+                                    }
+                                </ul>
+                            }
+                        </li>
+                            }
+
+                        }
+                    }
+
+                }
+            @*<li>
+                <span class="logout logoutsm" style="display:none"><a class="hvr-outline-in" href="/Base/LogoutBase">@RHome.Logout</a></span>
+            </li>*@
+        </ul>
+
+
+
+
+
+
+
+
+
+
+
+    </nav>
+    <button id="my-icon" class="hamburger hamburger--squeeze js-hamburger" type="button">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+</div>
+
+
+
+

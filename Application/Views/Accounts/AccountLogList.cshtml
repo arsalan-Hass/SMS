@@ -1,0 +1,120 @@
+﻿@{
+    ///AccountLogList
+    ViewBag.Title = RHome.AccountLog;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.AccountLog</h2></div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListAccountLog"></div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertAccountLogDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAccountLogAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="AccountLogListTemplate">
+
+    <tr class="pointer table" data-id="#:ActivityId#">
+        <td align="center" valign="middle" data-ItemId="#:ActivityId#" title="#:AccountNumber#">#:AccountNumber#</td>
+        <td align="center" valign="middle" data-ItemId="#:ActivityId#" title="#:AccountTitle#">#:AccountTitle#</td>
+        <td align="center" valign="middle" data-ItemId="#:ActivityId#" title="#:Section#">#:Section#</td>
+        <td align="center" valign="middle" data-ItemId="#:ActivityId#" title="#:Action#">#:Action#</td>
+        <td align="center" valign="middle" data-ItemId="#:ActivityId#" title="#:AmountType#">#:AmountType#</td>
+        <td align="center" valign="middle" data-ItemId="#:ActivityId#" title="#:Amount#">#:Amount#</td>
+        <td valign="middle" data-ItemId="#:ActivityId#" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate),"MM/dd/yyyy")#</td>
+
+        <input class="ActivityId" type="hidden" value="#:ActivityId#" />
+    </tr>
+</script>
+<script>
+
+    var Action = "@RHome.Code";
+    var Section = "@RHome.Page";
+    var AccountNumber = "@RHome.AcctNumber";
+    var AmountType = "@RHome.Type";
+    var Amount = "@RHome.Amount";
+    var AccountTitle = "@RHome.AcctTitle";
+    var NIC = "@RHome.NIC";
+    var Email = "@RHome.Email";
+    var Mobile = "@RHome.Mobile";
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemDeleteMsg"
+    @*var Atleastone = "@RHome.OneAccountLog"*@
+    var updateMsg = "@RHome.Empupdate"
+    var AccountLogDeleteMsg = "@RHome.EmpDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var UserUpdate = "@RHome.UserUpdate";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var Culture = '@Culture'
+</script>
+<script src="~/Scripts/Accounts/AccountLog.js"></script>

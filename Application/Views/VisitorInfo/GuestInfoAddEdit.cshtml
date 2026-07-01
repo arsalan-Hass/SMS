@@ -1,0 +1,560 @@
+﻿@model BusinessObject.Module.VisitorInfo.GuestInfo
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    var RtlClass = "";
+    ViewBag.Title = RHome.AddGuestsInfoTitle;
+    Entity.User user_ = (Entity.User)Session[REPPortal.Properties.Resources.AdminSessionUsers];
+    var UserID = user_.UserID;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-12";
+    }
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+        RtlClass = "k-rtl";
+    }
+
+}
+<div class="row">
+    @using (Ajax.BeginForm("GuestInfoAddEdit", "VisitorInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveGuestInfo", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+
+        @Html.HiddenFor(model => Model.GuestInfoMaster.GuestInfoID)
+        @Html.HiddenFor(model => Model.GuestInfoType)
+        <input type="hidden" id="GuestInfoType" ... />
+        <div class="row page-title">
+            <h2 class="col-md-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+            <div class="col-md-6 position-float-left">
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                <a href="#/" id="btnDone" data-status='Approve' onclick="SaveGuestInfo();" title="@RHome.Save" data-View="Disbale"> <span class="addicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>
+                @*<span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveGuestInfo();" title="@RHome.Save" data-View="Disbale"><img src="~/Images/plus-symbol.svg"></span>*@
+            </div>
+        </div>
+
+        <div class="row">
+            <input type="file" id="file-input" name="file-input" onchange="encodeImagetoBase64(this)" style="display:none" />
+            <div class="col-md-4 position-float-right displayflex">
+                <h2>@RHome.ProfilePhoto</h2>
+                <div id="container" class="imgcontainer widthheight150" onmouseover="imageDelete('check')" onmouseout="imageDelete('hide')">
+                    <div class="box">
+                        <div class="progress"></div>
+                    </div>
+                    <div class="v-align">
+                        <div class="arrow"></div>
+                    </div>
+                    <img id="image-holder" class="image-holder notChanged" src="@ViewBag.ImageData">
+                    @Html.HiddenFor(model => Model.PictureSrc, new { @class = "notChanged" })
+                </div>
+                <div class="delpic" onmouseover="imageDelete('check')" onmouseout="imageDelete('hide')" onclick="$('#PictureDeleteModal').modal('show')"></div>
+                <div class="removeprofileimg"><span><img src="~/Images/close2.svg"></span></div>
+            </div>
+            <div class="col-md-4">
+                <div>
+                    <span class="input input--yoshiko">
+                        @if (Model.GuestInfoMaster != null && Model.GuestInfoMaster.CreatedAt != null)
+                        {
+                            @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestDate, new { @id = "GuestDate", @class = "input__field input__field--yoshiko disablefield ", @readonly = true })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestDate, new { data_required = "true", @id = "_GuestDate", @class = "input__field input__field--yoshiko disablefield ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                        }
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestNIC, new { data_required = "true", @id = "GuestNIC", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 14, onkeyup = "FetchGuestNIC(this.value);" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.NIC">@RHome.NIC</span>
+                        </label>
+                    </span>
+                </div>
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestFatherName, new { @id = "GuestFatherName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Father*">@RHome.Father*</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestCode, new { data_required = "false", @id = "GuestCode", @class = "input__field input__field--yoshiko disablefield", autocomplete = "off", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-8 studentleavesdiv" style="margin-top: 25px;">
+                        <div class="position-float-right" style="position: relative;left: 20px;">
+                            <input type="radio" name="GuestInfoType" id="@RHome.UmmulKitabGuest" value="1">
+                            <label for="@RHome.UmmulKitabGuest">@RHome.UmmulKitabGuest</label>
+                        </div>
+                        <div class="position-float-right" style="position: relative; right: 5px; bottom: 1px;">
+                            <input type="radio" name="GuestInfoType" id="@RHome.JamiaUrwatulWusqaGuest" value="2">
+                            <label for="@RHome.JamiaUrwatulWusqaGuest">@RHome.JamiaUrwatulWusqaGuest</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestPhoneNumber, new { data_required = "true", @id = "GuestPhoneNumber", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 12, onkeyup = "FetchGuestPhoneNumber(this.value);" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.PhoneNumber">@RHome.PhoneNumber</span>
+                        </label>
+                    </span>
+                </div>
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestName, new { data_required = "true", @id = "GuestName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.GuestName*">@RHome.GuestName*</span>
+                        </label>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8  position-float-right" style="margin-top: -25px;">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestAddress, new { data_required = "false", @id = "GuestAddress", @class = "input__field input__field--yoshiko notChanged", @maxlength = 100 })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Address*">@RHome.Address*</span>
+                    </label>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.GuestInfoMaster.CityName, new { @id = "CityName", data_required = "false", @class = "input__field input__field--yoshiko notChanged" })
+                    <label class="input__label input__label--yoshiko " for="Email">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CityName">@RHome.CityName</span>
+                    </label>
+                </span>
+            </div>
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestArrivalDate, new { @id = "GuestArrivalDate", @class = "input__field input__field--yoshiko notChanged datepicker2", autocomplete = "off" })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ArrivalDate">@RHome.ArrivalDate</span>
+                    </label>
+                </span>
+            </div>
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestReturnDate, new { @id = "GuestReturnDates", @class = "input__field input__field--yoshiko notChanged datepicker2", autocomplete = "off" })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ReturnDate">@RHome.ReturnDate</span>
+                    </label>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.GuestInfoMaster.HostName, new { @id = "HostName", data_required = "false", @class = "input__field input__field--yoshiko notChanged" })
+                    <label class="input__label input__label--yoshiko " for="Email">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Host">@RHome.Host</span>
+                    </label>
+                </span>
+            </div>
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestProfession, new { @id = "GuestProfession", data_required = "false", @class = "input__field input__field--yoshiko notChanged" })
+                    <label class="input__label input__label--yoshiko " for="Email">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Profession">@RHome.Profession</span>
+                    </label>
+                </span>
+            </div>
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestEducation, new { @id = "GuestEducation", data_required = "false", @class = "input__field input__field--yoshiko notChanged" })
+                    <label class="input__label input__label--yoshiko " for="Email">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Education">@RHome.Education</span>
+                    </label>
+                </span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-12  position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.GuestInfoMaster.GuestGoodTrust, new { @id = "GuestGoodTrust", data_required = "false", @maxlength = "150", @class = "input__field input__field--yoshiko notChanged" })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POObservation">@RHome.POObservation</span>
+                    </label>
+                </span>
+            </div>
+
+        </div>
+
+        <div class="row" id="div_ForOfficeUse">
+            <div class="row page-title">
+                <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.AddDetailGusetPerson</h2>
+                <div class="col-md-2 position-float-left">
+                    <a class="btn btn-primary pull-right rtl-float add-GuestInfoDetails  webprductsicon" data-priv="true" data-added="0"> <i class="glyphicon glyphicon-plus pull-right rtl-float"></i></a>
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl_posts_GuestInfoDetails">
+                <thead>
+                    <tr>
+                        <th class="text-align-ur">#</th>
+                        <th class="text-align-ur">@RHome.RelationshipGuest</th>
+                        <th class="text-align-ur">@RHome.GuestName</th>
+                        <th class="text-align-ur">@RHome.Father</th>
+                        <th class="text-align-ur">@RHome.CityName</th>
+                        <th class="text-align-ur">@RHome.Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl_posts_body_GuestInfoDetails">
+                    @if (Model.GuestInfoDetails != null)
+                    {
+                        for (int i = 0; i < Model.GuestInfoDetails.Count; i++)
+                        {
+                            @Html.HiddenFor(model => Model.GuestInfoDetails[i].GuestInfoDetailID)
+                            <tr id="rec2-@(i + 1)">
+                                <td><span class="sn2">@(i + 1)</span>.</td>
+                                <td>
+                                    @Html.TextBoxFor(model => Model.GuestInfoDetails[i].GuestRelationShip, new { data_required = "false", @id = "GuestRelationShip", @class = "input__field input__field--yoshiko notChanged no-numbers" })
+                                </td>
+                                <td>
+                                    @Html.TextBoxFor(model => Model.GuestInfoDetails[i].GuestRelationShipName, new { data_required = "false", @id = "GuestRelationShipName", @class = "input__field input__field--yoshiko notChanged" })
+                                </td>
+                                <td>
+                                    @Html.TextBoxFor(model => Model.GuestInfoDetails[i].GuestRelationShipFatherName, new { data_required = "false", @id = "GuestRelationShipFatherName", @class = "input__field input__field--yoshiko notChanged" })
+                                </td>
+                                <td>
+                                    @Html.TextBoxFor(model => Model.GuestInfoDetails[i].GuestRelationShipCityName, new { data_required = "false", @id = "GuestRelationShipCityName", @class = "input__field input__field--yoshiko notChanged" })
+                                </td>
+
+                                <td><a class="btn btn-xs delete-GuestInfoDetails webprductsicon " data-priv="true" id="@Model.GuestInfoDetails[i].GuestInfoDetailID" data-id="@(i + 1)"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr id="rec2-1">
+                            <td><span class="sn2">1</span>.</td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.GuestInfoDetails[0].GuestRelationShip, new { data_required = "false", @id = "GuestRelationShip", @class = "input__field input__field--yoshiko notChanged" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.GuestInfoDetails[0].GuestRelationShipName, new { data_required = "false", @id = "GuestRelationShipName", @class = "input__field input__field--yoshiko notChanged" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.GuestInfoDetails[0].GuestRelationShipFatherName, new { data_required = "false", @id = "GuestRelationShipFatherName", @class = "input__field input__field--yoshiko notChanged" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.GuestInfoDetails[0].GuestRelationShipCityName, new { data_required = "false", @id = "GuestRelationShipCityName", @class = "input__field input__field--yoshiko notChanged" })
+                            </td>
+
+                            <td><a class="btn btn-xs delete-GuestInfoDetails webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div style="display:none;">
+                <table id="sample_table_GuestInfoDetails">
+                    <tr id="">
+                        <td><span class="sn2"></span>.</td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.GuestInfoDetails[0].GuestRelationShip, new { data_required = "false", @id = "GuestRelationShip", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.GuestInfoDetails[0].GuestRelationShipName, new { data_required = "false", @id = "GuestRelationShipName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.GuestInfoDetails[0].GuestRelationShipFatherName, new { data_required = "false", @id = "GuestRelationShipFatherName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.GuestInfoDetails[0].GuestRelationShipCityName, new { data_required = "false", @id = "GuestRelationShipCityName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td><a class="btn btn-xs delete-GuestInfoDetails webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                </table>
+            </div>
+            @*<div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.GuestInfoDetail.GuestRelationShip, new { data_required = "true", @id = "GuestRelationShip", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.RelationshipGuest*">@RHome.RelationshipGuest*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.GuestInfoDetail.GuestRelationShipName, new { data_required = "true", @id = "GuestRelationShipName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.GuestName*">@RHome.GuestName*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-2 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.GuestInfoDetail.GuestRelationShipFatherName, new { data_required = "true", @id = "GuestRelationShipFatherName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Father*">@RHome.Father*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-2 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.GuestInfoDetail.GuestRelationShipCityName, new { @id = "GuestRelationShipCityName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CityName*">@RHome.CityName*</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>*@
+        </div>
+
+
+        @*<div class="row page-title" style="margin-top: 0px;">
+                <div class="position-float-right col-md-6  col-lg-6 col-sm-12">
+                    <h2 class="pageheading">@RHome.DetailGusetPerson</h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 tableprntdiv data-tables @RtlClass">
+                    <div>
+                        <div id="PurchaseDetailgrid"></div>
+                    </div>
+                    <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+                </div>
+
+            </div>*@
+
+        <div class="row">
+            <div class="row page-title">
+                <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.DetailsLuggageGuestList</h2>
+                <div class="col-md-2 position-float-left">
+                    <a class="btn btn-primary pull-right rtl-float add-GuestInfoItemDeatils  webprductsicon" data-priv="true" data-added="0"> <i class="glyphicon glyphicon-plus pull-right rtl-float"></i></a>
+
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl_posts_GuestInfoItemDeatils">
+                <thead>
+                    <tr>
+                        <th class="text-align-ur">#</th>
+                        <th class="text-align-ur">@RHome.ItemName</th>
+                        <th class="text-align-ur">@RHome.TotalNoofItem</th>
+                        <th class="text-align-ur">@RHome.GoodsTrust</th>
+                        <th class="text-align-ur">@RHome.EquipmentIncluded</th>
+                        <th class="text-align-ur">@RHome.Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl_posts_body_GuestInfoItemDeatils">
+                    @if (Model.GuestInfoItemDeatils != null)
+                    {
+                        for (int i = 0; i < Model.GuestInfoItemDeatils.Count; i++)
+                        {
+                            @Html.HiddenFor(model => Model.GuestInfoItemDeatils[i].GuestInfoItemDetailID)
+                            <tr id="recGI2-@(i + 1)">
+                                <td><span class="sn2">@(i + 1)</span>.</td>
+                                <td>
+                                    @Html.TextBoxFor(model => Model.GuestInfoItemDeatils[i].GuestInfoItemName, new { data_required = "false", @id = "GuestInfoItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 30 })
+                                </td>
+                                <td>
+                                    @Html.TextBoxFor(model => Model.GuestInfoItemDeatils[i].GuestInfoQuantity, new { data_required = "false", @id = "GuestInfoQuantity", @class = "input__field input__field--yoshiko notChanged", @maxlength = 4, @onkeypress = "return DigitsOnly(event)" })
+                                </td>
+                                <td class="col-md-1 position-float-right">
+                                    @Html.CheckBoxFor(model => Model.GuestInfoItemDeatils[i].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                                </td>
+                                <td class="col-md-1 position-float-right">
+                                    @Html.CheckBoxFor(model => Model.GuestInfoItemDeatils[i].IsEquipmentIncluded, new { data_required = "false", @id = "IsEquipmentIncluded", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                                </td>
+
+                                <td><a class="btn btn-xs delete-GuestInfoItemDeatils webprductsicon " data-priv="true" id="@Model.GuestInfoItemDeatils[i].GuestInfoItemDetailID" data-id="@(i + 1)"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr id="recGI2-1">
+                            <td><span class="sn2">1</span>.</td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.GuestInfoItemDeatils[0].GuestInfoItemName, new { data_required = "false", @id = "GuestInfoItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 30 })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.GuestInfoItemDeatils[0].GuestInfoQuantity, new { data_required = "false", @id = "GuestInfoQuantity", @class = "input__field input__field--yoshiko notChanged", @maxlength = 4, @onkeypress = "return DigitsOnly(event)" })
+                            </td>
+                            <td class="col-md-1 position-float-right">
+                                @Html.CheckBoxFor(model => Model.GuestInfoItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                            </td>
+                            <td class="col-md-1 position-float-right">
+                                @Html.CheckBoxFor(model => Model.GuestInfoItemDeatils[0].IsEquipmentIncluded, new { data_required = "false", @id = "IsEquipmentIncluded", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                            </td>
+                            <td><a class="btn btn-xs delete-GuestInfoItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div style="display:none;">
+                <table id="sample_table_GuestInfoItemDeatils">
+                    <tr id="">
+                        <td><span class="sn2"></span>.</td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.GuestInfoItemDeatils[0].GuestInfoItemName, new { data_required = "false", @id = "GuestInfoItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 30 })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.GuestInfoItemDeatils[0].GuestInfoQuantity, new { data_required = "false", @id = "GuestInfoQuantity", @class = "input__field input__field--yoshiko notChanged", @maxlength = 4, @onkeypress = "return DigitsOnly(event)" })
+                        </td>
+                        <td class="col-md-1 position-float-right">
+                            @Html.CheckBoxFor(model => Model.GuestInfoItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                        </td>
+                        <td class="col-md-1 position-float-right">
+                            @Html.CheckBoxFor(model => Model.GuestInfoItemDeatils[0].IsEquipmentIncluded, new { data_required = "false", @id = "IsEquipmentIncluded", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                        </td>
+                        <td><a class="btn btn-xs delete-GuestInfoItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+<div id="ConfirmAlertOrder" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomGuestInfoAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!--<script type="text/x-kendo-template" id="PurchaseDetailTemplate">
+
+
+<tr class="pointer table" data-id="#:GuestInfoDetailID #">
+
+<td align="center" valign="middle" data-ItemId="#:GuestInfoDetailID #" title="#:GuestRelationShip#">#:GuestRelationShip#</td>
+        <td align="center" valign="middle" data-ItemId="#:GuestInfoDetailID #" title="#:GuestRelationShipName#">#:GuestRelationShipName#</td>
+        <td align="center" valign="middle" data-ItemId="#:GuestInfoDetailID #" title="#:GuestRelationShipFatherName#">#:GuestRelationShipFatherName#</td>
+        <td align="center" valign="middle" data-ItemId="#:GuestInfoDetailID #" title="#:GuestRelationShipCityName#">#:GuestRelationShipCityName#</td>
+
+
+       <td class="innergrid-action-btn">-->
+@*<span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemMasterID="#:EmpWorkDailyBasisID #" data-itemid="#:GuestInfoDetailID #" onclick="UpdateApprovalItem(this)"><img src="../../images/edit-icon.svg"></span>*@
+<!--<span class="messageicon newmsgicon bg-red" data-View="Disbale" title="@RHome.Delete" data-itemid="#:GuestInfoDetailID #" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+        </td>
+        }
+        else{
+             <td class="innergrid-action-btn">
+             <span class="messageicon newmsgicon bg-red" data-View="Disbale" title="@RHome.Delete" data-itemid="#:GuestInfoDetailID #" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+             </td>
+          }
+
+
+            <input class="PurchaseDetailId" type="hidden" value="#:GuestInfoDetailID #" />
+
+</tr>
+
+</script>-->
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+    var OrderId = '@ViewBag.MasterId';
+    var NoRecordFound = '@RHome.NoRecordFound';
+    var GuestName = '@RHome.GuestName';
+    var RelationshipGuest = '@RHome.RelationshipGuest';
+    var CityName = '@RHome.CityName';
+    var Father = '@RHome.Father';
+    var DurationOfTime = '@RHome.DurationOfTime';
+    var NatureOfWork = '@RHome.NatureOfWork';
+    var Approval = '@RHome.Approval';
+    var Priority = '@RHome.Priority';
+    var AddMsg = '@RHome.AddGuestInfoMsg';
+    var UpdateMsg = '@RHome.UpdateGuestInfoMsg';
+    var itemDeletemsg = '@RHome.ItemDeleteMsg'
+    var _UserID = @UserID;
+    var Edit = '@RHome.Edit';
+    var PrintTitle = '@RHome.Print';
+    var StartDate = '@RHome.StartDate';
+    var DateEnd = '@RHome.DateEnd';
+    var picturesSource = '@ViewBag.ImageData';
+    var ItemDeleteMsg = '@RHome.ItemDeleteMsg'
+
+
+</script>
+<script src="~/Scripts/VisitorInfo/GuestInfoAddEdit.js"></script>

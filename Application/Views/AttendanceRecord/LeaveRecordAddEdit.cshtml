@@ -1,0 +1,185 @@
+﻿@model BusinessObject.Module.AttendanceRecord.AttendanceRecord
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    ViewBag.Title = RHome.AddLeaveRecord + " " + RHome.AddEditTitle;
+
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+    }
+
+}
+
+@using (Ajax.BeginForm("StaffLeaveRecordDetailSaveAddEdit", "AttendanceRecord", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveStaffLeaveRecord", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+
+    @Html.HiddenFor(model => Model.StaffLeaveRecordDetails.LeaveRecordID)
+    <div class="row page-title">
+        <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+        <div class="col-md-8 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveStaffLeaveRecord()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.StaffLeaveRecordDetails.LeaveRecordCode, new { data_required = "true", @id = "LeaveRecordCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="First Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code*">@RHome.Code*</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @if (Model.StaffLeaveRecordDetails.CreatedDate != null)
+                        {
+                            @Html.TextBoxFor(model => Model.StaffLeaveRecordDetails.CreatedDate, new { @id = "CreatedDate", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => Model.StaffLeaveRecordDetails.CreatedDate, new { data_required = "true", @id = "CreatedDate", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                        }
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.StaffLeaveRecordDetails.LeaveRecordJamiaCode, new SelectList(ViewBag.ListLeaveRecordJamiaCode, "Value", "Text", Model.StaffLeaveRecordDetails.LeaveRecordJamiaCode), "--Select--", new { @id = "LeaveRecordJamiaCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return FetchByFieldCode(this);" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Type"></span>
+                    </span>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-sm-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.StaffLeaveRecordDetails.LeaveRecordName, new { @id = "LeaveRecordName", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged disablefield", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Name">@RHome.Name</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.StaffLeaveRecordDetails.LeaveRecordDeptTitle, new { @id = "LeaveRecordDeptTitle", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged disablefield", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DeptTitle">@RHome.DeptTitle</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.JamiaLocation, new { @id = "JamiaLocation", @maxlength = "10", @class = "input__field input__field--yoshiko notChanged disablefield", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.JamiaLocation">@RHome.JamiaLocation</span>
+                        </label>
+                    </span>
+                </div>
+               
+            </div>
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.StaffLeaveRecordDetails.LeaveStartDate, new { @maxlength = "10", data_required = "true", @id = "DOB", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                        <label class="input__label input__label--yoshiko" for="DOB">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LeaveStartDate">@RHome.LeaveStartDate</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.StaffLeaveRecordDetails.LeaveEndDate, new { @maxlength = "10", data_required = "true", @id = "DOB", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                        <label class="input__label input__label--yoshiko" for="DOB">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LeaveEndDate">@RHome.LeaveEndDate</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.StaffLeaveRecordDetails.NoOfLeaveDays, new { @id = "NoOfLeaveDays", @class = "input__field input__field--yoshiko notChanged FCapital", @maxlength = 10 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.NumberOfLeave">@RHome.NumberOfLeave</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+<div id="ProjectConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomLeaveRecordAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+</script>
+<script src="~/Scripts/AttendanceRecord/LeaveRecordAddEdit.js"></script>

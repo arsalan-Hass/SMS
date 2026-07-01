@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction:rtl">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr>
+            <td rowspan="4" valign="top" style="direction: rtl; width: 110px;"><img src="http://54.69.16.204:817/Images/Logo.jpeg" style="margin:0px 0px 0px 0px;width: 65px; direction:ltr" /></td>
+            <td style="text-align: center; font-size: xx-large;"><h1>مجمع المدارس تعلیم الکتاب والحکمة </h1></td>
+            <td width="20%" style="text-align: left; direction:ltr"><strong style="border-bottom: 1px solid #ccc; padding-bottom: 0px;">امتحانی مرکز  : {InstitutionName}</strong></td>
+
+        </tr>
+        <tr>
+            
+            <td style="text-align: center; direction: ltr; font-size: x-large;"><h1>حاصل کردہ نمبر اندراج شیٹ امتحانات جون2024 </h1></td>
+            <td width="20%" style="text-align: left; direction:ltr"><strong style="border-bottom: 1px solid #ccc; padding-bottom: 0px;">درجہ   : {Subject}</strong></td>
+        </tr>       
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="620" style="min-height:620px">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>نمبر شمار<br /></h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4> رول نمبر<br /></h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>رجسٹریشن نمبر </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>فقہ تمھیدیہ </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>تفسیر قرآن </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>فلسفہ </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>آفات شناسی </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>عقائد </h4></td>
+
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>اصول </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>فقہ مقارن </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>حدیث </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>فقہ/اصول شفاہی </h4></td>
+                            </tr>
+                        </thead>
+
+                        <tbody>{td}</tbody>
+
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

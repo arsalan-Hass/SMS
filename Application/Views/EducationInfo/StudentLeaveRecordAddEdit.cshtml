@@ -1,0 +1,215 @@
+﻿@model BusinessObject.Module.EducationInfo.EducationInfo
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    ViewBag.Title = RHome.AddStudentVacation + " " + RHome.AddEditTitle;
+
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+    }
+
+}
+
+@using (Ajax.BeginForm("StudentVacationInfoDetailSaveAddEdit", "EducationInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveStudentVacationInfo", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+
+    @Html.HiddenFor(model => Model.StudentVacationInfos.StudentVacationID)
+    <div class="row page-title">
+        <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+        <div class="col-md-8 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveStudentVacationInfo()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+        </div>
+    </div>
+
+    <div class="row" style="margin-top: 15px;">
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.StudentVacationCode, new { data_required = "true", @id = "StudentVacationCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+                <label class="input__label input__label--yoshiko" for="First Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode*">@RHome.SystemCode*</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.DropDownListFor(model => Model.StudentVacationInfos.StudentCode, new SelectList(ViewBag.ListStudentCode, "Value", "Text"), "All", new { @id = "_StudentCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", onchange = "GetAllStudentsByCode(this.value);" })
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.StudentCode"></span>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.StudentName, new { @id = "_StudentName", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 100 })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Name">@RHome.Name</span>
+                </label>
+            </span>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-2 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.StudentFatherName, new { @id = "_StudentFatherName", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 100 })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.FatherName">@RHome.FatherName</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-2 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.StudentClass, new { @id = "_Class", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 50 })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Class">@RHome.Class</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.StudentCurrentAddress, new { @id = "_Area", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 300 })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Area">@RHome.Area</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.Purpose, new { @id = "Burden", @class = "input__field input__field--yoshiko notChanged", @maxlength = 300 })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Burden">@RHome.Burden</span>
+                </label>
+            </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div id="LDATE" class="col-md-4">
+            <span class="input input--yoshiko ">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.StudentReturnDate, new { @maxlength = "20", data_required = "true", @id = "DateLeaveTo", @class = "datepicker" })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ReturnDate">@RHome.ReturnDate</span>
+                </label>
+            </span>
+        </div>
+        <div id="LDATE" class="col-md-4">
+            <span class="input input--yoshiko ">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.DateLeaveTo, new { @maxlength = "20", data_required = "true", @id = "DateLeaveTo", @class = "datepicker" })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateLeaveTo">@RHome.DateLeaveTo</span>
+                </label>
+            </span>
+        </div>
+        <div id="RDATE" class="col-md-4">
+            <span class="input input--yoshiko">
+                @Html.TextBoxFor(model => Model.StudentVacationInfos.DateLeaveFrom, new { @maxlength = "20", data_required = "true", @id = "DateLeaveFrom", @class = "datepicker" })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateLeaveFrom">@RHome.DateLeaveFrom</span>
+                </label>
+            </span>
+        </div>
+
+    </div>
+
+    <div style="margin-top:10px;" class="row">
+        <div style="height:50px;" class="well clearfix">
+            <h5 style="margin-top:-10px;" class="h5 position-float-right font-size-30px" id="lbl_Heading">@RHome.DepartmentOfEducation</h5>
+        </div>
+        <div id="div_row3" class="row">
+            <div class="col-md-12 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.StudentVacationInfos.EducationDepartmentRemarks, new { @id = "AccVerifierName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 15 })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Observations">@RHome.Observations</span>
+                    </label>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top:10px;" class="row">
+        <div style="height:50px;" class="well clearfix">
+            <h5 style="margin-top:-10px;" class="h5 position-float-right font-size-30px" id="lbl_Heading">@RHome.DisciplineDepartment</h5>
+        </div>
+        <div id="div_row3" class="row">
+            <div class="col-md-12 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.StudentVacationInfos.DisciplineDepartmentRemarks, new { @id = "DisciplineDepartmentRemarks", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 15 })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Observations">@RHome.Observations</span>
+                    </label>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top:10px;" class="row">
+        <div style="height:50px;" class="well clearfix">
+            <h5 style="margin-top:-10px;" class="h5 position-float-right font-size-30px" id="lbl_Heading">@RHome.Management</h5>
+        </div>
+        <div id="div_row3" class="row">           
+                <div id="LDATE" class="col-md-6">
+                    <span class="input input--yoshiko ">
+                        @Html.TextBoxFor(model => Model.StudentVacationInfos.ManagementDateLeaveTo, new { @maxlength = "20", data_required = "true", @id = "ManagementDateLeaveTo", @class = "datepicker" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateLeaveTo">@RHome.DateLeaveTo</span>
+                        </label>
+                    </span>
+                </div>
+                <div id="RDATE" class="col-md-6">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.StudentVacationInfos.ManagementDateLeaveFrom, new { @maxlength = "20", data_required = "true", @id = "ManagementDateLeaveFrom", @class = "datepicker" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateLeaveFrom">@RHome.DateLeaveFrom</span>
+                        </label>
+                    </span>
+                </div>                          
+            <div class="col-md-12 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.StudentVacationInfos.ManagementDepartmentRemarks, new { @id = "ManagementDepartmentRemarks", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 15 })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Observations">@RHome.Observations</span>
+                    </label>
+                </span>
+            </div>
+        </div>
+    </div>
+}
+
+
+<div id="CustomLeaveRecordAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+</script>
+<script src="~/Scripts/EducationInfo/StudentLeaveRecordAddEdit.js"></script>

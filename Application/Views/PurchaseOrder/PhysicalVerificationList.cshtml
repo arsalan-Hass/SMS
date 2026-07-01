@@ -1,0 +1,239 @@
+﻿
+@{
+    var Title = "";
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+
+    var Display = "";
+    var Query = TempData["ViewMode"] == null ? "" : TempData["ViewMode"].ToString();
+
+    if (Query == "1")
+    {
+        Display = "none";
+        Title = ViewBag.Title;
+
+    }
+    else
+    {
+        Display = "inline-block";
+        Title = RHome.POPhysicalVerificationTitle;
+    }
+    ViewBag.Title = Title;
+}
+
+@*<h2>@RHome.POPendingListTitle</h2>*@
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@Title</h2></div>
+
+</div>
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="GenerateOrdergrid"></div>
+        </div>
+
+        @*<div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>*@
+    </div>
+
+</div>
+
+<div id="ConfirmAlertOrder" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomOrderAlert" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Update Quantity Modal *@
+<div id="UpdateQuantity" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12" style=" text-align center;">
+                        <label>@RHome.POQuantity:</label>
+                        <input type="hidden" id="ItemId" />
+                        <input type="text" id="UpateQuanity" class="form-controll" />
+                        <input type="hidden" id="Update_type" /><br />
+                        <label>Unit Price:</label>
+                        <input type="text" id="UnitPrice" class="form-controll" />
+                        <input type="hidden" id="UnitID" />
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateOrder();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* Update Supplier *@
+<div id="AlertUpdateSupplier" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-6 typechecking position-float-right">
+                        <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.SupplierGoods</span>
+                        <label class="switch">
+                            @Html.CheckBox("isSupplierTypeChecked", true, new { @class = "notChanged" })
+
+
+                            <span class="slider round"></span>
+                        </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.SupplierServices</span>
+                    </div>
+                    <div class="col-sm-12" style="text-align: center;">
+                        <label>@RHome.SupplierTitle</label>
+                        <input type="hidden" id="MasterID" />
+                        @Html.DropDownList("UpdateSupplier", new SelectList(ViewBag.Supplier, "Value", "Text"), "---Select---", new { @id = "_Supplier", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                    </div>
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+
+                            <input type="text" id="AdvanceAmount" class="input__field input__field--yoshiko notChanged" value="0" />
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POAdvPayment*">@RHome.POAdvPayment*</span>
+                            </label>
+                        </span>
+
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="EditMaster();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="GenerateOrderTemplate">
+    <div class="@RtlClass">
+        <div class="GenerateItemgrid inner-grid"></div>
+    </div>
+
+</script>
+<script type="text/x-kendo-template" id="GenerateItemTemplate">
+    <tr class="pointer table">
+        <td align="center" valign="middle" title="#:RequestQuantity#">#:RequestQuantity#</td>
+        <td align="center" valign="middle" title="#:ApprovedQuantity#">#:ApprovedQuantity#</td>
+        <td class="td-urdu-direction" align="center" valign="middle" title="#:Name#">#:Name#</td>
+        <td class="td-urdu-direction" align="center" valign="middle" title="#:UnitMeasures#">#:UnitMeasures#</td>
+        <td align="center" valign="middle" title="#:Rate#">#:Rate#</td>
+        @*<td align="center" valign="middle" data-ItemId="#:PurchaseOrderMasterID #" onclick="EmployeeClickEvent(this)" title="#:CreatedDate#">#:CreatedDate#</td>*@
+        @*<td align="center" valign="middle" data-ItemId="#:PurchaseOrderMasterID #" onclick="EmployeeClickEvent(this)" title="#:UserLoginID#">#:UserLoginID#</td>*@
+        @*<td valign="middle" onclick="DivisionClickEvent(this)" data-ItemId="#:PurchaseOrderMasterID #" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "MM/dd/yyyy")#</td>*@
+
+        @*<td class="text-rightuser innergrid-action-btn">
+                    @*<span class="messageicon newmsgicon" title="@RHome.Edit" data-itemid="#:PurchaseOrderDetailId #" onclick="UpdateItem(this)"><img src="../../images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-itemid="#:PurchaseOrderDetailId #" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+            <span class="newmsgicon approveicon" id="Approve" style=#:_acceptclass# title="@RHome.POAcceptedTitle" data-status='Accepted' data-itemid="#:PurchaseOrderDetailId #" data-IdperItem='#:ItemId #' data-OrderID='#: PurchaseOrderMasterID #' onclick="ConfirmItemStatus(this)"><img src="../../images/tick-symbol.svg"></span>
+                <span class="messageicon newmsgicon bg-red reejectiicon" style=#:_statusclass# id="Reject" title="@RHome.POReject" data-status='Rejected' data-itemid="#:PurchaseOrderDetailId #" data-IdperItem='#:ItemId #' data-OrderID='#: PurchaseOrderMasterID #' onclick="ConfirmItemStatus(this)"><img src="../../images/reject.png"></span>
+
+                </td>*@
+        <input class="PurchaseDetailId" type="hidden" />
+
+    </tr>
+
+</script>
+
+<script>
+
+
+    var POQuantity = '@RHome.POQuantity';
+    var POTotal = '@RHome.POTotal';
+    var PORate = '@RHome.PORate';
+    var PORequestNo = '@RHome.PORequestNo';
+    var POItem = '@RHome.POItemTitle';
+    var POOrderDate = '@RHome.POOrderDate';
+    var Action = '@RHome.Action';
+    var POItemName = '@RHome.POItemName';
+    var POApproveQuantity = '@RHome.POApproveQuantity';
+    var POReject = '@RHome.POReject'
+    var POStatusConfirmMsg = '@RHome.POStatusConfirmMsg'
+    var itemDeletemsg = '@RHome.ItemDeleteMsg'
+    var PORequestBy = '@RHome.PORequestedBy';
+    var POOrderItemRejectMsg = '@RHome.POOrderItemRejectMsg'
+    var POOrderItemPendingMsg = '@RHome.POOrderItemPendingMsg'
+    var POOrderItemStatusMsg = '@RHome.POOrderItemStatusMsg'
+    var POOrderStatusMsg = '@RHome.POOrderStatusMsg'
+    var POOrderRejectMsg = '@RHome.POOrderRejectMsg'
+    var PrintTitle = '@RHome.Print'
+    var Edit = '@RHome.Edit'
+    var SupplierTitle = '@RHome.SupplierTitle'
+    var SupplierUpdateMsg = '@RHome.SupplierUpdateMsg'
+    var POGenerateOrderConfirm= '@RHome.POGenerateOrderConfirm'
+    var POGenerate = '@RHome.POGenerate';
+    var POOrderNo = '@RHome.POOrderNo'
+    var ViewMode = '@Display';
+    var UnitMeasure = '@RHome.UnitMeasures'
+    var NoRecordFound = '@RHome.NoRecordFound';
+
+
+</script>
+<script src="~/Scripts/PuchaseOrder/PhysicalVerificationList.js"></script>
+

@@ -1,0 +1,315 @@
+﻿@model  BusinessObject.SearchFilter
+<style>
+    .k-list-scroller {
+        width: 100% !important;
+    }
+
+        .k-list-scroller li {
+            width: inherit;
+        }
+</style>
+@{ 
+    ViewBag.Title = "User List";
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+
+}
+@using (Ajax.BeginForm("GetSearchResult", "User", new AjaxOptions { HttpMethod = "GET" }, new { @id = "UserFilter", enctype = "multipart/form-data",@name = "FilterNoReset" }))
+{
+    @Html.HiddenFor(model => model.Searchtext)
+    @Html.HiddenFor(model => model.ActiveStatusFilter)
+    @Html.HiddenFor(model => model.InactiveStatusFilter)
+    @Html.HiddenFor(model => model.RoleIdFilter)
+}
+
+        <div class="row page-title">
+            <div class="col-md-6 col-lg-6 col-sm-12 position-float-right">        <h2 class="pageheading">@RHome.User</h2></div>
+            <div class="col-md-3 col-sm-5 position-float-right" style="display:none">
+                <input type="text" class="searchfield" placeholder="Search" id="searchbox" name ="searchbox" onkeypress="javascript: if (event.which == 13 || event.keyCode == 13) { SearchEnter('0'); }">
+                <div class="searchresult" id="search_autofill">
+                    <div class="searcharrow"></div>
+                    <div id="txtSearch-list"></div>
+                    <div id="NoRecordsFound" style="display:none">
+                        <h1>No Records Found</h1>
+                    </div>
+                      </div>
+                @*
+        Div for Search Filter
+                *@
+
+                <div class="searchresult" id="searchresult_filter">
+                    <div class="searcharrow"></div>
+                    <div class="">
+                        <div class="row">
+                            <div class="col-sm-4 past-search-container">
+                                <div class="searchcolheading" id="past_search">Past searches</div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="searchcolheading">Status</div>
+                                <div class="searchrowmargin">
+                                    <input id="Active" type="checkbox" name="filtercheck" class="_chk_status hidden" >
+                                    <label for="Active">Active</label>
+                                </div>
+                                <div class="searchrowmargin">
+                                    <input id="Inactive" type="checkbox" name="filtercheck" class="_chk_status hidden" >
+                                    <label for="Inactive">Inactive</label>
+                                </div>
+
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="searchcolheading">Roles</div>
+                                <div class="searchrowmargin">
+                                    <select class="searchdropdown" id="Roles"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6"><input type="button" value="Clear filters" class="hvr-outline-in clearbtn" onclick="ClearFilter()"></div>
+                            <div class="col-sm-6"><input type="button" value="Apply filters" class="hvr-outline-in addbtn" onclick="ApplyFilters()"></div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+            
+            <div class="col-md-6 col-lg-6 col-sm-7 textright position-float-left">
+            <a href="~/User/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll"  data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+            <span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')"  data-priv="true" title="@RHome.ActiveInactive"><img src="~/Images/turn-off.svg" /></span>
+            <span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')"  data-priv="true" title="@RHome.Delete"><img src="~/Images/close.svg"></span>
+            @*<span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@</div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 tableprntdiv data-tables">
+                <div class="@RtlClass">
+                    <div id="DivListUsers"></div>
+                    </div>
+                    <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+                </div>
+
+        </div>
+
+
+
+    
+@* User List Template PopUp *@
+<script type="text/x-kendo-template" id="UserListTemplate">
+
+            # var _statusclass = ''; #
+            # var _LastLogin ; #
+
+            #  if (Status.toLowerCase() == "active" || Status == "ایکٹو" ) {#
+            #_statusclass = "statusactive";#
+            #  } else if (Status.toLowerCase() == "inactive" || Status == "ان ایکٹو") {#
+            #_statusclass = "statusinactive";#
+            #  } #
+
+            # var src_ = ''; #
+            # var lockspan = 'none'; #
+
+            #  if (IsLocked) {#
+            #  src_ = "../../Images/userlocked.svg";#
+            # lockspan = 'inline-block'; #
+            #  } else {#
+            #   src_ = "";#
+            #  } #
+            #  if (lastLogin == null) {#
+            #  _LastLogin = "N/A";#
+            #  } else {#
+            #   _LastLogin = kendo.toString(kendo.parseDate(lastLogin), "MM/dd/yyyy");#
+            #  } #
+
+            
+            <tr class="pointer table" data-id="#:UserID#" data-master="#:IsMaster#">
+
+                <td align="center" valign="middle" data-ItemId="#:ModuleID #" class="#:_statusclass#">
+                <input type="checkbox" id="#:UserID#" name="radio-group" class="clsAction"> 
+                <label for="#:UserID#">#:Status#</label></td>
+              
+                <td align="center" valign="middle" data-ItemId="#:ModuleID #" onclick="UserClickEvent(this);" title="#:Fullname#">#:Fullname#</td>
+                <td align="center" valign="middle" data-ItemId="#:ModuleID #" onclick="UserClickEvent(this);" title="#:UserLoginID#">#:UserLoginID#</td>
+                <td valign="middle" data-ItemId="#:ModuleID #" onclick="UserClickEvent(this);" title="#:RoleName#">#:RoleName#</td>
+                <td align="center" valign="middle" data-ItemId="#:ModuleID #" onclick="UserClickEvent(this);" title="#:Email#">#:Email#</td>
+                <td align="center" valign="middle" data-ItemId="#:ModuleID #" onclick="UserClickEvent(this);" title="#:_LastLogin#">
+            
+                    #:_LastLogin#
+                </td>
+                <td class="text-rightuser">
+                    <span class="messageicon newmsgicon" title="@RHome.SendCredentials" onclick="SendCredentials('#:UserID#')"><img src="../../Images/close-envelope.svg"></span>
+                    
+                    <span class="circle-small userlock bg-red webprductsicon webprductsiconenroll" title="@RHome.Locked" onclick="Unlock('#:UserID#')" style="display:#:lockspan#"><img src="#:src_#"></span>
+
+                </td>
+                <input class="clsUserID" type="hidden" value="#:UserID#" data-master="#:IsMaster#" />
+
+            </tr>
+
+        </script>
+    
+@* User Auto Complete Grid Template *@
+<script type="text/x-kendo-template" id="UserAutoCompleteTemplate">
+
+    # var _statusclass = ''; #
+
+    #  if (Status.toLowerCase() == "active" ) {#
+    #_statusclass = "smcompltebtn";#
+    #  } else if (Status.toLowerCase() == "inactive") {#
+    #_statusclass = "smfailedbtn";#
+    #  } #
+    
+        <tr class="rowauto searchrowmar " onclick="AutoFillClick(this);" row-data="#:UserID#" style="cursor:pointer">
+            <td><span style="display:none">#:Name#</span><span style="display:none">#:Email#</span><span style="display:none">#:UserLoginID#</span></td>
+            <td class="#:_statusclass# ">#:Status#</td>
+        </tr>
+    
+</script>
+
+@* Status Modal PopUp *@
+
+<div id="StatusModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                            Hello
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 col-sm-push-2">
+                        <div class="btn-margin newmodal">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="exportbtn changestatus">@RHome.Yes</button>
+
+                        </div>
+                    </div><div class="col-sm-4 col-sm-push-2">
+                        <div class="btn-margin">
+                            <button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok gostatusback">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Alert Message PopUp *@
+
+<div id="AlertMessgeModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" type="button" onclick="return true;" data-dismiss="modal" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* Export Modal PopUp *@
+
+<div id="ExportModal" class="modal fade" role="dialog">
+    <div class="modal-dialog customermodalmain">
+        <div class="modal-header custommodalheader">
+            Export Users
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="ExAll" class=""><input type="radio" id="exportall" name="radio-group" class="clsRadio"><label for="exportall">Export All Users</label></div>
+                        <div id="ExOnly" class="mar-top10"><input type="radio" id="exportonly" name="radio-group" class="clsRadio"><label for="exportonly">Only Selected Users</label></div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnYes" type="button" data-dismiss="modal" class="exportbtn">Yes, Export</button></div>
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok">Go Back</button></div>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/Users/UserList.js"></script>
+
+@section scripts{
+    <script type="text/javascript">
+        @*var LanguageParam = "@LanguageValue.ToString()";*@
+        var status = "@REPPortal.Content.Texts.RHome.Status";
+        var FullName = "@REPPortal.Content.Texts.RHome.FullName";
+        var UserName = "@REPPortal.Content.Texts.RHome.UserName";
+        var Role = "@REPPortal.Content.Texts.RHome.Role";
+        var Email = "@REPPortal.Content.Texts.RHome.Email";
+        var LastLogin = "@REPPortal.Content.Texts.RHome.LastLogin";
+        var OneUser = "@RHome.OneUser";
+        var UserAddMsg = "@RHome.UserAddMsg";
+        var UserDelete = "@RHome.UserDelete";
+        var UserDeleteConfirm = "@RHome.UserDeleteConfirm";
+        var UserUpdate = "@RHome.UserUpdate";
+        var YesTitle = "@RHome.Yes";
+        var NoTitle = "@RHome.No";
+        var UserChangestatus = "@RHome.UserChangeStatus";
+        var UserEmail = "@RHome.UserEmail";
+        var UserCredentialEmail = "@RHome.UserCredentialEmail";
+        var UserStatusUpdateMsg = "@RHome.UserStatusUpdateMsg";
+        var NoRecordFound = '@RHome.NoRecordFound';
+
+
+        $(function () {
+            EntireRowClickable();
+        });
+
+        function EntireRowClickable() {
+            //$('table td').on('click', function (e) {
+
+            //    if ($(this).index() == 0 || $(this).index() == 6) {
+            //        return true;
+            //    }
+            //    else {
+            //        var _parameterId = $(this).parent().data('id');
+            //        window.open("/User/AddEdit?id=" + _parameterId, '_blank')
+
+            //        //window.location.href = "/User/AddEdit?id=" + _parameterId;
+
+            //    }
+            //});
+        }
+        $("#txtSearch-list").click(function (e) {
+            e.stopPropagation();
+        });
+
+
+    </script>
+}
+

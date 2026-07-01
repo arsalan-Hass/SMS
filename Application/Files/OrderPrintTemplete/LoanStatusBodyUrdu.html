@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow1 td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow1 {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 7px 15px;
+        }
+
+        h1 {
+            margin: 0 0 0 0;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 0 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction: rtl; page-break-after:always;"> <!--page-break-before : always;-->
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow1">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="6%" style="text-align: center;"><h4> نمبر شمار</h4></td>
+                                <td width="18.0%" style="text-align: center;"><h4> شعبہ</h4></td>
+                                <td width="10%" style="text-align: center;"><h4> وصول کنندہ</h4></td>
+                                <td width="7.0%" style="text-align: center;"><h4> ادھارکی رقم</h4></td>
+                                <td width="10.0%" style="text-align: center;"><h4>وصولی کی رقم</h4></td>
+                                <td width="10.0%" style="text-align: center;"><h4>ادھارکی بقایا رقم</h4></td>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                        {td1}
+                            <tr colspan="13">
+                                <table width="99%" border="0" cellspacing="0" cellpadding="0" style="border-bottom: 1px solid #ccc;">
+                                     <tr>
+                                            <td colspan=11 style="text-align: left;padding: 10px; direction:rtl"></td>
+                                        </tr>
+                                        <tr style="page-break-inside: avoid ;background-color: #8e8e8e;color: #fff;font-weight: bold;">
+                                            <td colspan=11 style="background-color: #8e8e8e;color: #fff; font-weight: bold; text-align:left;"><h4>  رپورٹ کےاختتام پرمجموعی طور پر قل رقم</h4></td>
+                                        </tr>
+                                        <tr style="page-break-inside: avoid;">
+                                            <td width=15.0% style="text-align: left; border-right: 1px solid #ccc;border-bottom:  1px solid#ccc;"><h4>ادھارکی رقم</h4></td>
+                                            <td width=1% style="text-align: left; font-style:normal ;border-left: 1px solid  #ccc;border-bottom:  1px solid#ccc; font-size:15px; color: black ;padding: 0px;"><h4>{GrandTotalSumm}</h4></td>
+                                        </tr>
+                                        <tr style="page-break-inside: avoid">
+                                            <td width=15.0% style="text-align: left; border-right: 1px solid #ccc;border-bottom:  1px solid#ccc;"><h4>وصولی کی رقم</h4></td>
+                                            <td width=1% style="text-align: left; font-style:normal ;border-left: 1px solid  #ccc;border-bottom:  1px solid#ccc; font-size:15px; color: black ;padding: 0px;"><h4>{GrandTotalAmountRcvdSumm}</h4></td>
+                                        </tr>
+                                        <tr style="page-break-inside: avoid">
+                                            <td width=15.0% style="text-align: left; border-right: 1px solid #ccc;border-bottom:  1px solid#ccc;"><h4>ادھارکی بقایا رقم</h4></td>
+                                            <td width=1% style="text-align: left; font-style:normal; border-left: 1px solid  #ccc;border-bottom:  1px solid#ccc; font-size:15px; color: black ;padding: 0px;"><h4>{TotalRemainingAmountSumm}</h4></td>
+                                        </tr>                                 
+                                </table>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

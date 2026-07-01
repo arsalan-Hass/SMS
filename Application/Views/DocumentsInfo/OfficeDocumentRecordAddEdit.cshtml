@@ -1,0 +1,349 @@
+﻿@model BusinessObject.Module.DocumentsInfo.DocumentsInfoRecord
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.AddOfficeDocumentRecord;
+    if (ViewBag.Page == "Edit")
+    {
+        //DivShow = "show";
+        //ActionbuttonDiv = "col-lg-6 col-md-6";
+        //TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("OfficeDocumentRecordSaveAddEdit", "DocumentsInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveOfficeDocumentRecord", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordID)
+
+       
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveOfficeDocumentRecord()" data-priv="true" id="POSDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordSystemCode, new { data_required = "false", @id = "OfficeDocumentRecordSystemCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.Code</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordCode, new { data_required = "true", @id = "OfficeDocumentRecordCode", @class = "input__field input__field--yoshiko notChanged " })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code">@RHome.Code</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordCourtesyOf, new { @id = "OfficeDocumentRecordCourtesyOf", @class = "input__field input__field--yoshiko notChanged" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CourtesyOf / @RHome.IssuanceReceived">@RHome.CourtesyOf / @RHome.IssuanceReceived</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordDetail, new { @id = "OfficeDocumentRecordDetail", @class = "input__field input__field--yoshiko" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Detail">@RHome.Detail</span>
+                                </label>
+                            </span>
+                        </div>
+
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordTag, new { @id = "OfficeDocumentRecordTag", @class = "input__field input__field--yoshiko notChanged" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Tag">@RHome.Tag</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordSource, new { @id = "OfficeDocumentRecordSource", @class = "input__field input__field--yoshiko notChanged " })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Source">@RHome.Source</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordTitle, new { @id = "OfficeDocumentRecordTitle", data_required = "false", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Title">@RHome.Title</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordDepartmentID, new SelectList(Model.Department, "DepartmentId", "Title"), "--Select--", new { @id = "DepartmentId", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DepartName*"></span>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordDocumentsDate, new { @maxlength = "10", data_required = "true", @id = "OfficeDocumentRecordDocumentsDate", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DocumentsDate">@RHome.DocumentsDate</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordContact, new { @id = "OfficeDocumentRecordContact", @class = "input__field input__field--yoshiko notChanged" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Contact">@RHome.Contact</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordAddress, new { @id = "OfficeDocumentRecordAddress", data_required = "false", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Address2">@RHome.Address2</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordWhereSafe, new { @id = "OfficeDocumentRecordWhereSafe", @class = "input__field input__field--yoshiko notChanged" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.WhereSafe">@RHome.WhereSafe</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordObservation, new { @id = "OfficeDocumentRecordObservation", data_required = "false", @maxlength = "15", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Observations">@RHome.Observations</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordDate, new { @maxlength = "10", data_required = "true", @id = "OfficeDocumentRecordDate", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-2 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordMonth, new { @id = "OfficeDocumentRecordMonth", @class = "input__field input__field--yoshiko notChanged" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Month">@RHome.Month</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-2 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecords.OfficeDocumentRecordYear, new { @id = "OfficeDocumentRecordYear", data_required = "false", @maxlength = "15", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Year">@RHome.Year</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>                  
+                </div>
+            </div>
+
+        <div class="row">
+            <div class="row page-title">
+                <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.DetailsOfficeDocumentRecordList</h2>
+                <div class="col-md-2 position-float-left">
+                    <a class="btn btn-primary pull-right rtl-float add-OfficeDocumentRecordItemDeatils  webprductsicon" data-priv="true" data-added="0"> <i class="glyphicon glyphicon-plus pull-right rtl-float"></i></a>
+
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl_posts_OfficeDocumentRecordItemDeatils">
+                <thead>
+                    <tr>
+                        <th class="text-align-ur">#</th>
+                        <th class="text-align-ur">@RHome.ItemTitle</th>
+                        <th class="text-align-ur">@RHome.ItemWiseDetail</th>
+                        <th class="text-align-ur">@RHome.WhereSafe</th>
+                        <th class="text-align-ur">@RHome.Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl_posts_body_OfficeDocumentRecordItemDeatils">
+                    @if (Model.OfficeDocumentRecordItemDeatils != null)
+                    {
+                        for (int i = 0; i < Model.OfficeDocumentRecordItemDeatils.Count; i++)
+                        {
+                            @Html.HiddenFor(model => Model.OfficeDocumentRecordItemDeatils[i].OfficeDocumentRecordItemDetailID)
+                            <tr id="recGI2-@(i + 1)">
+                                <td><span class="sn2">@(i + 1)</span>.</td>
+                                <td class="col-md-5">
+                                    @Html.TextBoxFor(model => Model.OfficeDocumentRecordItemDeatils[i].OfficeDocumentRecordItemName, new { data_required = "false", @id = "OfficeDocumentRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                                </td>
+                                <td class="col-md-5">
+                                    @Html.TextBoxFor(model => Model.OfficeDocumentRecordItemDeatils[i].OfficeDocumentRecordItemDetail, new { data_required = "false", @id = "OfficeDocumentRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                                </td>
+                                @if (@ViewBag.Page == "Add")
+                                {
+                                    <td>
+                                        @Html.TextBoxFor(model => model.OfficeDocumentRecordItemDeatils[i].WhereToSafeURL, new { type = "file", @id = "OfficeDocumentRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td>
+                                        <a href="@Model.OfficeDocumentRecordItemDeatils[i].OfficeDocumentRecordWherSafeURL" target="_blank">link</a>
+                                    </td>
+                                }
+                                <!--<td>
+                                <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                                @*@Html.CheckBoxFor(model => Model.OfficeDocumentRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                                <!--</td>-->
+
+
+                                <td><a class="btn btn-xs delete-OfficeDocumentRecordItemDeatils webprductsicon " data-priv="true" id="@Model.OfficeDocumentRecordItemDeatils[i].OfficeDocumentRecordItemDetailID" data-id="@(i + 1)"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr id="recGI2-1">
+                            <td><span class="sn2">1</span>.</td>
+                            <td class="col-md-5">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecordItemDeatils[0].OfficeDocumentRecordItemName, new { data_required = "false", @id = "OfficeDocumentRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                            </td>
+                            <td class="col-md-5">
+                                @Html.TextBoxFor(model => Model.OfficeDocumentRecordItemDeatils[0].OfficeDocumentRecordItemDetail, new { data_required = "false", @id = "OfficeDocumentRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                            </td>
+                            @if (@ViewBag.Page == "Add")
+                            {
+                                <td>
+                                    @Html.TextBoxFor(model => model.OfficeDocumentRecordItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "OfficeDocumentRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <a href="@Model.OfficeDocumentRecordItemDeatils[0].OfficeDocumentRecordWherSafeURL" target="_blank">link</a>
+                                </td>
+                            }
+                            <!--<td>
+                            <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                            @*@Html.CheckBoxFor(model => Model.OfficeDocumentRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                            <!--</td>-->
+
+                            <td><a class="btn btn-xs delete-OfficeDocumentRecordItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div style="display:none;">
+                <table id="sample_table_OfficeDocumentRecordItemDeatils">
+                    <tr id="">
+                        <td><span class="sn2"></span>.</td>
+                        <td class="col-md-5">
+                            @Html.TextBoxFor(model => Model.OfficeDocumentRecordItemDeatils[0].OfficeDocumentRecordItemName, new { data_required = "false", @id = "OfficeDocumentRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                        </td>
+                        <td class="col-md-5">
+                            @Html.TextBoxFor(model => Model.OfficeDocumentRecordItemDeatils[0].OfficeDocumentRecordItemDetail, new { data_required = "false", @id = "OfficeDocumentRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                        </td>
+                        @if (@ViewBag.Page == "Add")
+                        {
+                            <td>
+                                @Html.TextBoxFor(model => model.OfficeDocumentRecordItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "OfficeDocumentRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                <a href="@Model.OfficeDocumentRecordItemDeatils[0].OfficeDocumentRecordWherSafeURL" target="_blank">link</a>
+                            </td>
+                        }
+                        <!--<td>
+                        <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                        @*@Html.CheckBoxFor(model => Model.OfficeDocumentRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                        <!--</td>-->
+
+                        <td><a class="btn btn-xs delete-OfficeDocumentRecordItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="CustomOfficeDocumentRecordAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var OfficeDocumentRecordID = "";}
+@if (Model.OfficeDocumentRecords != null && Model.OfficeDocumentRecords.OfficeDocumentRecordID != 0) { OfficeDocumentRecordID = Model.OfficeDocumentRecords.OfficeDocumentRecordID.ToString(); }
+
+<script>
+    var OfficeDocumentRecordID_ = '@OfficeDocumentRecordID';
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var MsgCardNumberAlreadyUsed = "@RHome.MsgCardNumberAlreadyUsed";
+    var ItemDeleteMsg = '@RHome.ItemDeleteMsg';
+    var AddMsg = '@RHome.FormAddMsg';
+    var UpdateMsg = '@RHome.FormUpdateMsg';
+</script>
+
+<script src="~/Scripts/DocumentsInfo/OfficeDocumentRecordAddEdit.js"></script>

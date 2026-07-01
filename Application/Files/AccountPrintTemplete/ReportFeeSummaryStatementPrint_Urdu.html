@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction: rtl;font-family: 'Tagesschrift';">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="4%" style="text-align: center;"><h4>نمبر شمار<br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4>طالب علم کا کوڈ <br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4>طالب علم کا نام <br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4> افتتاحی مہینہ<br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4> اختتامی مہینہ<br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4>ادائیگی کا طریقہ </h4></td>
+                                <td width="8%" style="text-align: center;"><h4> رقم</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> ملاحظات</h4></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {td}
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <br />
+    <table width='600' border='0' align='left' cellpadding='0' cellspacing='0'>
+        <tr>         
+            <td style='text-align: left;padding-left: 60px; font-size: 18px;' width='100'>
+                <br>
+                <strong>کل رقم :{TotalAmount}</strong>
+                <br>
+                <br>
+            </td>           
+        </tr>
+        <tr></tr>
+    </table>
+</body>
+</html>

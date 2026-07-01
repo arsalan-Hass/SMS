@@ -1,0 +1,272 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.ItemList;
+
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+<style>
+    .container {
+        margin-right: 215px !important;
+    }
+</style>
+<div class="row page-title" style="width: 1300px;">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.ItemList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/Item/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+       <span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true"  title="@RHome.ActiveInactive"><img src="~/Images/turn-off.svg" /></span>
+        <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="FindItemImportDoc(this);" data-priv="true" id="ItemImportFilter" title="@RHome.DataImport"><img src="~/Images/cloud-computing.svg"></span>
+        <span class="cloudicon1 webprductsicon webprductsiconenroll newiconpromo" onclick="btnItemDocExport_onclick();" data-priv="true" id="ActionButtonExport" title="@RHome.DataExport"><img src="/Images/cloud-computing1.png"></span>
+         @*<span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="Delete"><img src="~/Images/close.svg"></span>
+    <span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables" style="width: 1340px;">
+        <div class="@RtlClass">
+            <div id="DivListItems"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+<div id="CustomAlertItemDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ItemImport" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-header custommodalheader">
+            Item Import Document
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            @using (Ajax.BeginForm("SaveItemImportDocument", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmItemDocImport", enctype = "multipart/form-data", autocomplete = "off" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 addrep position-float-right">
+
+                            <div class="col-md-12">
+                                <div class="col-md-12 downloadtext" >
+                                    <span class="downloadicon" id="TemplateDownloadButton" onclick="btn_SampleDownload()" title="Template sample download" data-dl="false"><img style="width:30px ; margin-right:15px " src="/Images/download-icon.png"> Download sample template</span>
+                                </div>
+                           </div>
+
+                            <div class="row">
+                              
+                                <div class="col-md-12 upload position-float-right">
+                                    <label class="col-md-3 control-label  m_top">
+                                        Select file
+                                    </label>
+                                    <input type="file" id="Path" name="PathItem" class="notChanged" />
+                                    @*<span style="color: red; display: none;" id="IncorrectionExtension">Incorrect File - only .xls files allowed</span>*@
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="ImportConfirm" type="button" onclick="SaveItemDoc();" class="exportbtn" disabled="disabled">Yes,Import</button>
+                                </div>
+
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="btnCancel" type="button" onclick="ResetImportModal();" data-dismiss="modal" class="modalok">Go Back</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+<div id="ItemExport" class="modal fade" role="dialog">
+    <div class="modal-dialog customermodalmain">
+        <div class="modal-header custommodalheader">
+            Export Item Documents
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="ExAll" class=""><input type="radio" id="exportall" name="radio-group" class="clsRadio"><label for="exportall">Export All Items</label></div>
+                        <div id="ExOnly" class="mar-top10" style="display: none;"><input type="radio" id="exportonly" name="radio-group" class="clsRadio"><label for="exportonly">Only Selected Department</label></div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnYes" type="button" data-dismiss="modal" class="exportbtn" onclick="btnItemDocExport_Callback();">Yes, Export</button></div>
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok">Go Back</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="CustomItemAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* User List Template PopUp *@
+
+<script type="text/x-kendo-template" id="ItemListTemplate">
+
+    # var _statusclass = ''; #
+
+    #  if (Status.toLowerCase() == "active" || Status == "فعال" ) {#
+    #_statusclass = "statusactive";#
+    #  } else if (Status.toLowerCase() == "inactive" || Status == "غیر فعال") {#
+    #_statusclass = "statusinactive";#
+    #  } #
+
+    # var LocationStore = '';# 
+    # if (LocationInStoreId == 1){#
+    #LocationStore = "@RHome.ItemLocationRoom";#
+    #} else if (LocationInStoreId  == 2) {#
+    #LocationStore = "@RHome.ItemLocationLine";#
+    #} else if (LocationInStoreId  == 3) {#
+    #LocationStore = "@RHome.ItemLocationRack";#
+    #}#
+
+
+    <tr class="pointer table" data-id="#:ID#">
+
+        <td align="center" valign="middle" class="#:_statusclass#">
+            <input type="checkbox" id="#:ID#" class="clsAction">
+            <label for="#:ID#">#:Status#</label>
+        </td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ItemCode#">#:ItemCode#</td>
+        <td class="td-urdu-direction" align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ItemName#">#:ItemName#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ItemCode#">#:Price#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ItemCode#">#:UnitMeasures#</td>
+        
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:LocationStore#">#:LocationStore#  #:LocationInStoreDetail#</td>
+        @*<td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:LocationInStoreDetail#">#:LocationInStoreDetail#</td>*@
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ItemInStock#">#:ItemInStock#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:DepartmentName#">#:DepartmentName#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ItemTypeName#">#:ItemTypeName#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ItemSubType#">#:ItemSubType#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ItemInStoreType#">#:ItemInStoreType#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:JamiaLocation#">#:JamiaLocation#</td>
+        <td valign="middle" onclick="ItemClickEvent(this)" data-ItemId="#:ID#" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "dd/MM/yyyy")#</td>
+        @*<td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ModifiedBy#">#:ModifiedBy#</td>
+    <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ModifiedDate#">
+
+        #:kendo.toString(kendo.parseDate(ModifiedDate), "MM/dd/yyyy")#
+    </td>*@
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:ID#" onclick="ItemClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:ID#" onclick="ConfirmDeleteItem(this)"><img src="../../Images/close.svg"></span>
+
+            @*<span class="circle-small userlock bg-red webprductsicon webprductsiconenroll" title="Locked" onclick="" style="display:#:lockspan#"><img src="#:src_#"></span>*@
+
+        </td>
+        <input class="clsItemID" type="hidden" value="#:ID#" />
+        
+
+    </tr>
+
+</script>
+
+<script>
+    @*// var userid__ = '@Model.UserID';*@
+    @*var LanguageParam = "@LanguageValue.ToString()";*@
+    var itemcode = "@RHome.ItemCode";
+    var itemName = "@RHome.ItemName";
+    var itemName_en = "@RHome.ItemEnglish";
+    var itemName_ur = "@RHome.ItemUrdu";
+    var itemPrice = "@RHome.Price";
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var itemUnitMeasures = "@RHome.UnitMeasures"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+
+    var Status = "@RHome.Status";
+    var updateMsg = "@RHome.SupplierUpdateMsg"
+    var ConfirmDeleteMsg = "@RHome.ConfirmSupplierDelete"
+    var ConfirmStatusMsg = "@RHome.ConfirmItemStatus"
+    var AddMsg = "@RHome.SupplierAddMsg"
+    var Atleastone = "@RHome.OneItem"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var ItemStatusMsg = "@RHome.ItemStatusMsg"
+    var LocationInStore = "@RHome.ItemLocationStore"
+    var ItemInStock = "@RHome.ItemInStock"
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var DeptTitle = '@RHome.DeptTitle'
+    var ItemTypeName = '@RHome.ItemTypeLable'
+    var ItemSubTypeName = '@RHome.ItemSubTypeLable'
+    var Store = '@RHome.Store'
+    var JamiaLoaction = '@RHome.JamiaLocation'
+
+</script>
+<script src="~/Scripts/Items/ItemList.js"></script>

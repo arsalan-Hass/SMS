@@ -1,0 +1,313 @@
+﻿@model BusinessObject.Module.StudentInfo.StudentInfo
+
+<div class="row">
+    <div style="border-style:dashed;margin-bottom:50px;" class="col-md-12 addrep position-float-right">
+
+        <div class="row">
+            <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">1.Covenant</h2>
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    I &nbsp;@Html.TextBoxFor(model => Model.StdComittment.Main, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    Father Name &nbsp;@Html.TextBoxFor(model => Model.StdComittment.Wald, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    Provinces &nbsp;@Html.TextBoxFor(model => Model.StdComittment.Sakin, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line" })
+                </label>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    District &nbsp;@Html.TextBoxFor(model => Model.StdComittment.Elaqa, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line" })
+                </label>
+            </div>
+        </div>
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <label>
+                    Al-Urwa Al-Wathqi University As the head of the family, I allow him to take me to the university and he will abide by the terms and conditions of the university.
+                </label>
+            </div>
+        </div>
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <label>
+                    Student Name   I &nbsp;@Html.TextBoxFor(model => Model.StdComittment.Main, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <label>
+                    Signature &nbsp;
+                </label>
+                <div>
+                    <div style="background:#f5f5f5;">
+                        <canvas id="signature-pad-C1" class="signature-pad" width=400 height=200></canvas>
+                        <div id="divsignature-pad-C1" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                    </div>
+                    <div>
+                        <button id="clear-C1">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div style="border-style:dashed;margin-bottom:50px;" class="col-md-12 addrep position-float-right">
+
+        <div class="row">
+            <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">2.Permission of parent / guardian</h2>
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    I &nbsp;@Html.TextBoxFor(model => Model.StdParentComittment.Main, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    Father Name &nbsp;@Html.TextBoxFor(model => Model.StdParentComittment.Wald, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    As the head of the family,
+                </label>
+            </div>
+        </div>
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <label>
+                    I allow him to take me to the university and he will abide by the terms and conditions of the university.
+                </label>
+            </div>
+        </div>
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <label>
+                    Name   I &nbsp;@Html.TextBoxFor(model => Model.StdParentComittment.Main, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <label>
+                    Signature &nbsp;
+                </label>
+                <div>
+                    <div style="background:#f5f5f5;">
+                        <canvas id="signature-pad-C2" class="signature-pad" width=400 height=200></canvas>
+                        <div id="divsignature-pad-C2" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                    </div>
+                    <div>
+                        <button id="clear-C2">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div style="border-style:dashed;margin-bottom:50px;" class="col-md-12 addrep position-float-right">
+
+        <div class="row">
+            <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">3.Guarantor </h2>
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    I &nbsp;@Html.TextBoxFor(model => Model.StdGuarrentyComittment.Main, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    Father Name &nbsp;@Html.TextBoxFor(model => Model.StdGuarrentyComittment.Wald, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <label>
+                    NIC NO &nbsp;@Html.TextBoxFor(model => Model.StdGuarrentyComittment.NIC, new { data_required = "false", @maxlength = "15", @id = "IntroducerNIC7", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line nic-format" })
+                </label>
+            </div>
+        </div>
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    Provinces &nbsp;@Html.TextBoxFor(model => Model.StdGuarrentyComittment.Sakin, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line" })
+                </label>
+            </div>
+            <div class="col-lg-5 col-md-6 col-sm-12">
+                <label>
+                    I guarantee that the applicant  &nbsp;@Html.TextBoxFor(model => Model.StdGuarrentyComittment.Main, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-12">
+                <label>
+                    Father Name  &nbsp;@Html.TextBoxFor(model => Model.StdGuarrentyComittment.Wald, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+        </div>
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <label>
+                    for admission in this university will abide by the rules and regulations of the madrassa and will not leave the education of the madrassa incomplete. I will be obliged to pay the amount according to Shariah, moral and legal and in case of non-payment by the applicant I promise and guarantee that I will pay the amount myself.
+                </label>
+            </div>
+        </div>
+
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <label>
+                    Name   I &nbsp;@Html.TextBoxFor(model => Model.StdGuarrentyComittment.Main, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line no-numbers" })
+                </label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <label>
+                    Signature &nbsp;
+                </label>
+                <div>
+                    <div style="background:#f5f5f5;">
+                        <canvas id="signature-pad-C3" class="signature-pad" width=400 height=200></canvas>
+                        <div id="divsignature-pad-C3" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                    </div>
+                    <div>
+                        <button id="clear-C3">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div style="border-style:dashed;margin-bottom:50px;" class="col-md-12 addrep position-float-right">
+
+        <div class="row">
+            <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">4.Authorized Persons for Contact </h2>
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <table class="table table-bordered" id="tbl_ActivitiecRIMSCU">
+                    <thead>
+                        <tr>
+                            <th class="text-align-ur">#</th>
+                            <th class="text-align-ur">Name</th>
+                            <th class="text-align-ur">Relation</th>
+                            <th class="text-align-ur">Contact No</th>
+                            <th class="text-align-ur">NIC</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ActivitiecRIMSCU_body">
+                        <tr id="recActivitiecRIMSCU-1">
+                            <td><span class="snActivitiecRIMSCU">1</span>.</td>
+                            <td contenteditable="false">
+                                @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[0].AuthorizerName, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px  no-numbers" })
+                            </td>
+                            <td contenteditable="false">
+                                @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[0].AuthorizerRelation, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px  no-numbers" })
+                            </td>
+                            <td contenteditable="false">
+                                @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[0].AuthorizerContact, new { data_required = "false", @maxlength = "12", @id = "RelativeContact7", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px mobile-format" })
+                            </td>
+                            <td contenteditable="false">
+                                @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[0].AuthorizerNIC, new { data_required = "false", @maxlength = "15", @id = "IntroducerNIC7", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px nic-format" })
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-12 col-md-6 col-sm-12">
+                <label>
+                    Current Address @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[0].AuthorizerCurrAddress, new { data_required = "false", @maxlength = "150", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line", @style = "width: 900px;" })
+                </label>
+            </div>
+        </div>
+
+        <div style="margin-top:50px;" class="row">
+
+            <div class="col-lg-12 col-md-6 col-sm-12">
+                <label>
+                    Permanent Address @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[0].AuthorizerPermAddress, new { data_required = "false", @maxlength = "150", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line", @style = "width: 900px;" })
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="row">
+
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <table class="table table-bordered" id="tbl_ActivitiecRIMSCU">
+                        <thead>
+                            <tr>
+                                <th class="text-align-ur">#</th>
+                                <th class="text-align-ur">Name</th>
+                                <th class="text-align-ur">Relation</th>
+                                <th class="text-align-ur">Contact No</th>
+                                <th class="text-align-ur">NIC</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ActivitiecRIMSCU_body">
+                            <tr id="recActivitiecRIMSCU-1">
+                                <td><span class="snActivitiecRIMSCU">2</span>.</td>
+                                <td contenteditable="false">
+                                    @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[1].AuthorizerName, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px  no-numbers" })
+                                </td>
+                                <td contenteditable="false">
+                                    @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[1].AuthorizerRelation, new { data_required = "false", @maxlength = "30", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px  no-numbers" })
+                                </td>
+                                <td contenteditable="false">
+                                    @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[1].AuthorizerContact, new { data_required = "false", @maxlength = "12", @id = "RelativeContact7", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px mobile-format" })
+                                </td>
+                                <td contenteditable="false">
+                                    @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[1].AuthorizerNIC, new { data_required = "false", @maxlength = "15", @id = "IntroducerNIC7", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px nic-format nic-format" })
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="margin-top:50px;" class="row">
+
+                <div class="col-lg-12 col-md-6 col-sm-12">
+                    <label>
+                        Current Address @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[1].AuthorizerCurrAddress, new { data_required = "false", @maxlength = "150", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line", @style = "width: 900px;" })
+                    </label>
+                </div>
+            </div>
+
+            <div style="margin-top:50px;" class="row">
+
+                <div class="col-lg-12 col-md-6 col-sm-12">
+                    <label>
+                        Permanent Address @Html.TextBoxFor(model => Model.StdAuthorizeContactDetail[1].AuthorizerPermAddress, new { data_required = "false", @maxlength = "150", @id = "ActivitiesNameD", @class = "input--yoshiko  input__field--yoshiko notChanged width-170px buttom-line", @style = "width: 900px;" })
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

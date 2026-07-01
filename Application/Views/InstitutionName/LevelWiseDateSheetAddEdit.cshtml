@@ -1,0 +1,355 @@
+﻿@model Entity.InstitutionLevelWiseDateSheet
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    ViewBag.Title = RHome.AddLevelWiseDateSheet + " " + RHome.AddEditTitle;
+
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+    }
+
+}
+
+@using (Ajax.BeginForm("LevelWiseDateSheetAddEdit", "InstitutionName", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveInstitutionLevelWiseDateSheet", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+
+    @Html.HiddenFor(model => Model.LevelWiseDateSheetID)
+    @Html.Hidden("NatureOfExam")
+    <div class="row page-title">
+        <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+        <div class="col-md-8 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveLevelWiseDateSheet()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetCode, new { data_required = "true", @id = "LevelWiseDateSheetCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="First Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code*">@RHome.Code*</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @if (Model.LevelWiseDateSheetDate != null)
+                        {
+                            @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate, new { data_required = "true", @id = "LevelWiseDateSheetDate", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate, new { data_required = "true", @id = "LevelWiseDateSheetDate", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                        }
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.LevelWiseDateSheetLevel, new SelectList(ViewBag.ListRollNumber, "Value", "Text"), "--Select--", new { @id = "LevelWiseDateSheetLevel", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", onchange = "GetAllInfosByExamLevels(this.value);" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Rank"></span>
+                    </span>
+                </div>
+                <div style="margin-top:20px; margin-top:20px; margin-bottom:20px; display: flex;flex-direction: row;align-items: center;justify-content: center;" class="col-md-2 typechecking123 position-float-right">
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        @*<span class="input__label-content input__label-content--yoshiko" style="font-weight: bold;font-size: large;" data-content="@RHome.NatureOfExam">@RHome.NatureOfExam</span>*@
+                    </label>
+                    <span class="checktypeGender activecheck">@REPPortal.Content.Texts.RHome.Annually</span>
+                    <label class="switch">
+                        @if (Model.NatureOfExam == null || Model.NatureOfExam == @RHome.Annually)
+                        {
+                            @Html.CheckBox("_isNatureOfExam", true, new { @class = "notChanged",@id = "_isNatureOfExam" })
+                        }
+                        else if (Model.NatureOfExam == @RHome.Renewal)
+                        {
+                            @Html.CheckBox("_isNatureOfExam", false, new { @class = "notChanged", @id = "_isNatureOfExam" })
+                        }
+
+                        <span class="slider round"></span>
+                    </label><span class="checktypeGender inactivecheck">@REPPortal.Content.Texts.RHome.Renewal</span>
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-md-2 position-float-right" style="width: 155px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet1, new { @id = "LevelWiseDateSheet1", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="1 @RHome.Subject ">1 @RHome.Subject </span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="position: relative;left: 65px;width: 41px; bottom:-22px;">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate1, new { @id = "LevelWiseDateSheetDate1", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="1 @RHome.Date">1 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right" style="width: 155px;position: relative; right: 200px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet2, new { @id = "LevelWiseDateSheet2", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="2 @RHome.Subject">2 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="width: 41px;position: relative; right: 140px; bottom:-22px">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate2, new { @id = "LevelWiseDateSheetDate2", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="2 @RHome.Date">2 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right" style="width: 155px;position: relative; right: 410px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet3, new { @id = "LevelWiseDateSheet3", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="3 @RHome.Subject">3 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="width: 41px; position: relative; right: 350px; bottom: -20px;">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate3, new { @id = "LevelWiseDateSheetDate3", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="3 @RHome.Date">3 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-md-2 position-float-right" style="width: 155px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet4, new { @id = "LevelWiseDateSheet4", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="4 @RHome.Subject">4 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="position: relative;left: 65px;width: 41px; bottom:-22px;">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate4, new { @id = "LevelWiseDateSheetDate4", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="4 @RHome.Date">4 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right" style="width: 155px;position: relative; right: 200px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet5, new { @id = "LevelWiseDateSheet5", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="5 @RHome.Subject">5 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="width: 41px;position: relative; right: 140px; bottom:-22px">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate5, new { @id = "LevelWiseDateSheetDate5", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="5 @RHome.Date">5 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right" style="width: 155px;position: relative; right: 410px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet6, new { @id = "LevelWiseDateSheet6", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="6 @RHome.Subject">6 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="width: 41px; position: relative; right: 350px; bottom: -20px;">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate6, new { @id = "LevelWiseDateSheetDate6", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="6 @RHome.Date">6 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-md-2 position-float-right" style="width: 155px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet7, new { @id = "LevelWiseDateSheet7", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="7 @RHome.Subject ">7 @RHome.Subject </span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="position: relative;left: 65px;width: 41px; bottom:-22px;">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate7, new { @id = "LevelWiseDateSheetDate7", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="7 @RHome.Date">7 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right" style="width: 155px;position: relative; right: 200px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet8, new { @id = "LevelWiseDateSheet8", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="8 @RHome.Subject">8 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="width: 41px;position: relative; right: 140px; bottom:-22px">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate8, new { @id = "LevelWiseDateSheetDate8", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="8 @RHome.Date">8 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right" style="width: 155px;position: relative; right: 410px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet9, new { @id = "LevelWiseDateSheet9", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="9 @RHome.Subject">9 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="width: 41px; position: relative; right: 350px; bottom: -20px;">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate9, new { @id = "LevelWiseDateSheetDate9", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="9 @RHome.Date">9 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-md-2 position-float-right" style="width: 155px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet10, new { @id = "LevelWiseDateSheet10", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="10 @RHome.Subject">10 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="position: relative;left: 65px;width: 41px; bottom:-22px;">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate10, new { @id = "LevelWiseDateSheetDate10", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="10 @RHome.Date">10 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right" style="width: 155px;position: relative; right: 200px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet11, new { @id = "LevelWiseDateSheet11", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="11 @RHome.Subject">11 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="width: 41px;position: relative; right: 140px; bottom:-22px">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate11, new { @id = "LevelWiseDateSheetDate11", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="11 @RHome.Date">11 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right" style="width: 155px;position: relative; right: 410px;">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheet12, new { @id = "LevelWiseDateSheet12", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="12 @RHome.Subject">12 @RHome.Subject</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="position-float-right" style="width: 41px; position: relative; right: 350px; bottom: -22px;">
+                    <span>
+                        @Html.TextBoxFor(model => Model.LevelWiseDateSheetDate12, new { @id = "LevelWiseDateSheetDate12", @class = "input__field input__field--yoshiko notChanged  no-letters datepicker2", style = "width: 305px;" })
+                        <label>
+                            <span style="position:relative !important ; right:70px;bottom:60px;" data-content="12 @RHome.Date">12 @RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+
+
+<div id="ProjectConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomInstitutionDateSheetAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+</script>
+<script src="~/Scripts/InstitutionName/LevelWiseDateSheetAddEdit.js"></script>

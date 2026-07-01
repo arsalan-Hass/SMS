@@ -1,0 +1,477 @@
+﻿@model BusinessObject.Module.Account.Financial
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.DepartmentFinance;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+<div class="row">
+    @using (Ajax.BeginForm("FinancialAddEdit", "Account", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveFinancial", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.Financials.FinancialID)
+
+        <div class="@ActionbuttonDiv col-sm-12">
+
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveFinancial()" data-priv="true" id="FinancialDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div style="border-style: dashed; margin-bottom: 50px;" class="col-md-12 addrep position-float-right">
+                            <div class="row">
+                                <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">: @RHome.AccountOpeningFinan </h2>
+                            </div>
+                            <div class="row">
+                                <input type="file" id="file-input" name="file-input" onchange="encodeImagetoBase64(this)" style="display:none" />
+                                <div class="col-md-4 displayflex">
+                                    <h2 style="margin-top: -30px" class="">@RHome.ProfilePhoto</h2>
+                                    <div style="margin-top: -30px" id="container" class="imgcontainer widthheight150" onmouseover="imageDelete('check')" onmouseout="imageDelete('hide')">
+                                        <div class="box">
+                                            <div class="progress"></div>
+                                        </div>
+                                        <div class="v-align">
+                                            <div class="arrow"></div>
+                                        </div>
+                                        <img id="image-holder" class="image-holder notChanged" src="@ViewBag.ImageData">
+                                        @Html.HiddenFor(model => Model.PictureSrc, new { @class = "notChanged" })
+                                    </div>
+                                    <div class="delpic" onmouseover="imageDelete('check')" onmouseout="imageDelete('hide')" onclick="$('#PictureDeleteModal').modal('show')"></div>
+                                    <div class="removeprofileimg"><span><img src="~/Images/close2.svg"></span></div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="row" style="margin-top:80px;">
+                                        <div style="margin-top:40px;" class="col-md-1 position-float-right">
+                                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Code"></span>
+                                        </div>
+                                        <div class="col-md-4 position-float-right">
+                                            <span class="input input--yoshiko ">
+                                                @Html.TextBoxFor(model => Model.Financials.FinancialCode, new { data_required = "false", @id = "FinancialCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin-top:20px;">
+                                        <div style="margin-top:20px;" class="col-md-8 position-float-right">
+                                            <div class="col-md-4 position-float-right">
+                                                <input data_required="false" type="checkbox" name="FinancialType2" id="@RHome.ForStudent" value=1>
+                                                <label for="@RHome.ForStudent">@RHome.ForStudent</label>
+                                            </div>
+                                            <div class="col-md-4 position-float-right">
+                                                <input data_required="false" type="checkbox" name="FinancialType2" id="@RHome.ForWorker" value=2>
+                                                <label for="@RHome.ForWorker">@RHome.ForWorker</label>
+                                            </div>
+                                            <div class="col-md-4 position-float-right">
+                                                <input data_required="false" type="checkbox" name="FinancialType2" id="@RHome.ForDepartment" value=3>
+                                                <label for="@RHome.ForDepartment">@RHome.ForDepartment</label>
+                                            </div>
+                                            <div></div>
+                                            <div id="FinancialType22" class="col-md-8 position-float-right">
+                                                <label style="margin-bottom:18px; color:red" class="input__label input__label--yoshiko " for="FinancialType22">
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Name"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.Name, new { data_required = "true", @maxlength = "50", @id = "Name", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.Father2"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.FatherName, new { data_required = "true", @maxlength = "50", @id = "FatherName", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.DOB2"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.Dob, new { data_required = "false", @maxlength = "30", @id = "Dob", @class = "input__field input__field--yoshiko notChanged buttom-line  datepicker" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.Area"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.Area, new { data_required = "false", @maxlength = "100", @id = "Area", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.NIC"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.Nic, new { data_required = "false", @maxlength = "30", @id = "Nic", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.Mobile"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.Mobile, new { data_required = "false", @maxlength = "30", @id = "Mobile", @class = "input__field input__field--yoshiko notChanged buttom-line " })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.DepartName"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.Department, new { data_required = "false", @maxlength = "30", @id = "Department", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.ReferenceCodeNumber"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.CodeNo, new { data_required = "true", @maxlength = "30", @id = "CodeNo", @class = "input__field input__field--yoshiko notChanged buttom-line ", onkeyup = "FetchAccountNumber(this.value);" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Address2"></span>
+                                </div>
+                                <div class="col-md-10 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.Address, new { data_required = "false", @maxlength = "30", @id = "Address", @class = "input__field input__field--yoshiko notChanged buttom-line" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Responsibility"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.WorkResponsibility, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line " })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.BeginnerSalary"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.OpenSalary, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line " })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div style="border-style:dashed;margin-bottom:50px;" class="col-md-12 addrep position-float-right">
+
+                            <div class="row">
+                                <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">: @RHome.Verifier </h2>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Name"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.IntroductoryName, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.Father2"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.IntroductoryFatherName, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.NIC2"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.IntroductoryNic, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line ", onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.Mobile"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.IntroductoryMobile, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line mobile-format" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Address2"></span>
+                                </div>
+                                <div class="col-md-10 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.IntroductoryAddress, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line ", onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.PhoneNumber"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.IntroductoryMobile, new { data_required = "false", @maxlength = "15", @id = "IntroducerNIC6", @class = "input__field input__field--yoshiko notChanged buttom-line nic-format" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.Signature"></span>
+                                </div>
+                                <div class="col-md-5 position-float-right">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-C1" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-C1" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                    <div>
+                                        <button id="clear-C1">@RHome.Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div style="border-style:dashed;margin-bottom:50px;" class="col-md-12 addrep position-float-right">
+
+                            <div class="row">
+                                <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">: @RHome.HeirInformation </h2>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Name"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.NominatorName, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.Father2"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.NominatorFatherName, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.NIC2"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.NominatorNic, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.RelationshipAccountHolder"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.NominatorRelation, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Address2"></span>
+                                </div>
+                                <div class="col-md-10 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.NominatorAddress, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.PhoneNumber"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.NominatorMobile, new { data_required = "false", @maxlength = "15", @id = "IntroducerNIC6", @class = "input__field input__field--yoshiko notChanged buttom-line nic-format" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.Signature"></span>
+                                </div>
+                                <div class="col-md-5 position-float-right">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-C2" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-C2" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                    <div>
+                                        <button id="clear-C2">@RHome.Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div style="border-style:dashed;margin-bottom:50px;" class="col-md-12 addrep position-float-right">
+                            <div class="row">
+                                <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">: @RHome.ForOfficeUse </h2>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.CodeNumber"></span>
+                                </div>
+                                <div class="col-md-10 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.FinancialCode, new { data_required = "false", @maxlength = "30", @id = "Exercise", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Date"></span>
+                                </div>
+                                <div class="col-md-4 position-float-right">
+                                    <span class="input input--yoshiko ">
+                                        @Html.TextBoxFor(model => Model.Financials.OfficeDate, new { data_required = "false", @maxlength = "15", @id = "IntroducerNIC6", @class = "input__field input__field--yoshiko notChanged buttom-line datepicker" })
+                                    </span>
+                                </div>
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px left-line " data-content="@RHome.SignatureSuspiciousFinance"></span>
+                                </div>
+                                <div class="col-md-5 position-float-right">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-C3" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-C3" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                    <div>
+                                        <button id="clear-C3">@RHome.Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<div id="CustomAlertFinancialDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomFinancialAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@{var FinancialID = ""; var FinancialType2 = ""; var StdSpecimenSignC1 = ""; var StdSpecimenSignC2 = ""; var StdSpecimenSignC3 = ""; }
+@if (Model.Financials != null)
+{
+    FinancialID = Model.Financials.FinancialID.ToString();
+    FinancialType2 = Model.Financials.AccountTypID.ToString();
+
+    if (Model.Financials.IntroductorySign != null) { StdSpecimenSignC1 = "data:image/png;base64," + Model.Financials.IntroductorySign; }
+    if (Model.Financials.NominatorSign != null) { StdSpecimenSignC2 = "data:image/png;base64," + Model.Financials.NominatorSign; }
+    if (Model.Financials.OfficeSign != null) { StdSpecimenSignC3 = "data:image/png;base64," + Model.Financials.OfficeSign; }
+
+}
+<script>
+    var FinancialID_ = '@FinancialID';
+    var FinancialCode_ = '@FinancialType2';
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var SelectAnyOne = '@RHome.SelectAnyOne'
+    var FinancialType2_ = '@FinancialType2';
+    var StdSpecimenSignC1_ = '@StdSpecimenSignC1';
+    var StdSpecimenSignC2_ = '@StdSpecimenSignC2';
+    var StdSpecimenSignC3_ = '@StdSpecimenSignC3';
+    var picturesSource = '@ViewBag.ImageData';
+</script>
+<script src="~/Content/AdminPortalTheme/assets/js/signature_pad.min.js"></script>
+<script src="~/Scripts/Accounts/Financial.js"></script>

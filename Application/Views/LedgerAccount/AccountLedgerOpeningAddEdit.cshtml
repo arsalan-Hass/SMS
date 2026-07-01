@@ -1,0 +1,225 @@
+﻿@model BusinessObject.Module.LedgerAccount.AccountLedgerOpening
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.OpenNewAccLedger;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+<div class="row">
+    @using (Ajax.BeginForm("AccountLedgerOpeningAddEdit", "Account", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveAccountLedgerOpening", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.GeneralLedgerAccounts.Gen_Led_ID)
+        @Html.HiddenFor(model => Model.SupplierIDs)
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveAccountLedgerOpening()" data-priv="true" id="AccLedgerDetailSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GeneralLedgerAccounts.Gen_Led_Code, new { data_required = "false", @id = "Gen_Led_Code", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div id="div_NIC1" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GeneralLedgerAccounts.LedgerAccount, new { data_required = "true", @id = "LedgerAccount", @class = "input__field input__field--yoshiko notChanged ", autocomplete = "off", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LedgerAccNo*">@RHome.LedgerAccNo*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div style="margin-top:22px;display: flex;flex-direction: row;align-items: center;justify-content: center; width:330px" class="col-md-2 typechecking position-float-right">
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" style="font-weight: bold;font-size: large;" data-content="@RHome.CreditPermission">@RHome.CreditPermission</span>
+                            </label>
+                            <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.Yes</span>
+                            <label class="switch" style="width: 50px;margin-left: 10px;margin-right: 5px;">
+                                @if (Model.GeneralLedgerAccounts.Gen_Led_ID == 0 || Model.GeneralLedgerAccounts.CreditType == "YES")
+                                {
+                                    @Html.CheckBox("isCreditChecked", true, new { @class = "notChanged" })
+                                }
+                                else if (Model.GeneralLedgerAccounts.CreditType == "NO")
+                                {
+                                    @Html.CheckBox("isCreditChecked", false, new { @class = "notChanged" })
+                                }
+                                <span class="slider round"></span>
+                            </label><span class="checktype1 inactivecheck" style="margin-top: 4px;">@REPPortal.Content.Texts.RHome.No</span>
+                        </div>
+
+
+                        <div style="margin-top: 38px; margin-right: -75px; width: 100px; display: flex; flex-direction: row; align-items: center; justify-content: center; " class="position-float-right">
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" style="font-weight: bold;font-size: x-large;" data-content="@RHome.AddSupplier*"></span>
+                        </div>
+                        <div style="margin-top:13px;" class="position-float-right">
+                            <input type="checkbox" class="check" data-val="IsSupplierCheck" name="IsSupplierCheck" id="@RHome.SupplierTitle" value="IsSupplierCheck">
+                            <label for="@RHome.SupplierTitle"></label>
+                        </div>
+
+                        <div id="ToBeExamStatus" class="col-md-8 position-float-right">
+                            <label style="margin-bottom:18px; color:red" class="input__label input__label--yoshiko " for="ToBeExamStatus">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GeneralLedgerAccounts.Gen_Led_Tiltle, new { data_required = "true", @id = "Gen_Led_Tiltle", @class = "input__field input__field--yoshiko notChanged FCapital", @maxlength = 30 })
+                                @Html.DropDownListFor(model => Model.GeneralLedgerAccounts.Gen_Led_Tiltle, new SelectList(ViewBag.Supplier, "Value", "Text"), "---Select---", new { @id = "SupplierId", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "return GetGenLedTittle(this);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LedgerAccTitle">@RHome.LedgerAccTitle</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.GeneralLedgerAccounts.CurrencyID, new SelectList(Model.Currency, "CurrencyID", "CurrencyCode"), "--Select--", new { @id = "CurrencyID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Currency"></span>
+                            </span>
+                        </div>
+                        <div class="col-md-4  position-float-right" id="CreditAmount">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GeneralLedgerAccounts.CreditAmount, new { data_required = "true", @id = "CreditAmounts", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CreditAmount">@RHome.CreditAmount</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.GeneralLedgerAccounts.AccountTypeCode, new SelectList(ViewBag.ListChartOfAccount, "Value", "Text"), "---Select---", new { @id = "AccountTypeCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetAccountGroupCode(this);" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.AccountTypeCode*"></span>
+                            </span>
+
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.GeneralLedgerAccounts.AccountGroupCode, new SelectList(ViewBag.ListAccountGroup, "Value", "Text"), "---Select---", new { @id = "AccountGroupCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetAccountSubGroupCode(this);" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.AccountGroupCode*"></span>
+                            </span>
+
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.GeneralLedgerAccounts.AccountSubGroupCode, new SelectList(ViewBag.ListAccountSubGroup, "Value", "Text"), "---Select---", new { @id = "AccountSubGroupCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetIndividualAccountCode(this);" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.AccountSubGroupCode*"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.GeneralLedgerAccounts.IndividualAccountCode, new SelectList(ViewBag.ListIndividualAccount, "Value", "Text"), "---Select---", new { @id = "IndividualAccountCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.IndividualAccountCode*"></span>
+                            </span>
+                        </div>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="CustomAlertAccLedgerDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAccLedgerAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var CashDepositID = ""; var CashDepositType = ""; var PageType = "";}
+@if (Model.GeneralLedgerAccounts != null)
+{
+    CashDepositID = Model.GeneralLedgerAccounts.Gen_Led_ID.ToString();
+    CashDepositType = Model.GeneralLedgerAccounts.Gen_Led_ID.ToString();
+    PageType = Model.type;
+}
+
+<script>
+    var CashDepositID_ = '@CashDepositID';
+    var CashDepositCode_ = '@CashDepositType';
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var TryAgainMsg_ = '@RHome.TryAgainMsg';
+    var PageType_ = '@PageType';
+</script>
+<script src="~/Scripts/LedgerAccount/AccountLedgerOpeningAddEdit.js"></script>

@@ -1,0 +1,436 @@
+﻿@model BusinessObject.Module.StudentInfo.StudentFundDeposit
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    ViewBag.Title = RHome.AddFundDepositTittle;
+    Entity.User user_ = (Entity.User)Session[REPPortal.Properties.Resources.AdminSessionUsers];
+    var UserID = user_.UserID;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-12";
+    }
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+    }
+
+}
+<div class="row">
+    @using (Ajax.BeginForm("StudentFundDepositAddEdit", "StudentInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveStudentFundDeposit", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+
+        @Html.HiddenFor(model => Model.StudentFundDepositID)
+        @Html.HiddenFor(model => Model.Gender, new { @id = "Gender", @Value = @RHome.Male })
+
+        <div class="row page-title">
+            <h2 class="col-md-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+            <div class="col-md-6 textright position-float-left">
+                <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveStudentFundDeposit()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 addrep position-float-right">
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko urdu-input">
+                            @Html.TextBoxFor(model => Model.StudentFundDepositCode, new { data_required = "true", @id = "StudentFundDepositCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+
+
+                            <label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode*">@RHome.SystemCode*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.StudentName, new SelectList(ViewBag.ListStudentCode, "Value", "Text"), "***Select***", new { @id = "_StudentName", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", onchange = "GetAllStudentsByNames(this.value);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Name"></span>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.StudentCode, new { @id = "_StudentCode", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StudentCode">@RHome.StudentCode</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.StudentFatherName, new { @id = "_StudentFatherName", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.FatherName">@RHome.FatherName</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.Class, new { @id = "_Class", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Class">@RHome.Class</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.Area, new { @id = "_Area", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Area">@RHome.Area</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko ">
+                            @Html.TextBoxFor(model => Model.DateOfRemittance, new { @maxlength = "10", data_required = "true", @id = "DateOfRemittance", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateOfRemittance*">@RHome.DateOfRemittance*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.StudentFundDepositAmount, new { data_required = "true", @id = "Amount", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount">@RHome.Amount</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.StudentFundDepositTransID, new { @id = "TransactionID", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.TransactionID">@RHome.TransactionID</span>
+                            </label>
+                        </span>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <!--<div class="col-md-4 position-float-right">
+    <span class="input input--yoshiko">
+        @Html.TextBoxFor(model => Model.ResponseName, new { @id = "ResponseName", @class = "input__field input__field--yoshiko notChanged" })-->
+                    @*@Html.DropDownListFor(model => Model.PermissionID, new SelectList(ViewBag.ListStaffName, "Value", "Text"), "All", new { @id = "_StaffName", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })*@
+                    <!--<label class="input__label input__label--yoshiko" for="Phone Number">
+                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ResponseName">@RHome.ResponseName</span>
+            </label>
+        </span>
+    </div>-->
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko ">
+                            @Html.TextBoxFor(model => Model.DateOfEnrollment, new { @maxlength = "10", @id = "DateOfEnrollment", @class = "input__field input__field--yoshiko notChanged datepicker1" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateOfEnrollment*">@RHome.DateOfEnrollment*</span>
+                            </label>
+                        </span>
+                    </div>
+                    @if (UserID == 14284 || UserID == 3109)
+                    {
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko ">
+                                @Html.TextBoxFor(model => Model.DateOfReceive, new { @maxlength = "10", @id = "DateOfReceive", @class = "input__field input__field--yoshiko notChanged datepicker1" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ReceiptEntry">@RHome.ReceiptEntry</span>
+                                </label>
+                            </span>
+
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ReceiptNo, new { @id = "ReceiptNo", @class = "input__field input__field--yoshiko notChanged" })
+                                @*@Html.DropDownListFor(model => Model.PermissionID, new SelectList(ViewBag.ListStaffName, "Value", "Text"), "All", new { @id = "_StaffName", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })*@
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POReceiptNo">@RHome.POReceiptNo</span>
+                                </label>
+                            </span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-8 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ReceiptNo, new { @id = "ReceiptNo", @class = "input__field input__field--yoshiko notChanged" })
+                                @*@Html.DropDownListFor(model => Model.PermissionID, new SelectList(ViewBag.ListStaffName, "Value", "Text"), "All", new { @id = "_StaffName", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })*@
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POReceiptNo">@RHome.POReceiptNo</span>
+                                </label>
+                            </span>
+                        </div>
+                    }
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.CashSenderName, new { @id = "CashSenderName", @class = "input__field input__field--yoshiko notChanged" })
+                            @*@Html.DropDownListFor(model => Model.PermissionID, new SelectList(ViewBag.ListStaffName, "Value", "Text"), "All", new { @id = "_StaffName", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })*@
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CashSenderName">@RHome.CashSenderName</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.CashSenderMobileNo, new { @id = "CashSenderMobileNo", @class = "input__field input__field--yoshiko notChanged" })
+                            @*@Html.DropDownListFor(model => Model.PermissionID, new SelectList(ViewBag.ListStaffName, "Value", "Text"), "All", new { @id = "_StaffName", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })*@
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CashSenderMobileNo">@RHome.CashSenderMobileNo</span>
+                            </label>
+                        </span>
+                    </div>
+                    @if (UserID == 14284 || UserID == 3109)
+                    {
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{var selectList_type = new SelectList(new List<SelectListItem>
+                                                                                                                                    {new SelectListItem { Text = RHome.POPending, Value = "Pending" , Selected = true}, new SelectListItem { Text = RHome.POPaid, Value = "Paid" }, }, "Value", "Text");}
+                                @Html.DropDownListFor(model => Model.RecoveryEntry, selectList_type, new { @id = "RecoveryEntryType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Paid_Pending"></span>
+                            </span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{var selectList_type = new SelectList(new List<SelectListItem>
+                                                                                                                                    {new SelectListItem { Text = RHome.POPending, Value = "Pending" , Selected = true}, new SelectListItem { Text = RHome.POPaid, Value = "Paid" }, }, "Value", "Text");}
+                                @Html.DropDownListFor(model => Model.RecoveryEntry, selectList_type, new { @id = "RecoveryEntryType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @readonly = true })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Paid_Pending"></span>
+                            </span>
+                        </div>
+
+                    }
+                </div>
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextAreaFor(model => Model.Notes, new { @id = "Notes", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Notes">@RHome.Notes</span>
+                            </label>
+                        </span>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="row page-title">
+                <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.DocumentUpload</h2>
+                <div class="col-md-2 position-float-left">
+                    <a class="btn btn-primary pull-right rtl-float add-StudentFundDepositItemDeatils  webprductsicon" data-priv="true" data-added="0"> <i class="glyphicon glyphicon-plus pull-right rtl-float"></i></a>
+
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl_posts_StudentFundDepositItemDeatils">
+                <thead>
+                    <tr>
+                        <th class="text-align-ur">#</th>
+                        <th class="text-align-ur">@RHome.ItemTitle</th>
+                        <th class="text-align-ur">@RHome.WhereSafe</th>
+                        <th class="text-align-ur">@RHome.Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl_posts_body_StudentFundDepositItemDeatils">
+                    @if (Model.StudentFundDepositItemDeatils != null)
+                    {
+                        for (int i = 0; i < Model.StudentFundDepositItemDeatils.Count; i++)
+                        {
+                            @Html.HiddenFor(model => Model.StudentFundDepositItemDeatils[i].StudentFundDepositItemDetailID)
+                            <tr id="recGI2-@(i + 1)">
+                                <td><span class="sn2">@(i + 1)</span>.</td>
+                                <td class="col-md-5">
+                                    @Html.TextBoxFor(model => Model.StudentFundDepositItemDeatils[i].StudentFundDepositItemName, new { data_required = "false", @id = "StudentFundDepositItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                                </td>
+
+                                @if (@ViewBag.Page == "Add")
+                                {
+                                    <td>
+                                        @Html.TextBoxFor(model => model.StudentFundDepositItemDeatils[i].WhereToSafeURL, new { type = "file", @id = "StudentFundDepositWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td>
+                                        <a href="@Model.StudentFundDepositItemDeatils[i].StudentFundDepositWherSafeURL" target="_blank">link</a>
+                                    </td>
+                                }
+                                <!--<td>
+                                <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                                @*@Html.CheckBoxFor(model => Model.StudentFundDepositItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                                <!--</td>-->
+
+
+                                <td><a class="btn btn-xs delete-StudentFundDepositItemDeatils webprductsicon " data-priv="true" id="@Model.StudentFundDepositItemDeatils[i].StudentFundDepositItemDetailID" data-id="@(i + 1)"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr id="recGI2-1">
+                            <td><span class="sn2">1</span>.</td>
+                            <td class="col-md-5">
+                                @Html.TextBoxFor(model => Model.StudentFundDepositItemDeatils[0].StudentFundDepositItemName, new { data_required = "false", @id = "StudentFundDepositItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                            </td>
+
+                            @if (@ViewBag.Page == "Add" && Model.StudentFundDepositItemDeatils == null)
+                            {
+                                <td>
+                                    @Html.TextBoxFor(model => model.StudentFundDepositItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "StudentFundDepositWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                </td>
+                            }
+                            else if (@ViewBag.Page == "Edit" && Model.StudentFundDepositItemDeatils == null)
+                            {
+                                <td>
+                                    @Html.TextBoxFor(model => model.StudentFundDepositItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "StudentFundDepositWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <a href="@Model.StudentFundDepositItemDeatils[0].StudentFundDepositWherSafeURL" target="_blank">link</a>
+                                </td>
+                            }
+                            <!--<td>
+                            <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                            @*@Html.CheckBoxFor(model => Model.StudentFundDepositItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                            <!--</td>-->
+
+                            <td><a class="btn btn-xs delete-StudentFundDepositItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div style="display:none;">
+                <table id="sample_table_StudentFundDepositItemDeatils">
+                    <tr id="">
+                        <td><span class="sn2"></span>.</td>
+                        <td class="col-md-5">
+                            @Html.TextBoxFor(model => Model.StudentFundDepositItemDeatils[0].StudentFundDepositItemName, new { data_required = "false", @id = "StudentFundDepositItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                        </td>
+
+                        @if (@ViewBag.Page == "Add" && Model.StudentFundDepositItemDeatils == null)
+                        {
+                            <td>
+                                @Html.TextBoxFor(model => model.StudentFundDepositItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "StudentFundDepositWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                            </td>
+                        }
+                        else if (@ViewBag.Page == "Edit" && Model.StudentFundDepositItemDeatils == null)
+                        {
+                            <td>
+                                @Html.TextBoxFor(model => model.StudentFundDepositItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "StudentFundDepositWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                <a href="@Model.StudentFundDepositItemDeatils[0].StudentFundDepositWherSafeURL" target="_blank">link</a>
+                            </td>
+                        }
+                        <!--<td>
+                        <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                        @*@Html.CheckBoxFor(model => Model.StudentFundDepositItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                        <!--</td>-->
+
+                        <td><a class="btn btn-xs delete-StudentFundDepositItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    }
+</div>
+
+<div id="ProjectConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomStudentFundDepositAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var _StudName = "";}
+@if (Model.StudentFundDepositID != 0)
+{
+    _StudName = Model.StudentCode.ToString();
+}
+<script>
+    @*// var userid__ = '@Model.UserID';*@
+    var StudName = '@_StudName';
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+    var ItemDeleteMsg = '@RHome.ItemDeleteMsg';
+    var AddMsg = '@RHome.FormAddMsg';
+    var UpdateMsg = '@RHome.FormUpdateMsg';
+</script>
+<script src="~/Scripts/Studentinfo/StudentFundDepositAddEdit.js"></script>

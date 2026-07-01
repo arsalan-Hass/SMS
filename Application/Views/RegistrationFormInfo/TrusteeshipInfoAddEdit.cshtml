@@ -1,0 +1,264 @@
+﻿@model BusinessObject.Module.RegistrationInfo.TrusteeShipInfo
+@{ ViewBag.Title = RHome.AddDescriptionTrusteeShip;}
+
+<style>
+    #image-holder {
+        margin-top: 0px !important;
+        height: 300px !important;
+        width: 100% !important;
+    }
+</style>
+
+<div class="row">
+    @using (Ajax.BeginForm("TrusteeshipInfoSaveAddEdit", "TrusteeshipInfoSave", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveTrusteeshipInfo", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.TrusteeShipInfos.TrusteeShipInfoID)
+
+        <div class="row page-title">
+            <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+            <div class="col-md-8 textright position-float-left">
+                <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveTrusteeshipInfo()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+            </div>
+    </div>
+        <div class="row">
+            <div class="col-md-12 addrep position-float-right">
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.TrusteeShipInfos.TrusteeShipInfoCode, new { @maxlength = "10", data_required = "true", @id = "SerialNumber", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SerialNumber*">@RHome.SerialNumber*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            <span unselectable="on" class="k-picker-wrap k-state-default input--filled" aria-label="select" role="button" aria-controls="AdmissionDate_dateview">
+                                @Html.TextBoxFor(model => Model.TrusteeShipInfos.CardNumber, new { data_required = "false", @id = "CardNumber", @class = "input__field input__field--yoshiko notChanged ", title = "Card", @maxlength = 10, onkeyup = "FetchCardNumbers(this.value);", onkeypress = "return DigitsOnly(event)" })
+                                <span id="reset" unselectable="on" class="k-select" aria-label="select" role="button" aria-controls="AdmissionDate_dateview">
+                                    <span class="fa fa-refresh"></span>
+                                </span>
+                            </span>
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CardNo*">@RHome.CardNo*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-sm-4 position-float-right">
+                        <span class="input input--yoshiko position-float-right">
+                            @Html.DropDownListFor(model => Model.TrusteeShipInfos.STDJamiaCode, new SelectList(ViewBag.ListStudentCode, "Value", "Text"), "All", new { @id = "_StudentCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", onchange = "GetAllStudentsByCode(this.value);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.StudentCode"></span>
+                        </span>
+                    </div>
+                  
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.Name, new { @id = "Name", @class = "input__field input__field--yoshiko notChanged no-numbers disablefield", @maxlength = 30, @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Name*">@RHome.Name*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.Class, new { @maxlength = "10", @id = "Class", @class = "input__field input__field--yoshiko notChanged disablefield", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Class*">@RHome.Class*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-sm-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.FatherName, new { @id = "FatherName", @class = "input__field input__field--yoshiko notChanged  no-numbers disablefield", @maxlength = 30, @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Father2 / @RHome.Guardian*">@RHome.Father / @RHome.Guardian*</span>
+                            </label>
+                        </span>
+                    </div>
+                   
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 position-float-right">
+                        <span class="input input--yoshiko urdu-input">
+                            @Html.TextBoxFor(model => Model.CNIC, new { @id = "NIC1", data_required = "false", @maxlength = "30", @class = "input__field input__field--yoshiko notChanged disablefield", autocomplete = "off", @onblur = "return checkNICNO1(this.value, '" + RHome.NIC + "',  'NIC');", onkeyup = "FetchNic(this.value);", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="NIC">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.NIC2">@RHome.NIC2</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.ContactNumber, new { @id = "Phone", data_required = "false", @maxlength = "12", @class = "input__field input__field--yoshiko notChanged mobile-format disablefield", autocomplete = "off", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.PhoneNumber">@RHome.PhoneNumber</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.TrusteeShipInfos.TrusteeShipInfoDate, new { data_required = "true", @id = "TrusteeShipInfoDate", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                            <label class="input__label input__label--yoshiko" for="DOB">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                            </label>
+                        </span>
+                    </div>
+                   
+                </div>
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.TrusteeShipInfos.TokenNumber, new { @id = "TokenNumber", data_required = "true", @maxlength = "25", data_email = "false", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko " for="Email">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.TokenNo">@RHome.TokenNo</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.TrusteeShipInfos.RackNumber, new { @id = "RackNumber", data_required = "false", @maxlength = "25", data_email = "false", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko " for="Email">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemLocationRack">@RHome.ItemLocationRack</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.TrusteeShipInfos.BoxNumber, new { @id = "BoxNumber", data_required = "false", @maxlength = "25", data_email = "false", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko " for="Email">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.BoxNo">@RHome.BoxNo</span>
+                            </label>
+                        </span>
+                    </div>
+                   
+                </div>
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextAreaFor(model => Model.TrusteeShipInfos.ItemDetail, new { @id = "ItemDetail", data_required = "false", @maxlength = "200", data_email = "false", @class = "input__field input__field--yoshiko notChanged observationfield" })
+                            <label class="input__label input__label--yoshiko " for="Email">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemWiseDetail">@RHome.ItemWiseDetail</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.TrusteeShipInfos.ReturnDate, new { @id = "ReturnDate", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                            <label class="input__label input__label--yoshiko" for="DOB">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ReturnDate">@RHome.ReturnDate</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<div class="UploadDocument">
+    <div>
+        @*@Html.Partial("~/Views/TrusteeShipInfosInfo/_StdUploadDocument.cshtml", (Entity.SMSDocument)ViewBag.DocumentModel, new ViewDataDictionary(ViewData))*@
+    </div>
+</div>
+
+
+<div id="ProfilePictureDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="ResponseMessage" class="popuptext"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <span id="btnOk" type="button" class="modalok" onclick="LocationReload();">Ok</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertTrusteeShipInfosInfoDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomTrusteeShipInfosInfoAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+    var Culture = '@Culture';
+    var picturesSource = '@ViewBag.ImageData';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle2 = '@RHome.Document'
+    var DocDescription = '@RHome.Description'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var PhoneNumber = '@RHome.PhoneNumber'
+    var BformValidMsg = '@RHome.BformValidMsg'
+    var SelectAnyOne = '@RHome.SelectAnyOne'
+    var ItemDeleteMsg = '@RHome.ItemDeleteMsg'
+    var CheckedPlzMsg = '@RHome.CheckedPlzMsg'
+    var MsgAccountExits = '@RHome.MsgAccountExits'
+    </script>
+<script src="~/Scripts/RegistrationInfo/TrusteeshipInfoAddEdit.js"></script>

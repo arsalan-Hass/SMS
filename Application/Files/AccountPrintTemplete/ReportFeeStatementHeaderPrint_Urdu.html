@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+    </style>
+</head>
+<body>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px ; direction: rtl;  padding-bottom: 5px;font-family: 'Tagesschrift';">
+        <tr class="row">
+            <td width="10%" rowspan="4" valign="top">
+                <img src="http://54.69.16.204:817/Images/logo.png" style="margin:0px 0px 0px 0px" /><br>
+                <br>
+                <br>
+                <!--Department Name :   {DepartmentTittle}-->
+            </td>
+            <!--<td width="60%">&nbsp;</td>-->
+            <td width="20%" rowspan="4" valign="top" style="text-align: end;direction: ltr;">
+                <br>
+                <br>
+                <br>
+                <br>
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;padding-left:5px;"> نام :  {StudName}</strong>
+                <br>
+                <br>
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;padding-left:5px;">{StudCode}</strong><strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;padding-left:5px;">: کوڈ </strong>
+            </td>
+
+            <td width="40%" height="41" style="text-align:center;padding-left:90px;">
+                <h1>جامعۃ العروۃ الوثقی</h1>
+                <h1> فیس اسٹیٹمنٹ رپورٹ </h1>
+                <br>
+                <br>
+            </td>
+            <td width="20%" rowspan="4" valign="top" style="text-align: end;direction: ltr;">
+                <strong style="padding-bottom: 5px;"> صفحہ نمبر: <span class="page"></span> / <span class="topage"></span></strong>
+                <br>
+                <br>
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;"> تاریخ اجراء : {Issuedate}</strong>
+                <br>
+                <br>
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;"> شروع کرنے کی تاریخ : {Startdate}</strong>
+                <br>
+                <br>
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">تاریخ اختتام  : {Enddate}</strong>
+                <br>
+                <br>
+            </td>
+        </tr>
+    </table>
+    <table width="99%" border="0" cellspacing="0" cellpadding="0" height="0" >
+        <tr>
+            <td height="0" valign="top">
+                <table width="99%" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td width="33%" align="left"><span style="text-align: center; direction:ltr"><strong> علاقہ / ایڈریس :</strong>{Area}</span></td>                        
+                        <td width="20%" align="center"><span style="text-align: center; direction:ltr">{MobileNo}<strong>: موبائل </strong> </span></td>   
+                        <td width="20%" align="center"><span style="text-align: center; direction:ltr"> <strong> کلاس :</strong>{StudClass}</span></td>
+                        <td width="20%" align="right"><span style="text-align: center; direction:ltr"><strong> ولدیت :</strong>{FatherName} </span></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <br />
+</body>
+</html>

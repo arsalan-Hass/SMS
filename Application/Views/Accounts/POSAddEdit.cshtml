@@ -1,0 +1,180 @@
+﻿@model BusinessObject.Module.Account.POS
+    @{
+        var DivShow = "";
+        var ActionbuttonDiv = "";
+        var TxtDiv = "";
+        ViewBag.Title = RHome.POS;
+        if (ViewBag.Page == "Edit")
+        {
+            DivShow = "show";
+            ActionbuttonDiv = "col-lg-6 col-md-6";
+            TxtDiv = "col-md-12";
+        }
+        else
+        {
+            DivShow = "none";
+            ActionbuttonDiv = "col-lg-12 col-md-12";
+            TxtDiv = "col-md-6";
+        }
+    }
+
+    <div class="row">
+        @using (Ajax.BeginForm("POSAddEdit", "Account", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSavePOS", enctype = "multipart/form-data", autocomplete = "off" }))
+        {
+            @Html.HiddenFor(model => Model.POSs.POSID)
+            @Html.HiddenFor(model => Model.POSs.Acc_Trans_ID)
+
+            <div class="@ActionbuttonDiv col-sm-12">
+                <div class="row page-title">
+                    <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                    <div class="col-md-4 col-sm-6 textright position-float-left">
+                        <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SavePOS()" data-priv="true" id="POSDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                        <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 addrep position-float-right">
+                        <div class="row">
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.POSs.POSCode, new { data_required = "false", @id = "POSCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+
+                                    <label class="input__label input__label--yoshiko" for="First Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code">@RHome.Code</span>
+                                    </label>
+                                </span>
+                            </div>
+
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @if (Model.POSs != null && Model.POSs.POS_DateTime != null)
+                                    {
+                                        @Html.TextBoxFor(model => Model.POSs.POS_DateTime, new { @id = "POSNumber", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+
+                                    }
+                                    else
+                                    {
+                                        @Html.TextBoxFor(model => Model.POSs.POS_DateTime, new { @id = "POSNumber", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+
+                                    }
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                                    </label>
+                                </span>
+                            </div>
+
+                            <div id="div_NIC1" class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.POSs.CardNumber, new { data_required = "true", @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged no-letters", @maxlength = 10, onkeyup = "FetchAccountNumber(this.value);" })
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Card*">@RHome.Card*</span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.POSs.StudName, new { data_required = "true", @id = "AccountTitle", @class = "input__field input__field--yoshiko notChanged FCapital no-numbers", @maxlength = 15, @readonly = true })
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StuName">@RHome.StuName</span>
+                                    </label>
+                                </span>
+                            </div>
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.POSs.StudClass, new { @id = "StudClass", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 15 })
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StudentClass">@RHome.StudentClass</span>
+                                    </label>
+                                </span>
+                            </div>
+
+                            <div class="col-md-4  position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.POSs.Amount, new { data_required = "true", @id = "Amount", @class = "input__field input__field--yoshiko notChanged no-letters", @maxlength = 10 })
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount*">@RHome.Amount*</span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div id="CustomAlertPOSDelete" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content  ">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="popuptext" id="divAlertMessage">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 ">
+                            <div class="btn-margin">
+                                <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 ">
+                            <div class="btn-margin">
+                                <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="CustomPOSAlert" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divAlertMessage"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="btn-margin">
+                            <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @{var POSID = ""; var POSType = "";}
+    @if (Model.POSs != null) { POSID = Model.POSs.POSID.ToString(); POSType = Model.POSs.POSID.ToString(); }
+
+    <script>
+        var POSID_ = '@POSID';
+        var POSCode_ = '@POSType';
+        var Culture = '@Culture';
+        var Required = '@RHome.Required';
+        var EmailFormatmsg = '@RHome.EmailFormatMsg'
+        var DocTitle = '@RHome.UnitTitle'
+        var DocDate = '@RHome.UploadedDate'
+        var createdby = '@RHome.UploadedBy'
+        var DocMsg = '@RHome.DocumentUploadMsg'
+        var DocConfirmMsg = '@RHome.DocConfirmMsg'
+        var Action = '@RHome.Action'
+        var CheckView = '@ViewBag.Page';
+        var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+        var NicValidMsg = '@RHome.NicValidMsg'
+    </script>
+
+    <script src="~/Scripts/Accounts/POSAddEdit.js"></script>

@@ -1,0 +1,298 @@
+﻿@model BusinessObject.Module.StudentInfo.StudentInfo
+@{ ViewBag.Title = RHome.StuTitle;}
+
+<style>
+    #image-holder {
+        margin-top: 0px !important;
+        height: 300px !important;
+        width: 100% !important;
+    }
+</style>
+
+<div class="row">
+    @using (Ajax.BeginForm("AddEditforMale", "StudentInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveStudentInfo", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.Student.StdID)
+        @Html.HiddenFor(model => Model.StdInfoID)
+        @Html.HiddenFor(model => Model.Student.Gender, new { @id = "Gender", @Value = @RHome.Male })
+        <ul class="nav nav-tabs nav-rtl nav-font-size ">
+            <li class="active"><a href="#tab1" data-toggle="tab">@RHome.AffiliationRequest</a></li>
+            @*<li class="disabled"><a href="#tab2" data-toggle="tab">@RHome.FamilyDetails</a></li>
+            <li class="disabled"><a href="#tab3" data-toggle="tab">@RHome.EducationDetails</a></li>
+            <li class="disabled"><a href="#tab4" data-toggle="tab">@RHome.ActivitiesDetails</a></li>
+            <li class="disabled"><a href="#tab5" data-toggle="tab">@RHome.TravelHealthDetails</a></li>
+            <li class="disabled"><a href="#tab6" data-toggle="tab">@RHome.IntroductoryDetails</a></li>
+            <li class="disabled"><a href="#tab7" data-toggle="tab">@RHome.Commitments</a></li>*@
+            <li class="disabled"><a href="#tab8" data-toggle="tab">@RHome.TermsConditions</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane active" id="tab1">
+                <div class="row page-title">
+                    <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.Requester</h2>
+                    <div class="col-md-4 col-sm-6 textright position-float-left">
+                        <a class="btnNext" style="display:contents"> <span class="addicon webprductsicon tickicon webprductsiconenroll " data-priv="true" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span></a>
+                        <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 addrep position-float-right">
+                        <div class="row">
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko urdu-input">
+                                    @Html.TextBoxFor(model => Model.InstitutionDetails.InstitutionCode, new { data_required = "true", @id = "InstitutionCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+                                    <label class="input__label input__label--yoshiko" for="First Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code*">@RHome.Code*</span>
+                                    </label>
+                                </span>
+                            </div>
+
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko urdu-input">
+                                    @Html.TextBoxFor(model => Model.InstitutionDetails.InstitutionName, new { @id = "InstitutionName", data_required = "true", @maxlength = "500", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                    <label class="input__label input__label--yoshiko" for="Last Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.InstitutionName*">@RHome.InstitutionName*</span>
+                                    </label>
+                                </span>
+                            </div>
+                            <div class="col-sm-4 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.InstitutionDetails.InstitutionAffiliateNumber, new { @id = "InstitutionAffiliateNumber", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                    <label class="input__label input__label--yoshiko" for="Last Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AffiliateNumber">@RHome.AffiliateNumber</span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.InstitutionDetails.InstitutionAddress, new { @id = "InstitutionAddress", @class = "input__field input__field--yoshiko notChanged" })
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.InstitutionalAddress">@RHome.InstitutionalAddress</span>
+                                    </label>
+                                </span>
+                            </div>
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko urdu-input">
+                                    @Html.TextBoxFor(model => Model.InstitutionDetails.InstitutionSuperintendentName, new { @id = "InstitutionSuperintendentName", @maxlength = "500", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                    <label class="input__label input__label--yoshiko" for="Last Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SuperintendentName">@RHome.SuperintendentName</span>
+                                    </label>
+                                </span>
+                            </div>
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko urdu-input">
+                                    @Html.TextBoxFor(model => Model.InstitutionDetails.InstitutionSuperintendentMobileNo, new { @id = "Mobile", @maxlength = "20", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                    <label class="input__label input__label--yoshiko" for="Last Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SuperintendentPhoneNo">@RHome.SuperintendentPhoneNo</span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 textright position-float-left">
+                    <a class="btn btn-primary btnNext webprductsicon " id="next1" data-priv="true">@RHome.Next</a>
+                </div>
+            </div>
+            <div class="tab-pane" id="tab81">
+                <div class="row page-title">
+                    <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.TermsConditions</h2>
+                    <div class="col-md-4 col-sm-6 textright position-float-left">
+                        <a class="btnNext" style="display:contents"> <span class="addicon webprductsicon tickicon webprductsiconenroll " data-priv="true" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span></a>
+                    </div>
+                </div>
+                @if (Session["Lang"].ToString() == "ur-PK")
+                {
+                    @Html.Partial("_AffiliationTermConditionsUrdu");
+                }
+                else if (Session["Lang"].ToString() == "en-US")
+                { @Html.Partial("_TermConditionsEng");
+            }
+            @*<div class="row  position-float-right ">
+                    <div style="margin-top:40px;" class="checkboxincreasesize col-md-2 position-float-right">
+                        <input style="display:block" type="checkbox" name="TermsConditions" id="chk_TermsConditions" value=1>
+                    </div>
+                    <div id="div_TermsConditions" class="col-md-8 position-float-right">
+                        <label style="margin-bottom:18px; color:red" class="input__label input__label--yoshiko " for="Email">
+                        </label>
+                    </div>
+                </div>
+                <div style="display:block;" id="div_TermsConditions88" class="col-lg-12 col-md-12 col-sm-12 textright position-float-left">
+                    <a class="btn btn-primary btnNext webprductsicon " data-priv="true">@RHome.Save</a>
+                </div>*@
+            </div>
+
+           
+        </div>
+
+    }
+</div>
+<div class="UploadDocument">
+    <div>
+        @Html.Partial("~/Views/StudentInfo/_StdUploadDocument.cshtml", (Entity.SMSDocument)ViewBag.DocumentModel, new ViewDataDictionary(ViewData))
+    </div>
+</div>
+
+@*<div id="PictureDeleteModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content  ">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="popuptext" id="divAlertMessage">
+                                @RHome.ProfileConfirm
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4 col-sm-push-2">
+                            <div class="btn-margin newmodal">
+                                <button id="btnYes" type="button" data-dismiss="modal" class="exportbtn newmodal" onclick="ProfilePictureDelete()">@RHome.ProfileDltBtn</button>
+                            </div>
+                        </div><div class="col-sm-4 col-sm-push-2">
+                            <div class="btn-margin">
+                                <button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok">@RHome.No</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+<div id="ProfilePictureDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="ResponseMessage" class="popuptext"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <span id="btnOk" type="button" class="modalok" onclick="LocationReload();">Ok</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertStudentInfoDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomStudentInfoAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@{var StdInfoID = ""; var IsParentAlive = ""; var ParFinancialStatus = ""; var ParCultureStatus = "";
+    var ParReligionStatus = ""; var WhatLikeBecome = ""; var Activities = ""; var ActivitiesPCFP = "";
+    var StdIntroducerSign1 = ""; var StdIntroducerSign2 = ""; var Isknowledge = "";
+    var StdIntroducerSignC1 = ""; var StdIntroducerSignC2 = ""; var StdIntroducerSignC3 = ""; }
+@if (Model.StdParentDetail != null) { IsParentAlive = Model.StdParentDetail.IsParentAlive; ParFinancialStatus = Model.StdParentDetail.ParFinancialStatus; ParCultureStatus = Model.StdParentDetail.ParCultureStatus; ParReligionStatus = Model.StdParentDetail.ParReligionStatus; }
+@if (Model.StdEducationalDetail != null) { WhatLikeBecome = Model.StdEducationalDetail.WhatYouLikeToBeInFuture; }
+@if (Model.StdInterestDetail != null) { Activities = Model.StdInterestDetail.Activities; ActivitiesPCFP = Model.StdInterestDetail.AttendNamazJuma; }
+@if (Model.Student != null) { StdInfoID = Model.Student.StdID.ToString(); Isknowledge = Model.Student.isKnowledge.ToString(); }
+@if (Model.StdIntroducer != null)
+{
+    if (Model.StdIntroducer[0].IntroducerSign != null) { StdIntroducerSign1 = "data:image/png;base64," + Model.StdIntroducer[0].IntroducerSign; }
+    if (Model.StdIntroducer[1].IntroducerSign != null) { StdIntroducerSign2 = "data:image/png;base64," + Model.StdIntroducer[1].IntroducerSign; }
+}
+@if (Model.StdComittment != null) { if (Model.StdComittment.TalbaSign != null) { StdIntroducerSignC1 = "data:image/png;base64," + Model.StdComittment.TalbaSign; } }
+@if (Model.StdParentComittment != null) { if (Model.StdParentComittment.ParentSign != null) { StdIntroducerSignC2 = "data:image/png;base64," + Model.StdParentComittment.ParentSign; } }
+@if (Model.StdGuarrentyComittment != null) { if (Model.StdGuarrentyComittment.GuarentierSign != null) { StdIntroducerSignC3 = "data:image/png;base64," + Model.StdGuarrentyComittment.GuarentierSign; } }
+
+<script>
+    var StdID__ = '@StdInfoID';
+    var IsParentAlive_ = '@IsParentAlive';
+    var ParFinancialStatus_ = '@ParFinancialStatus';
+    var ParCultureStatus_ = '@ParCultureStatus';
+    var ParReligionStatus_ = '@ParReligionStatus';
+    var WhatLikeBecome_ = '@WhatLikeBecome';
+    var Activities_ = '@Activities';
+    var ActivitiesPCFP_ = '@ActivitiesPCFP';
+    var StdIntroducerSign1_ = '@StdIntroducerSign1';
+    var StdIntroducerSign2_ = '@StdIntroducerSign2';
+    var StdIntroducerSignC1_ = '@StdIntroducerSignC1';
+    var StdIntroducerSignC2_ = '@StdIntroducerSignC2';
+    var StdIntroducerSignC3_ = '@StdIntroducerSignC3';
+    var Isknowledge_ = '@Isknowledge'
+    var Culture = '@Culture';
+    var picturesSource = '@ViewBag.ImageData';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle2 = '@RHome.Document'
+    var DocDescription = '@RHome.Description'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var PhoneNumber = '@RHome.PhoneNumber'
+    var BformValidMsg = '@RHome.BformValidMsg'
+    var SelectAnyOne = '@RHome.SelectAnyOne'
+    var ItemDeleteMsg = '@RHome.ItemDeleteMsg'
+    var CheckedPlzMsg = '@RHome.CheckedPlzMsg'
+    var MsgAccountExits = '@RHome.MsgAccountExits'
+    var Gender_ = 'male'
+</script>
+<script src="~/Content/AdminPortalTheme/assets/js/signature_pad.min.js"></script>
+<script src="~/Scripts/Studentinfo/StudentInfoAddEdit.js"></script>

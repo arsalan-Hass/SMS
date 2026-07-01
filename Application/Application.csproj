@@ -1,0 +1,1228 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>REPPortal</RootNamespace>
+    <AssemblyName>REPPortal</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TypeScriptToolsVersion>3.2</TypeScriptToolsVersion>
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Aspose.Cells">
+      <HintPath>..\ExternalLibrary\Aspose.Cells.dll</HintPath>
+    </Reference>
+    <Reference Include="Excel">
+      <HintPath>..\ExternalLibrary\Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="HtmlAgilityPack">
+      <HintPath>..\packages\HtmlAgilityPack.1.7.1\lib\Net45\HtmlAgilityPack.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>..\ExternalLibrary\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\ExternalLibrary\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="NReco.PdfGenerator">
+      <HintPath>..\ExternalLibrary\NReco.PdfGenerator.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Activities" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Code\MultiLanguageViewEngine.cs" />
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Content\Texts\RHome.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RHome.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Content\Texts\RHome.ur-pk.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RHome.ur-pk.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\AccountsController.cs" />
+    <Compile Include="Controllers\AdmissionFormInfoController.cs" />
+    <Compile Include="Controllers\AttendanceRecordController.cs" />
+    <Compile Include="Controllers\ChartOfAccountController.cs" />
+    <Compile Include="Controllers\DisciplineInfoController.cs" />
+    <Compile Include="Controllers\DocumentsInfoController.cs" />
+    <Compile Include="Controllers\EducationInfoController.cs" />
+    <Compile Include="Controllers\IncomeModuleInfoController.cs" />
+    <Compile Include="Controllers\InstitutionNameController.cs" />
+    <Compile Include="Controllers\JournalVoucherController.cs" />
+    <Compile Include="Controllers\MilkSaleConsumptionController.cs" />
+    <Compile Include="Controllers\AssetController.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\CashController.cs" />
+    <Compile Include="Controllers\DivisionController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\DepartmentController.cs" />
+    <Compile Include="Controllers\DocumentController.cs" />
+    <Compile Include="Controllers\EmployeeController.cs" />
+    <Compile Include="Controllers\ExpenseHeadsController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\IssuanceItemController.cs" />
+    <Compile Include="Controllers\IssuanceReceiptController.cs" />
+    <Compile Include="Controllers\IssuanceRequirementOrderController.cs" />
+    <Compile Include="Controllers\IssuanceReturnController.cs" />
+    <Compile Include="Controllers\ItemController.cs" />
+    <Compile Include="Controllers\ItemRequirementOrderController.cs" />
+    <Compile Include="Controllers\ItemsReceiptAdjustmentController.cs" />
+    <Compile Include="Controllers\ItemsReceiveOrderController.cs" />
+    <Compile Include="Controllers\ItemSubTypeController.cs" />
+    <Compile Include="Controllers\ItemTypeController.cs" />
+    <Compile Include="Controllers\JobTitleController.cs" />
+    <Compile Include="Controllers\LedgerAccountController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\PaymentLoanController.cs" />
+    <Compile Include="Controllers\POSController.cs" />
+    <Compile Include="Controllers\ProjectController.cs" />
+    <Compile Include="Controllers\PurchaseOrderController.cs" />
+    <Compile Include="Controllers\RegistrationFormInfoController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
+    <Compile Include="Controllers\ReportsSMSController.cs" />
+    <Compile Include="Controllers\RequestExpensePaymentController.cs" />
+    <Compile Include="Controllers\SalaryCreateController.cs" />
+    <Compile Include="Controllers\SectionController.cs" />
+    <Compile Include="Controllers\ServicesTypeController.cs" />
+    <Compile Include="Controllers\StudentInfoController.cs" />
+    <Compile Include="Controllers\SubStoreController.cs" />
+    <Compile Include="Controllers\SupplierController.cs" />
+    <Compile Include="Controllers\TeacherInfoController.cs" />
+    <Compile Include="Controllers\UnitController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Controllers\VisitorInfoController.cs" />
+    <Compile Include="Controllers\WorkersInfoController.cs" />
+    <Compile Include="Extensions\UrlHelperExtensions.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\AjaxAuthorizeAttribute.cs" />
+    <Compile Include="Helpers\GlobalHelper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Content Include="Content\AdminPortalTheme\assets\css\bootstrap-clockpicker.css" />
+    <Content Include="Content\AdminPortalTheme\assets\css\daterangepicker.css" />
+    <Content Include="Content\AdminPortalTheme\assets\css\font-awesome.min.css" />
+    <Content Include="Content\AdminPortalTheme\assets\css\jquery.mmenu.all.css" />
+    <Content Include="Content\AdminPortalTheme\assets\css\select2.min.css" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Bold.svg" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Light.svg" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Regular.svg" />
+    <Content Include="Content\AdminPortalTheme\assets\js\bootstrap-clockpicker.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\daterangepicker.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\highlight.min.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\jquery-ui.min.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\jquery.mmenu.all.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\select2.min.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\signature_pad.min.js" />
+    <Content Include="Content\AdminPortalTheme\Flow_jquery-ui.css" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Bold.eot" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Bold.ttf" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Bold.woff" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Bold.woff2" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Light.eot" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Light.ttf" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Light.woff" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Light.woff2" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Regular.eot" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Regular.ttf" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Regular.woff" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Regular.woff2" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Bold.eot" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Bold.ttf" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Bold.woff" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Bold.woff2" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Light.eot" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Light.ttf" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Light.woff" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Light.woff2" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Regular.eot" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Regular.ttf" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Regular.woff" />
+    <Content Include="Content\AdminPortalTheme\assets\fonts\Oxygen-Regular.woff2" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountCashDeposit_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountCashDeposit_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountCashWithdrawal_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountCashWithdrawal_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountStatementHeaderPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountStatementPrint.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountStatementPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountTransationHeaderPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountTransationPrint.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAccountTransationPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportAttendanceSheet_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportJournalVoucher_FooterUrdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportJournalVoucher_HeaderUrdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportJournalVoucher_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedMarksSheet_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportRecovery_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportRecovery_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDailyAttendance_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDailyAttendance_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDisciplineInfoDetailAssembly_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDisciplineInfoDetailExercise_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportEmployeeWorkOnDailyBasis_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportEmployeeWorkOnDailyBasis_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeeDefaultersStatementHeaderPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeeDefaultersStatementPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeesSlip_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeeStatementHeaderPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeeStatementPrint.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeeStatementPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeeSummaryStatementHeaderPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeeSummaryStatementPrint.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportFeeSummaryStatementPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportIndividualEmployeeAttendance_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportNonPaymentFeeStatement_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00001_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00002_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00003_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00004_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00005_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00006_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00007_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00008_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00009_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportObtainedNumberSheet00010_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportPOSPayment_FooterUrdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportPOSPayment_HeaderUrdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportPOSPsymentTransation_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportPOSPsymentTransation_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportPOSPsyment_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportPOSPsyment_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportRollNoSlipPrint_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportRollNoSlipPrint_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportSpecimenSignature_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportSpecimenSignature_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDisciplineInfoDetailLessons_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDisciplineInfoDetailOtherOffenses_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDisciplineInfoDetailPrayers_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDisciplineInfoDetailStudyAndDiscussion_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDisciplineInfoSummaryDetail_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentDisciplineInfoWeeklyWiseDetail_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentFundDeposit_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentFundDeposit_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentInfo_Eng.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentInfo_Urd.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentLeaveRecord_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportStudentPerformanceResult_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportSupplierStatementHeaderPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\ReportSupplierStatementPrint_Urdu.html" />
+    <Content Include="Files\AccountPrintTemplete\StudentLeavesInfo.html" />
+    <Content Include="Files\AccountPrintTemplete\StudentLeavesInfo_FooterUrdu.html" />
+    <Content Include="Files\AccountPrintTemplete\StudentLeavesInfo_HeaderUrdu.html" />
+    <Content Include="Files\AccountPrintTemplete\StudentLeavesInfo_Urdu.html" />
+    <Content Include="Files\Email\ExceptionTemplete\ExceptionsHadler.htm" />
+    <Content Include="Files\OrderPrintTemplete\ExpenseOrderPrintList.html" />
+    <Content Include="Files\OrderPrintTemplete\ApprovePurchase_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ComprehensiveReportExpenses.html" />
+    <Content Include="Files\OrderPrintTemplete\ComprehensiveReportExpensesFooterUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ComprehensiveReportExpenses_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\FooterUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\GenerateOrder_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\GenerateOrder.html" />
+    <Content Include="Files\OrderPrintTemplete\HeaderUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\HistoricReceipts.html" />
+    <Content Include="Files\OrderPrintTemplete\HistoricReceipts_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceDetailList.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceDetailListHeader_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceDetailList_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceItem_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceLoanHeader_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceLoanStatus.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceLoanStatus_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceReceivedItem.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceReceivedItem_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ItemDetailList.html" />
+    <Content Include="Files\OrderPrintTemplete\ItemDetailList_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ItemRequirementOrder.html" />
+    <Content Include="Files\OrderPrintTemplete\ItemRequirementOrder_FooterUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ItemRequirementOrder_HeaderUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ItemRequirementOrder_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\LoanPaymentTransactionReport.html" />
+    <Content Include="Files\OrderPrintTemplete\LoanPaymentTransactionReportFooterUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\LoanPaymentTransactionReportHeader_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\LoanPaymentTransactionReport_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\LoanStatusBodyEng.html" />
+    <Content Include="Files\OrderPrintTemplete\LoanStatusBodyUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\MilkSaleConsumptionMonthlyReport.html" />
+    <Content Include="Files\OrderPrintTemplete\MilkSaleConsumptionMonthlyReport_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\MilkSaleConsumptionStaffMonthlyReport.html" />
+    <Content Include="Files\OrderPrintTemplete\MilkSaleConsumptionStaffMonthlyReport_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\PaymentApproved_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\PaymentMergingList.html" />
+    <Content Include="Files\OrderPrintTemplete\PaymentMergingList_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\PendingApproval_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\PendingOrder_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ReceivedOrder_FooterUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ReceivedOrder_HeaderChildUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ReceivedOrder_HeaderUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\ReceivedOrder_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\RepairOutsideOrderPrint_Eng.html" />
+    <Content Include="Files\OrderPrintTemplete\RepairOutsideOrderPrint_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\RequestApprovedForFinance.html" />
+    <Content Include="Files\OrderPrintTemplete\RequestApprovedForFinance_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\SpecimenSignatureReport_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\StockStatusBodyEng.html" />
+    <Content Include="Files\OrderPrintTemplete\StockStatusBodyUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\StockStatusFooterUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\StockStatusHeaderUrdu.html" />
+    <Content Include="Files\OrderPrintTemplete\StockStatusItem.html" />
+    <Content Include="Files\OrderPrintTemplete\StockStatusItem_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\SupplierDetailList.html" />
+    <Content Include="Files\OrderPrintTemplete\SupplierDetailListHeader_Urdu.html" />
+    <Content Include="Files\OrderPrintTemplete\SupplierDetailList_Urdu.html" />
+    <Content Include="Files\ReportsTemplete\Items.xls" />
+    <Content Include="Files\ReportsTemplete\Employee.xls" />
+    <Content Include="Files\ReportsTemplete\Issuance.xls" />
+    <Content Include="Files\ReportsTemplete\OrderDetail.xls" />
+    <Content Include="Files\ReportsTemplete\OrderSammary.xls" />
+    <Content Include="Files\ReportsTemplete\Employee_Urdu.xls" />
+    <Content Include="Files\ReportsTemplete\Issuance_Urdu.xls" />
+    <Content Include="Files\ReportsTemplete\Items_Urdu.xls" />
+    <Content Include="Files\ReportsTemplete\OrderDetail_Urdu.xls" />
+    <Content Include="Files\ReportsTemplete\OrderSammary_Urdu.xls" />
+    <Content Include="Files\DashboradExport\NoOfItems.xls" />
+    <Content Include="Files\DashboradExport\NoOfItems_Urdu.xls" />
+    <Content Include="fonts\Jameel_Noori_Nastaleeq.ttf" />
+    <None Include="Properties\PublishProfiles\local.pubxml" />
+    <None Include="Resources\Login.Designer.cs" />
+    <Content Include="Content\urdu.css" />
+    <Content Include="Files\Email\User\Credentials.htm" />
+    <Content Include="Files\Email\User\NewUserEmail.html" />
+    <Content Include="Files\OrderPrintTemplete\ApprovePurchase.html" />
+    <Content Include="Files\OrderPrintTemplete\IssuanceItem.html" />
+    <Content Include="Files\OrderPrintTemplete\PaymentApproved.html" />
+    <Content Include="Files\OrderPrintTemplete\PendingApproval.html" />
+    <Content Include="Files\OrderPrintTemplete\PendingOrder.html" />
+    <Content Include="Files\OrderPrintTemplete\ReceivedOrder.html" />
+    <Content Include="Files\ProfilePicture\default.jpg" />
+    <Content Include="Files\UploadDocument\25052018142852updateuser.txt" />
+    <Content Include="Images\add.png" />
+    <Content Include="Images\chat.svg" />
+    <Content Include="Images\close-envelope.svg" />
+    <Content Include="Images\close.svg" />
+    <Content Include="Images\close2.svg" />
+    <Content Include="Images\cloud-computing.svg" />
+    <Content Include="Images\copy.svg" />
+    <Content Include="Images\document.svg" />
+    <Content Include="Images\down-arrow-1.png" />
+    <Content Include="Images\download-icon.png" />
+    <Content Include="Images\edit-icon.svg" />
+    <Content Include="Images\eye-1.svg" />
+    <Content Include="Images\eye-outline.png" />
+    <Content Include="Images\fileupload.png" />
+    <Content Include="Images\forgot-password-icon.png" />
+    <Content Include="Images\link-icon.svg" />
+    <Content Include="Images\lock.png" />
+    <Content Include="Images\locked.png" />
+    <Content Include="Images\logout-icon.png" />
+    <Content Include="Images\multipledoc.svg" />
+    <Content Include="Images\pending-icon.png" />
+    <Content Include="Images\plane-icon.svg" />
+    <Content Include="Images\plus-symbol.svg" />
+    <Content Include="Images\print-icon.png" />
+    <Content Include="Images\PrintReport-icon.png" />
+    <Content Include="Images\receive-icon.png" />
+    <Content Include="Images\reject.png" />
+    <Content Include="Images\reject.svg" />
+    <Content Include="Images\ring.svg" />
+    <Content Include="Images\search-icon.png" />
+    <Content Include="Images\search.svg" />
+    <Content Include="Images\service-provider1.jpg" />
+    <Content Include="Images\setting-icon.png" />
+    <Content Include="Images\signature.png" />
+    <Content Include="Images\thankyou-email-icon.jpg" />
+    <Content Include="Images\tick-symbol.svg" />
+    <Content Include="Images\turn-off.svg" />
+    <Content Include="Images\unlocked.png" />
+    <Content Include="Images\user-grant.png" />
+    <Content Include="Images\userlocked.svg" />
+    <Content Include="Images\wr-logo.png" />
+    <Content Include="Scripts\Accounts\AccountActivation.js" />
+    <Content Include="Scripts\Accounts\AccountAddEdit.js" />
+    <Content Include="Scripts\Accounts\AccountClosed.js" />
+    <Content Include="Scripts\Accounts\FeeDiscountMasterAddEdit.js" />
+    <Content Include="Scripts\Accounts\FeeDiscountMasterList.js" />
+    <Content Include="Scripts\Accounts\FeeMasterAddEdit.js" />
+    <Content Include="Scripts\Accounts\FeeMasterList.js" />
+    <Content Include="Scripts\AdmissionInfo\AdmisionInfoAddEdit.js" />
+    <Content Include="Scripts\AdmissionInfo\AdmisionList.js" />
+    <Content Include="Scripts\AdmissionInfo\PercentageTypeAddEdit.js" />
+    <Content Include="Scripts\AdmissionInfo\PercentageTypeList.js" />
+    <Content Include="Scripts\AdmissionInfo\ReportAttendanceSheet.js" />
+    <Content Include="Scripts\AdmissionInfo\ReportObtainedNumberSheet.js" />
+    <Content Include="Scripts\AdmissionInfo\ReportRollNoSlip.js" />
+    <Content Include="Scripts\AdmissionInfo\ReportStudentPerformanceResult.js" />
+    <Content Include="Scripts\AttendanceRecord\AttendanceRecordAddEdit.js" />
+    <Content Include="Scripts\AttendanceRecord\AttendanceRecordList.js" />
+    <Content Include="Scripts\AttendanceRecord\AttendanceRecordPreAbsAddEdit.js" />
+    <Content Include="Scripts\AttendanceRecord\AttendanceRecordPreAbsList.js" />
+    <Content Include="Scripts\AttendanceRecord\LeaveRecordAddEdit.js" />
+    <Content Include="Scripts\AttendanceRecord\LeaveRecordList.js" />
+    <Content Include="Scripts\Cash\CashCurrentVaultAddEdit.js" />
+    <Content Include="Scripts\Cash\EndofDay.js" />
+    <Content Include="Scripts\ChartOfAccount\AccountGroupAddEdit.js" />
+    <Content Include="Scripts\ChartOfAccount\AccountGroupList.js" />
+    <Content Include="Scripts\ChartOfAccount\AccountSubGroupAddEdit.js" />
+    <Content Include="Scripts\ChartOfAccount\AccountSubGroupList.js" />
+    <Content Include="Scripts\ChartOfAccount\AccountTypeAddEdit.js" />
+    <Content Include="Scripts\ChartOfAccount\AccountTypeList.js" />
+    <Content Include="Scripts\ChartOfAccount\ChartOfAccountAddEdit.js" />
+    <Content Include="Scripts\ChartOfAccount\ChartOfAccountList.js" />
+    <Content Include="Scripts\ChartOfAccount\IndividualAccountAddEdit.js" />
+    <Content Include="Scripts\ChartOfAccount\IndividualAccountList.js" />
+    <Content Include="Scripts\DisciplineInfo\DisciplineInfoReportSummaryType.js" />
+    <Content Include="Scripts\DisciplineInfo\DisciplineInfoReportType.js" />
+    <Content Include="Scripts\DisciplineInfo\DisciplineInfoReportWeeklyWiseType.js" />
+    <Content Include="Scripts\DisciplineInfo\StudentDisciplineInfoAddEdit.js" />
+    <Content Include="Scripts\DisciplineInfo\StudentDisciplineInfoList.js" />
+    <Content Include="Scripts\DocumentsInfo\AudioAndVideoRecordAddEdit.js" />
+    <Content Include="Scripts\DocumentsInfo\AudioAndVideoRecordList.js" />
+    <Content Include="Scripts\DocumentsInfo\LandDocumentRecordAddEdit.js" />
+    <Content Include="Scripts\DocumentsInfo\LandDocumentRecordList.js" />
+    <Content Include="Scripts\DocumentsInfo\OfficeDocumentRecordAddEdit.js" />
+    <Content Include="Scripts\DocumentsInfo\OfficeDocumentRecordList.js" />
+    <Content Include="Scripts\EducationInfo\EducationStudentInfoAddEdit.js" />
+    <Content Include="Scripts\EducationInfo\EducationStudentListMale.js" />
+    <Content Include="Scripts\EducationInfo\ExamGetMarkMonthlyWiseAddEdit.js" />
+    <Content Include="Scripts\EducationInfo\ExamGetMarkMonthlyWiseList.js" />
+    <Content Include="Scripts\EducationInfo\StudentDailyAttendnaceAddEdit.js" />
+    <Content Include="Scripts\EducationInfo\StudentDailyAttendnaceList.js" />
+    <Content Include="Scripts\EducationInfo\StudentLeaveRecordAddEdit.js" />
+    <Content Include="Scripts\EducationInfo\StudentLeaveRecordList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AboutInfoRecordAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AboutInfoRecordList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddAmountRecordAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddAmountRecordList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddAssetsInfoRecordAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddAssetsInfoRecordList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddCommodityInfoRecordAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddCommodityInfoRecordList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddPropertyInfoRecordAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddPropertyInfoRecordList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddServicesInfoRecordAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AddServicesInfoRecordList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AssetsInfoMasterAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\AssetsInfoMasterList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\CommodityTypeMasterAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\CommodityTypeMasterList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\CurrencyRateTypeAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\CurrencyRateTypeList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\LoanRecordTypeAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\LoanRecordTypeList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\PropertyTypeMasterAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\PropertyTypeMasterList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\SalesRecordInfoAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\SalesRecordInfoList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\ServicesTypeMasterAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\ServicesTypeMasterList.js" />
+    <Content Include="Scripts\IncomeModuleInfo\TitleInfoMasterAddEdit.js" />
+    <Content Include="Scripts\IncomeModuleInfo\TitleInfoMasterList.js" />
+    <Content Include="Scripts\InstitutionName\InstitutionExamGetMarkSubjectAddEdit.js" />
+    <Content Include="Scripts\InstitutionName\InstitutionExamGetMarkSubjectList.js" />
+    <Content Include="Scripts\InstitutionName\InstitutionExamLevelSubjectAddEdit.js" />
+    <Content Include="Scripts\InstitutionName\InstitutionExamLevelSubjectList.js" />
+    <Content Include="Scripts\InstitutionName\InstitutionFeeAddEdit.js" />
+    <Content Include="Scripts\InstitutionName\InstitutionFeeList.js" />
+    <Content Include="Scripts\InstitutionName\InstitutionNameAddEdit.js" />
+    <Content Include="Scripts\InstitutionName\InstitutionNameList.js" />
+    <Content Include="Scripts\InstitutionName\LevelWiseDateSheetAddEdit.js" />
+    <Content Include="Scripts\InstitutionName\LevelWiseDateSheetList.js" />
+    <Content Include="Scripts\JournalVoucher\CashDepositAmountAddEdit.js" />
+    <Content Include="Scripts\JournalVoucher\CashInterAccountTransferAddEdit.js" />
+    <Content Include="Scripts\JournalVoucher\CashPaymentAmountAddEdit.js" />
+    <Content Include="Scripts\JournalVoucher\JournalVoucherList.js" />
+    <Content Include="Scripts\JournalVoucher\MonthlySalaryTransferAddEdit.js" />
+    <Content Include="Scripts\LedgerAccount\AccountLedgerOpeningAddEdit.js" />
+    <Content Include="Scripts\LedgerAccount\AccountLedgerOpeningList.js" />
+    <Content Include="Scripts\Accounts\AccountList.js" />
+    <Content Include="Scripts\Accounts\AccountLog.js" />
+    <Content Include="Scripts\Accounts\CashDepositAddEdit.js" />
+    <Content Include="Scripts\Accounts\CashDepositAddEditForeign.js" />
+    <Content Include="Scripts\Accounts\CashDepositList.js" />
+    <Content Include="Scripts\Accounts\CashTransferAddEdit.js" />
+    <Content Include="Scripts\Accounts\CashTransferList.js" />
+    <Content Include="Scripts\Accounts\CashWithdrawalAddEdit.js" />
+    <Content Include="Scripts\Accounts\CashWithdrawalAddEditForeign.js" />
+    <Content Include="Scripts\Accounts\CashWithdrawalList.js" />
+    <Content Include="Scripts\Accounts\ChequeBookIssueAddEdit.js" />
+    <Content Include="Scripts\Accounts\ChequeBookIssueList.js" />
+    <Content Include="Scripts\Accounts\FeeCollectionAddEdit.js" />
+    <Content Include="Scripts\Accounts\FeeCollectionList.js" />
+    <Content Include="Scripts\Accounts\Financial.js" />
+    <Content Include="Scripts\Accounts\FinancialList.js" />
+    <Content Include="Scripts\Accounts\POSAddEdit.js" />
+    <Content Include="Scripts\Accounts\POSList.js" />
+    <Content Include="Scripts\Accounts\SpecimenSignature.js" />
+    <Content Include="Scripts\Accounts\SpecimenSignatureList.js" />
+    <Content Include="Scripts\Asset\AssetAddEdit.js" />
+    <Content Include="Scripts\Asset\AssetListing.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\Cash\CashCurrentVault.js" />
+    <Content Include="Scripts\Cash\CashInTillAddEdit.js" />
+    <Content Include="Scripts\Cash\CashInTillList.js" />
+    <Content Include="Scripts\Cash\CashInVaultAddEdit.js" />
+    <Content Include="Scripts\Cash\CashInVaultList.js" />
+    <Content Include="Scripts\Cash\CashTotalVault.js" />
+    <Content Include="Scripts\Division\DivisionAddEdit.js" />
+    <Content Include="Scripts\Division\DivisionList.js" />
+    <Content Include="Scripts\Department\DepartmentAddEdit.js" />
+    <Content Include="Scripts\Department\DepartmentList.js" />
+    <Content Include="Scripts\Document\DocumentList.js" />
+    <Content Include="Scripts\Employee\EmployeeAddEdit.js" />
+    <Content Include="Scripts\Employee\EmployeeList.js" />
+    <Content Include="Scripts\ExpenseHeadType\ExpenseHeadAddEdit.js" />
+    <Content Include="Scripts\ExpenseHeadType\ExpenseHeadListing.js" />
+    <Content Include="Scripts\ExpenseHeadType\PaymentMergingList.js" />
+    <Content Include="Scripts\ExpenseHeadType\RequestExpensePaymentAddEdit.js" />
+    <Content Include="Scripts\filereader.js" />
+    <Content Include="Scripts\IssuanceItem\IssuanceItemAddEdit.js" />
+    <Content Include="Scripts\IssuanceItem\IssuanceItemList.js" />
+    <Content Include="Scripts\IssuanceItem\IssuanceReturn.js" />
+    <Content Include="Scripts\IssuanceReceipt\IssuanceReceiptAddEdit.js" />
+    <Content Include="Scripts\IssuanceRequirementOrder\IssuanceRequirementOrderAddEdit.js" />
+    <Content Include="Scripts\IssuanceReturn\IssuanceReturnAddEdit.js" />
+    <Content Include="Scripts\ItemRequirementOrder\ItemRequirementOrderAddEdit.js" />
+    <Content Include="Scripts\ItemRequirementOrder\ItemRequirementOrderList.js" />
+    <Content Include="Scripts\ItemsReceiptAdjustment\ItemsReceiptAdjustmentAddEdit.js" />
+    <Content Include="Scripts\ItemsReceiveOrder\ItemsReceiveAddEdit.js" />
+    <Content Include="Scripts\ItemSubType\ItemSubTypeAddEdit.js" />
+    <Content Include="Scripts\ItemSubType\ItemSubTypeListing.js" />
+    <Content Include="Scripts\Items\ItemAddEidt.js" />
+    <Content Include="Scripts\Items\ItemList.js" />
+    <Content Include="Scripts\ItemType\ItemTypeAddEdit.js" />
+    <Content Include="Scripts\ItemType\ItemTypeListing.js" />
+    <Content Include="Scripts\JobTitle\JobTitleAddEdit.js" />
+    <Content Include="Scripts\JobTitle\JobTitleListing.js" />
+    <Content Include="Scripts\LedgerAccount\GLAccTransferAddEdit.js" />
+    <Content Include="Scripts\LedgerAccount\GLAccTransferList.js" />
+    <Content Include="Scripts\Login\Login.js" />
+    <Content Include="Scripts\MilkSaleConsumption\MilkSaleConsumptionAddEdit.js" />
+    <Content Include="Scripts\MilkSaleConsumption\MilkSaleConsumptionList.js" />
+    <Content Include="Scripts\multiLanguajeDemo.js" />
+    <Content Include="Scripts\PaymentLoan\PaymentLoan.js" />
+    <Content Include="Scripts\POS\POSAddEdit.js" />
+    <Content Include="Scripts\POS\POSCardActivationAddEdit.js" />
+    <Content Include="Scripts\POS\POSCardIssuanceAddEdit.js" />
+    <Content Include="Scripts\POS\POSCardIssuanceList.js" />
+    <Content Include="Scripts\POS\POSList.js" />
+    <Content Include="Scripts\POS\POSPayment.js" />
+    <Content Include="Scripts\POS\POSPaymentList.js" />
+    <Content Include="Scripts\Project\ProjectAddEdit.js" />
+    <Content Include="Scripts\Project\ProjectList.js" />
+    <Content Include="Scripts\PuchaseOrder\ApproveOrderList.js" />
+    <Content Include="Scripts\PuchaseOrder\GenerateOrderList.js" />
+    <Content Include="Scripts\PuchaseOrder\PaymentApprovedOrder.js" />
+    <Content Include="Scripts\PuchaseOrder\PendingOrderList.js" />
+    <Content Include="Scripts\PuchaseOrder\PhysicalVerificationList.js" />
+    <Content Include="Scripts\PuchaseOrder\PurchaseOrderAddEdit.js" />
+    <Content Include="Scripts\PuchaseOrder\PurchaseOrderList.js" />
+    <Content Include="Scripts\PuchaseOrder\ReceivedOrderList.js" />
+    <Content Include="Scripts\PuchaseOrder\RequestApprovedForFinanceList.js" />
+    <Content Include="Scripts\RegistrationInfo\RegistrationInfoAddEdit.js" />
+    <Content Include="Scripts\RegistrationInfo\RegistrationList.js" />
+    <Content Include="Scripts\RegistrationInfo\TrusteeshipInfoAddEdit.js" />
+    <Content Include="Scripts\RegistrationInfo\TrusteeshipInfoList.js" />
+    <Content Include="Scripts\ReportsSMS\ReportAccountStatement.js" />
+    <Content Include="Scripts\ReportsSMS\ReportAccountTransation.js" />
+    <Content Include="Scripts\ReportsSMS\ReportEmployeeWorkOnDailyBasis.js" />
+    <Content Include="Scripts\ReportsSMS\ReportExamMonthlyAnuallyTest.js" />
+    <Content Include="Scripts\ReportsSMS\ReportFeeDefaultersStatement.js" />
+    <Content Include="Scripts\ReportsSMS\ReportFeeStatement.js" />
+    <Content Include="Scripts\ReportsSMS\ReportFeeSummaryStatement.js" />
+    <Content Include="Scripts\ReportsSMS\ReportIndividualEmployeeAttendance.js" />
+    <Content Include="Scripts\ReportsSMS\ReportNonPaymentFeeStatement.js" />
+    <Content Include="Scripts\ReportsSMS\ReportPOSPaymentTransation.js" />
+    <Content Include="Scripts\ReportsSMS\ReportRecovery.js" />
+    <Content Include="Scripts\ReportsSMS\ReportStudentDailyAttendnace.js" />
+    <Content Include="Scripts\ReportsSMS\ReportStudentFundDeposit.js" />
+    <Content Include="Scripts\ReportsSMS\ReportSupplierStatement.js" />
+    <Content Include="Scripts\ReportsSMS\StudentInfoFilter.js" />
+    <Content Include="Scripts\Reports\ComprehensiveReportForExpenses.js" />
+    <Content Include="Scripts\Reports\EmployeeFilter.js" />
+    <Content Include="Scripts\Reports\HistoricReceiptsReport.js" />
+    <Content Include="Scripts\Reports\IssuanceLoanStatusReport.js" />
+    <Content Include="Scripts\Reports\issuanceReceivedItemReport.js" />
+    <Content Include="Scripts\Reports\IssuanceReport.js" />
+    <Content Include="Scripts\Reports\Itemsfilter.js" />
+    <Content Include="Scripts\Reports\LoanPaymentTransactionReport.js" />
+    <Content Include="Scripts\Reports\MilkSaleConsumptionMonthlyReport.js" />
+    <Content Include="Scripts\Reports\MilkSaleConsumptionStaffMonthlyReport.js" />
+    <Content Include="Scripts\Reports\OrderReport.js" />
+    <Content Include="Scripts\Reports\StockStatusItemReport.js" />
+    <Content Include="Scripts\Reports\SupplierReports.js" />
+    <Content Include="Scripts\SalaryCreate\AllowanceRecordAddEdit.js" />
+    <Content Include="Scripts\SalaryCreate\AllowanceRecordList.js" />
+    <Content Include="Scripts\SalaryCreate\AllowanceTypeAddEdit.js" />
+    <Content Include="Scripts\SalaryCreate\AllowanceTypeList.js" />
+    <Content Include="Scripts\SalaryCreate\DeductionRecordAddEdit.js" />
+    <Content Include="Scripts\SalaryCreate\DeductionRecordList.js" />
+    <Content Include="Scripts\SalaryCreate\DeductionTypeAddEdit.js" />
+    <Content Include="Scripts\SalaryCreate\DeductionTypeList.js" />
+    <Content Include="Scripts\SalaryCreate\EmployeeRecordAddEdit.js" />
+    <Content Include="Scripts\SalaryCreate\EmployeeRecordList.js" />
+    <Content Include="Scripts\SalaryCreate\SalaryRecordAddEdit.js" />
+    <Content Include="Scripts\SalaryCreate\SalaryRecordList.js" />
+    <Content Include="Scripts\Section\SectionAddEdit.js" />
+    <Content Include="Scripts\Section\SectionListing.js" />
+    <Content Include="Scripts\ServicesType\ServicesTypeAddEdit.js" />
+    <Content Include="Scripts\ServicesType\ServicesTypeListing.js" />
+    <Content Include="Scripts\Studentinfo\FemaleStudentLeavesAddEdit.js" />
+    <Content Include="Scripts\Studentinfo\FemaleStudentLeavesList.js" />
+    <Content Include="Scripts\Studentinfo\StudentContMsgAddEdit.js" />
+    <Content Include="Scripts\Studentinfo\StudentContMsgList.js" />
+    <Content Include="Scripts\Studentinfo\StudentFundDepositAddEdit.js" />
+    <Content Include="Scripts\Studentinfo\StudentFundDepositList.js" />
+    <Content Include="Scripts\Studentinfo\StudentInfoAddEdit.js" />
+    <Content Include="Scripts\Studentinfo\StudentLeavesAddEdit.js" />
+    <Content Include="Scripts\Studentinfo\StudentLeavesList.js" />
+    <Content Include="Scripts\Studentinfo\StudentList.js" />
+    <Content Include="Scripts\Studentinfo\StudentListMale.js" />
+    <Content Include="Scripts\Studentinfo\StudentMaleClassMasterAddEdit.js" />
+    <Content Include="Scripts\Studentinfo\StudentMaleClassMasterList.js" />
+    <Content Include="Scripts\SubStore\SubStoreAddEdit.js" />
+    <Content Include="Scripts\SubStore\SubStoreList.js" />
+    <Content Include="Scripts\Supplier\SupplierAddEdit.js" />
+    <Content Include="Scripts\Supplier\SupplierList.js" />
+    <Content Include="Scripts\TeacherInfo\TeacherInfoAddEdit.js" />
+    <Content Include="Scripts\TeacherInfo\TeacherList.js" />
+    <Content Include="Scripts\Unit\UnitAddEdit.js" />
+    <Content Include="Scripts\Unit\UnitList.js" />
+    <Content Include="Scripts\Users\UserAddEdit.js" />
+    <Content Include="Scripts\Users\UserList.js" />
+    <Content Include="Scripts\Users\UsersEdit.js" />
+    <Content Include="Scripts\VisitorInfo\CraftsmanInfoAddEdit.js" />
+    <Content Include="Scripts\VisitorInfo\CraftsmanInfoList.js" />
+    <Content Include="Scripts\VisitorInfo\GuestInfoAddEdit.js" />
+    <Content Include="Scripts\VisitorInfo\GuestInfoList.js" />
+    <Content Include="Scripts\VisitorInfo\InOutRecordAddEdit.js" />
+    <Content Include="Scripts\VisitorInfo\InOutRecordList.js" />
+    <Content Include="Scripts\VisitorInfo\WorkerLeavesInfoAddEdit.js" />
+    <Content Include="Scripts\VisitorInfo\WorkerLeavesInfoList.js" />
+    <Content Include="Scripts\WorkersInfo\EmployeeWorkOnDailyBasisAddEdit.js" />
+    <Content Include="Scripts\WorkersInfo\EmployeeWorkOnDailyBasisList.js" />
+    <Content Include="Scripts\WorkersInfo\WorkersInfoAddEdit.js" />
+    <Content Include="Scripts\WorkersInfo\WorkersList.js" />
+    <Content Include="Scripts\WorkersInfo\WorkerTeacherDataAddEdit.js" />
+    <Content Include="Scripts\WorkersInfo\WorkerTeacherDataList.js" />
+    <Content Include="ThirdPartyControls\DropZone\basic.css" />
+    <Content Include="ThirdPartyControls\DropZone\dropzone.css" />
+    <Content Include="ThirdPartyControls\DropZone\dropzone.js" />
+    <Content Include="Views\Reports\SupplierReports.cshtml" />
+    <Content Include="Views\Shared\_Alerts.cshtml" />
+    <Content Include="Views\User\EditProfile.cshtml" />
+    <Content Include="Views\User\UserList.cshtml" />
+    <Content Include="Views\User\AddEdit.cshtml" />
+    <Content Include="Views\Item\AddEdit.cshtml" />
+    <Content Include="Views\Item\ItemList.cshtml" />
+    <Content Include="Views\Supplier\Supplierlist.cshtml" />
+    <Content Include="Views\Supplier\AddEdit.cshtml" />
+    <Content Include="Views\Unit\UnitList.cshtml" />
+    <Content Include="Views\Unit\AddEdit.cshtml" />
+    <Content Include="Views\Department\DepartmentList.cshtml" />
+    <Content Include="Views\Department\AddEdit.cshtml" />
+    <Content Include="Views\Division\DivisionList.cshtml" />
+    <Content Include="Views\Division\AddEdit.cshtml" />
+    <Content Include="Views\Section\SectionList.cshtml" />
+    <Content Include="Views\Section\AddEdit.cshtml" />
+    <Content Include="Views\Employee\EmployeeList.cshtml" />
+    <Content Include="Views\Employee\AddEdit.cshtml" />
+    <Content Include="Views\Document\DocumentList.cshtml" />
+    <Content Include="Views\Shared\_UploadDocument.cshtml" />
+    <Content Include="Views\Employee\ViewDocument.cshtml" />
+    <Content Include="Views\JobTitle\JobTitleList.cshtml" />
+    <Content Include="Views\JobTitle\AddEdit.cshtml" />
+    <Content Include="Views\Project\ProjectList.cshtml" />
+    <Content Include="Views\Project\AddEdit.cshtml" />
+    <Content Include="Views\ItemType\ItemTypeList.cshtml" />
+    <Content Include="Views\ItemType\AddEdit.cshtml" />
+    <Content Include="Views\ItemSubType\ItemSubTypeList.cshtml" />
+    <Content Include="Views\ItemSubType\AddEdit.cshtml" />
+    <Content Include="Views\PurchaseOrder\AddEdit.cshtml" />
+    <Content Include="Views\PurchaseOrder\PurchaseOrderList.cshtml" />
+    <Content Include="Views\PurchaseOrder\ApproveOrderList.cshtml" />
+    <Content Include="Views\PurchaseOrder\ReceivedOrderList.cshtml" />
+    <Content Include="Views\IssuanceItem\AddEdit.cshtml" />
+    <Content Include="Views\IssuanceItem\IssuanceItemList.cshtml" />
+    <Content Include="Views\PurchaseOrder\PaymentApprovedList.cshtml" />
+    <Content Include="Views\PurchaseOrder\PendingOrderList.cshtml" />
+    <Content Include="Views\Reports\ItemsReport.cshtml" />
+    <Content Include="Views\Reports\EmployeeReport.cshtml" />
+    <Content Include="Views\Reports\IssuanceReport.cshtml" />
+    <Content Include="Views\Reports\OrderReport.cshtml" />
+    <Content Include="Views\PurchaseOrder\GenerateOrderList.cshtml" />
+    <Content Include="Views\IssuanceItem\IssuanceReturn.cshtml" />
+    <Content Include="Views\Item\_ItemImportDocument.cshtml" />
+    <Content Include="Templates\ItemImportTemplate.xls" />
+    <Content Include="Templates\EmployeeImportTemplate.xls" />
+    <Content Include="Templates\DepartmentImportTemplate.xls" />
+    <Content Include="Views\Reports\issuanceReceivedItemReport.cshtml" />
+    <Content Include="Templates\AccountImportTemplate_Eng.xls" />
+    <Content Include="Templates\AccountImportTemplate_Urdu.xls" />
+    <Content Include="Templates\AdmissionInfoExportTemplate.xls" />
+    <None Include="Templates\DepartmentImportTemplateUrdu.xls" />
+    <None Include="Templates\EmployeeImportTemplateUrdu.xls" />
+    <None Include="Templates\ItemImportTemplateUrdu.xls" />
+    <Content Include="Views\ServicesType\AddEdit.cshtml" />
+    <Content Include="Views\ServicesType\ServicesTypeList.cshtml" />
+    <Content Include="Views\Asset\AddEdit.cshtml" />
+    <Content Include="Views\Asset\AssetList.cshtml" />
+    <Content Include="Views\ItemsReceiveOrder\AddEdit.cshtml" />
+    <Content Include="Views\PurchaseOrder\PhysicalVerificationList.cshtml" />
+    <Content Include="Views\ItemsReceiptAdjustment\AddEdit.cshtml" />
+    <Content Include="Views\IssuanceReceipt\AddEdit.cshtml" />
+    <Content Include="Views\Reports\StockStatusItemReport.cshtml" />
+    <Content Include="Views\Reports\HistoricReceiptsReport.cshtml" />
+    <Content Include="Views\PaymentLoan\AddEdit.cshtml" />
+    <Content Include="Views\IssuanceReturn\AddEdit.cshtml" />
+    <Content Include="Views\Reports\IssuanceLoanStatusReport.cshtml" />
+    <Content Include="Views\ItemRequirementOrder\AddEdit.cshtml" />
+    <Content Include="Views\IssuanceRequirementOrder\AddEdit.cshtml" />
+    <Content Include="Views\ItemRequirementOrder\ItemRequirementOrderList.cshtml" />
+    <Content Include="Views\ExpenseHeads\AddEdit.cshtml" />
+    <Content Include="Views\ExpenseHeads\ExpenseHeadsTypeList.cshtml" />
+    <Content Include="Views\RequestExpensePayment\AddEdit.cshtml" />
+    <Content Include="Views\RequestExpensePayment\PaymentMergingList.cshtml" />
+    <Content Include="Views\Reports\ComprehensiveReportForExpenses.cshtml" />
+    <Content Include="Views\PurchaseOrder\RequestApprovedForFinance.cshtml" />
+    <Content Include="Views\StudentInfo\_TermConditionsEng.cshtml" />
+    <Content Include="Views\StudentInfo\_TermConditionsUrdu.cshtml" />
+    <Content Include="Views\StudentInfo\_CommitmentsEng.cshtml" />
+    <Content Include="Views\StudentInfo\_CommitmentsUrdu.cshtml" />
+    <Content Include="Views\StudentInfo\StudentList.cshtml" />
+    <Content Include="Views\TeacherInfo\AddEdit.cshtml" />
+    <Content Include="Views\TeacherInfo\TeacherList.cshtml" />
+    <Content Include="Views\Accounts\AccountAddEdit.cshtml" />
+    <Content Include="Views\Accounts\AccountList.cshtml" />
+    <Content Include="Views\Accounts\CashDepositList.cshtml" />
+    <Content Include="Views\Accounts\CashDepositAddEdit.cshtml" />
+    <Content Include="Views\Accounts\CashWithdrawalAddEdit.cshtml" />
+    <Content Include="Views\Accounts\CashWithdrawalList.cshtml" />
+    <Content Include="Views\Accounts\FeeCollectionAddEdit.cshtml" />
+    <Content Include="Views\Accounts\FeeCollectionList.cshtml" />
+    <Content Include="Views\Accounts\CashTransferAddEdit.cshtml" />
+    <Content Include="Views\Accounts\CashTransferList.cshtml" />
+    <Content Include="Views\Accounts\AccountLogList.cshtml" />
+    <Content Include="Views\StudentInfo\_CommitmentsFemaleEng.cshtml" />
+    <Content Include="Views\StudentInfo\_CommitmentsFemaleUrdu.cshtml" />
+    <Content Include="Views\StudentInfo\_TermConditionsFemaleEng.cshtml" />
+    <Content Include="Views\StudentInfo\_TermConditionsFemaleUrdu.cshtml" />
+    <Content Include="Views\StudentInfo\AddEditforFemale.cshtml" />
+    <Content Include="Views\StudentInfo\AddEditforMale.cshtml" />
+    <Content Include="Views\Reports\LoanPaymentTransaction.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportAccountStatement.cshtml" />
+    <Content Include="Views\WorkersInfo\AddEdit.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportAccountTransation.cshtml" />
+    <Content Include="Views\WorkersInfo\WorkersList.cshtml" />
+    <None Include="Templates\RegistrationInfoExportTemplate.xls" />
+    <None Include="Templates\RegistrationInfoTemplate_Urdu.xls" />
+    <Content Include="Templates\StudentInfoExportTemplate.xls" />
+    <None Include="Templates\StudentInfoImportTemplate.xls" />
+    <Content Include="Views\Accounts\SpecimenSignature.cshtml" />
+    <Content Include="Views\StudentInfo\_StdUploadDocument.cshtml" />
+    <Content Include="Views\WorkersInfo\_WorkerUploadDocument.cshtml" />
+    <Content Include="Views\Shared\_UnthorizedLayout.cshtml" />
+    <Content Include="Views\Accounts\FinancialAddEdit.cshtml" />
+    <Content Include="Views\Accounts\FinancialList.cshtml" />
+    <Content Include="Views\Accounts\SpecimenSignatureList.cshtml" />
+    <Content Include="Views\POS\POSAddEdit.cshtml" />
+    <Content Include="Views\POS\POSList.cshtml" />
+    <Content Include="Views\POS\POSCardIssuanceAddEdit.cshtml" />
+    <Content Include="Views\POS\POSCardIssuanceList.cshtml" />
+    <Content Include="Views\Accounts\_UploadDocument.cshtml" />
+    <Content Include="Views\Shared\_UploadDocumentSMS.cshtml" />
+    <Content Include="Views\StudentInfo\StudentListMale.cshtml" />
+    <Content Include="Views\Accounts\CashDepositAddEditForeign.cshtml" />
+    <Content Include="Views\Accounts\CashWithdrawalAddEditForeign.cshtml" />
+    <Content Include="Views\POS\POSPaymentAddEdit.cshtml" />
+    <Content Include="Views\POS\POSPaymentList.cshtml" />
+    <Content Include="Views\Accounts\ChequeBookIssueAddEdit.cshtml" />
+    <Content Include="Views\Accounts\ChequeBookIssueList.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportPOSPaymentTransation.cshtml" />
+    <Content Include="Templates\TeacherInfoImportTemplate_Ur.xls" />
+    <Content Include="Templates\StudentInfoImportTemplate_Ur.xls" />
+    <None Include="Templates\TeacherInfoImportTemplate_En.xls" />
+    <Content Include="Templates\WorkerInfoImportTemplate_Ur.xls" />
+    <None Include="Templates\WorkerInfoImportTemplate_En.xls" />
+    <Content Include="Views\Cash\CashInVaultAddEdit.cshtml" />
+    <Content Include="Views\Cash\CashInVaultList.cshtml" />
+    <Content Include="Views\Cash\CashInTillAddEdit.cshtml" />
+    <Content Include="Views\Cash\CashInTillList.cshtml" />
+    <Content Include="Views\Cash\CashCurrentVault.cshtml" />
+    <Content Include="Views\POS\POSCardActivationAddEdit.cshtml" />
+    <Content Include="Views\LedgerAccount\AccountLedgerOpeningAddEdit.cshtml" />
+    <Content Include="Views\LedgerAccount\AccountLedgerOpeningList.cshtml" />
+    <Content Include="Views\Cash\CashTotalVault.cshtml" />
+    <Content Include="Views\LedgerAccount\LedgerAccountTransferAddEdit.cshtml" />
+    <Content Include="Views\LedgerAccount\LedgerAccountTransferList.cshtml" />
+    <Content Include="Views\Accounts\AccountClosed.cshtml" />
+    <Content Include="Views\Accounts\AccountActivation.cshtml" />
+    <Content Include="Views\Cash\EndofDay.cshtml" />
+    <Content Include="Views\Cash\CashCurrentVaultAddEdit.cshtml" />
+    <Content Include="Views\MilkSaleConsumption\AddEdit.cshtml" />
+    <Content Include="Views\MilkSaleConsumption\MilkSaleConsumptionList.cshtml" />
+    <Content Include="Views\Reports\MilkSaleConsumptionMonthlyReport.cshtml" />
+    <Content Include="Views\Reports\MilkSaleConsumptionMonthlyStaffReport.cshtml" />
+    <Content Include="Views\ChartOfAccount\AddEdit.cshtml" />
+    <Content Include="Views\ChartOfAccount\ChartOfAccountList.cshtml" />
+    <Content Include="Views\JournalVoucher\MonthlySalaryTransferAddEdit.cshtml" />
+    <Content Include="Views\JournalVoucher\CashInterAccountTransferAddEdit.cshtml" />
+    <Content Include="Views\JournalVoucher\CashPaymentAccountAddEdit.cshtml" />
+    <Content Include="Views\JournalVoucher\CashDepositAccountAddEdit.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportStudentInfo.cshtml" />
+    <Content Include="Views\StudentInfo\StudentLeavesAddEdit.cshtml" />
+    <Content Include="Views\StudentInfo\StudentLeavesList.cshtml" />
+    <Content Include="Views\StudentInfo\FemaleStudentLeavesAddEdit.cshtml" />
+    <Content Include="Views\StudentInfo\FemaleStudentLeavesList.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportFeeStatement.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportFeeSummaryStatement.cshtml" />
+    <Content Include="Views\InstitutionName\AddEdit.cshtml" />
+    <Content Include="Views\InstitutionName\InstitutionNameList.cshtml" />
+    <Content Include="Views\InstitutionName\InstitutionFeeAddEdit.cshtml" />
+    <Content Include="Views\InstitutionName\InstitutionFeeList.cshtml" />
+    <Content Include="Views\InstitutionName\InstitutionExamLevelSubjectAddEdit.cshtml" />
+    <Content Include="Views\InstitutionName\InstitutionExamLevelSubjectList.cshtml" />
+    <Content Include="Views\RegistrationFormInfo\RegistrationAddEdit.cshtml" />
+    <Content Include="Views\RegistrationFormInfo\RegistrationList.cshtml" />
+    <Content Include="Views\AdmissionFormInfo\AdmissionAddEdit.cshtml" />
+    <Content Include="Views\AdmissionFormInfo\AdmissionList.cshtml" />
+    <Content Include="Views\AdmissionFormInfo\ReportRollNoSlip.cshtml" />
+    <Content Include="Views\WorkersInfo\WorkerTeacherDataAddEdit.cshtml" />
+    <Content Include="Views\WorkersInfo\WorkerTeacherDataList.cshtml" />
+    <Content Include="Views\WorkersInfo\WorkerTeacherDataView.cshtml" />
+    <Content Include="Views\Accounts\FeeMasterAddEdit.cshtml" />
+    <Content Include="Views\Accounts\FeeMasterList.cshtml" />
+    <Content Include="Views\Accounts\FeeDiscountMasterAddEdit.cshtml" />
+    <Content Include="Views\Accounts\FeeDiscountMasterList.cshtml" />
+    <Content Include="Views\SalaryCreate\EmployeeRecordAddEdit.cshtml" />
+    <Content Include="Views\SalaryCreate\EmployeeRecordList.cshtml" />
+    <Content Include="Views\SalaryCreate\SalaryRecordAddEdit.cshtml" />
+    <Content Include="Views\SalaryCreate\SalaryRecordList.cshtml" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecordList.cshtml" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecordAddEdit.cshtml" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecordPreAbsList.cshtml" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecordPresAbsAddEdit.cshtml" />
+    <Content Include="Views\AttendanceRecord\LeaveRecordAddEdit.cshtml" />
+    <Content Include="Views\AttendanceRecord\LeaveRecordList.cshtml" />
+    <Content Include="Views\InstitutionName\ExamGetMarkSubjectWiseAddEdit.cshtml" />
+    <Content Include="Views\InstitutionName\ExamGetMarkSubjectList.cshtml" />
+    <Content Include="Views\SalaryCreate\AllowanceTypeAddEdit.cshtml" />
+    <Content Include="Views\SalaryCreate\AllowanceTypeList.cshtml" />
+    <Content Include="Views\SalaryCreate\DeductionTypeAddEdit.cshtml" />
+    <Content Include="Views\SalaryCreate\DeductionTypeList.cshtml" />
+    <Content Include="Views\SalaryCreate\AllowanceRecordAddEdit.cshtml" />
+    <Content Include="Views\SalaryCreate\AllowanceRecordList.cshtml" />
+    <Content Include="Views\SalaryCreate\DeductionRecordAddEdit.cshtml" />
+    <Content Include="Views\SalaryCreate\DeductionRecordList.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportIndividualEmployeeAttendance.cshtml" />
+    <Content Include="Views\InstitutionName\_AffiliationTermConditionsUrdu.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportNonPaymentFeeStatement.cshtml" />
+    <Content Include="Views\AdmissionFormInfo\ReportStudentPerformanceResult.cshtml" />
+    <Content Include="Views\AdmissionFormInfo\PercentageTypeAddEdit.cshtml" />
+    <Content Include="Views\AdmissionFormInfo\PercentageTypeList.cshtml" />
+    <Content Include="Views\RegistrationFormInfo\TrusteeshipInfoAddEdit.cshtml" />
+    <Content Include="Views\RegistrationFormInfo\TrusteeshipInfoList.cshtml" />
+    <Content Include="Views\StudentInfo\StudentContMsgAddEdit.cshtml" />
+    <Content Include="Views\StudentInfo\StudentContMsgList.cshtml" />
+    <Content Include="Views\SubStore\SubStoreAddEdit.cshtml" />
+    <Content Include="Views\SubStore\SubStoreList.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportFeeDefaultersStatement.cshtml" />
+    <Content Include="Views\StudentInfo\StudentMaleClassMasterAddEdit.cshtml" />
+    <Content Include="Views\InstitutionName\LevelWiseDateSheetAddEdit.cshtml" />
+    <Content Include="Views\InstitutionName\LevelWiseDateSheetList.cshtml" />
+    <Content Include="Views\StudentInfo\StudentMaleClassMasterList.cshtml" />
+    <Content Include="Views\AdmissionFormInfo\ReportAttendanceSheet.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportSupplierStatement.cshtml" />
+    <Content Include="Views\InstitutionName\CopyExamGetMarkSubjectWiseAddEdit.cshtml" />
+    <Content Include="Views\ChartOfAccount\AccountGroupAddEdit.cshtml" />
+    <Content Include="Views\ChartOfAccount\AccountGroupList.cshtml" />
+    <Content Include="Views\ChartOfAccount\AccountSubGroupAddEdit.cshtml" />
+    <Content Include="Views\ChartOfAccount\AccountSubGroupList.cshtml" />
+    <Content Include="Views\ChartOfAccount\AccountTypeAddEdit.cshtml" />
+    <Content Include="Views\ChartOfAccount\AccountTypeList.cshtml" />
+    <Content Include="Views\ChartOfAccount\IndividualAccountAddEdit.cshtml" />
+    <Content Include="Views\ChartOfAccount\IndividualAccountList.cshtml" />
+    <Content Include="Views\StudentInfo\StudentFundDepositAddEdit.cshtml" />
+    <Content Include="Views\StudentInfo\StudentFundDepositList.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportStudentFundDeposit.cshtml" />
+    <Content Include="Views\WorkersInfo\EmployeeWorkOnDailyBasisAddEdit.cshtml" />
+    <Content Include="Views\WorkersInfo\EmployeeWorkOnDailyBasisList.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportEmployeeWorkOnDailyBasis.cshtml" />
+    <Content Include="Views\VisitorInfo\GuestInfoAddEdit.cshtml" />
+    <Content Include="Views\VisitorInfo\GuestInfoList.cshtml" />
+    <Content Include="Views\VisitorInfo\WorkerLeavesInfoAddEdit.cshtml" />
+    <Content Include="Views\VisitorInfo\WorkerLeavesInfoList.cshtml" />
+    <Content Include="Views\DocumentsInfo\LandDocumentRecordAddEdit.cshtml" />
+    <Content Include="Views\DocumentsInfo\LandDocumentRecordList.cshtml" />
+    <Content Include="Views\DocumentsInfo\OfficeDocumentRecordAddEdit.cshtml" />
+    <Content Include="Views\DocumentsInfo\OfficeDocumentRecordList.cshtml" />
+    <Content Include="Views\DocumentsInfo\AudioAndVideoRecordAddEdit.cshtml" />
+    <Content Include="Views\DocumentsInfo\AudioAndVideoRecordList.cshtml" />
+    <Content Include="Views\VisitorInfo\InOutRecordAddEdit.cshtml" />
+    <Content Include="Views\VisitorInfo\InOutRecordList.cshtml" />
+    <Content Include="Views\VisitorInfo\CraftsmanInfoAddEdit.cshtml" />
+    <Content Include="Views\VisitorInfo\CraftsmanInfoList.cshtml" />
+    <Content Include="Views\AdmissionFormInfo\ReportObtainedNumberSheet.cshtml" />
+    <Content Include="Views\EducationInfo\StudentLeaveRecordAddEdit.cshtml" />
+    <Content Include="Views\EducationInfo\StudentLeaveRecordList.cshtml" />
+    <Content Include="Views\EducationInfo\StudentDailyAttendnaceAddEdit.cshtml" />
+    <Content Include="Views\EducationInfo\StudentDailyAttendnaceList.cshtml" />
+    <Content Include="Views\EducationInfo\EducationStudentAddEditforMale.cshtml" />
+    <Content Include="Views\EducationInfo\EducationStudentListMale.cshtml" />
+    <Content Include="Views\EducationInfo\ExamGetMarkMonthlyWiseAddEdit.cshtml" />
+    <Content Include="Views\EducationInfo\ExamGetMarkMonthlyWiseList.cshtml" />
+    <Content Include="Views\DisciplineInfo\StudentDisciplineInfoAddEdit.cshtml" />
+    <Content Include="Views\DisciplineInfo\StudentDisciplineInfoList.cshtml" />
+    <Content Include="Views\DisciplineInfo\DisciplineInfoReportType.cshtml" />
+    <Content Include="Views\DisciplineInfo\DisciplineInfoReportSummaryType.cshtml" />
+    <Content Include="Views\DisciplineInfo\DisciplineInfoReportWeeklyWiseType.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\CurrencyRateTypeAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\CurrencyRateTypeList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\LoanRecordTypeAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\LoanRecordTypeList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddAmountRecordAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddAmountRecordList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AboutInfoRecordAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AboutInfoRecordList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\TitleInfoMasterAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\TitleInfoMasterList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\SalesRecordInfoAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\SalesRecordInfoList.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportStudentDailyAttendnace.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddAssetsInfoRecordAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddAssetsInfoRecordList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AssetsInfoMasterAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AssetsInfoMasterList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\PropertyTypeMasterAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\PropertyTypeMasterList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\CommodityTypeMasterAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\CommodityTypeMasterList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddCommodityInfoRecordAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddCommodityInfoRecordList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\ServicesTypeMasterAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\ServicesTypeMasterList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddServicesInfoRecordAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddServicesInfoRecordList.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddPropertyInfoRecordAddEdit.cshtml" />
+    <Content Include="Views\IncomeModuleInfo\AddPropertyInfoRecordList.cshtml" />
+    <Content Include="Views\ReportsSMS\RecoveryReport.cshtml" />
+    <Content Include="Views\JournalVoucher\JournalVoucherList.cshtml" />
+    <Content Include="Views\ReportsSMS\ReportExamMonthlyAnuallyTest.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\AdminPortalTheme\assets\css\admin.css" />
+    <Content Include="Content\AdminPortalTheme\assets\css\bootstrap.min.css" />
+    <Content Include="Content\AdminPortalTheme\assets\css\hamburgers.css" />
+    <Content Include="Content\AdminPortalTheme\assets\css\jquery.mmenu.css" />
+    <Content Include="Content\AdminPortalTheme\assets\css\set2.css" />
+    <Content Include="Content\AdminPortalTheme\assets\js\admin.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\bootstrap.min.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\classie.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\filereader.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\jquery.mask.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\jquery.min.js" />
+    <Content Include="Content\AdminPortalTheme\assets\js\jquery.mmenu.js" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Bold.svg" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Light.svg" />
+    <Content Include="Content\AdminPortalTheme\fonts\Oxygen-Regular.svg" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\jquery-ui.css" />
+    <Content Include="Content\style.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Images\loader.gif" />
+    <Content Include="Images\login-bg.jpg" />
+    <Content Include="Images\logo.png" />
+    <Content Include="Scripts\admin.js" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\classie.js" />
+    <Content Include="Scripts\Dashboard\Dashboard.js" />
+    <Content Include="Scripts\FileSaver.js" />
+    <Content Include="Scripts\General.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.min.js" />
+    <Content Include="Scripts\jquery.mmenu.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\Layout.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\Validations.js" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\glyphs\KendoUIGlyphs.svg" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\glyphs\WebComponentsIcons.svg" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\loading-image.gif" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\sprite.png" />
+    <Content Include="ThirdPartyControls\kenduUI\js\kendo.all.min.js" />
+    <Content Include="ThirdPartyControls\kenduUI\kendo.common.min.css" />
+    <Content Include="ThirdPartyControls\kenduUI\kendo.default.min.css" />
+    <Content Include="ThirdPartyControls\kenduUI\kendo.default.mobile.min.css" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\glyphs\KendoUIGlyphs.eot" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\glyphs\KendoUIGlyphs.ttf" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\glyphs\KendoUIGlyphs.woff" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\glyphs\WebComponentsIcons.eot" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\glyphs\WebComponentsIcons.ttf" />
+    <Content Include="ThirdPartyControls\kenduUI\fonts\glyphs\WebComponentsIcons.woff" />
+    <Content Include="ThirdPartyControls\kenduUI\store-locations.json" />
+    <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Dashboard\Index.cshtml" />
+    <Content Include="Views\Shared\_Menu.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Files\AccountPrint\" />
+    <Folder Include="Files\IssuanceItemPrint\" />
+    <Folder Include="Files\OrderPrint\" />
+    <Folder Include="Files\SignatureImages\" />
+    <Folder Include="ThirdPartyControls\kenduUI\images\" />
+    <Folder Include="Uploads\ExcelFiles\" />
+    <Folder Include="Views\Base\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Project_Readme.html" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj">
+      <Project>{d67bdb1c-a3da-4dbc-818d-c73d26dd0879}</Project>
+      <Name>BusinessLogic</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BusinessObject\BusinessObject.csproj">
+      <Project>{a7b2344c-0073-4f75-ac52-964049a52521}</Project>
+      <Name>BusinessObject</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DataAccess\DataAccess.csproj">
+      <Project>{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}</Project>
+      <Name>DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DataAccess\Entity\Entity.csproj">
+      <Project>{b5490eef-3c33-424c-9386-69764bdcf295}</Project>
+      <Name>Entity</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Content\Texts\RHome.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>RHome.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Content\Texts\RHome.ur-pk.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>RHome.ur-pk.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>48376</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:48376/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

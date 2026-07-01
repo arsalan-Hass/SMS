@@ -1,0 +1,126 @@
+﻿
+@{
+    ViewBag.Title = RHome.LevelWiseDateSheetList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.LevelWiseDateSheetList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/InstitutionName/LevelWiseDateSheetAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        @*<span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="Activate/Deactivate"><img src="~/Images/turn-off.svg" /></span>
+            <span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="Delete"><img src="~/Images/close.svg"></span>
+            <span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListInstitutionDateSheet"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+<div id="CustomAlertInstitutionDateSheetDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="InstitutionDateSheetListTemplate">
+
+
+    <tr class="pointer table" data-id="#:LevelWiseDateSheetID#">
+
+
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:LevelWiseDateSheetCode#">#:LevelWiseDateSheetCode# </td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:LevelWiseDateSheetLevel#">#:LevelWiseDateSheetLevel#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects1#">#:ExamLevelSubjects1# <br/> #:LevelWiseDateSheetDate1#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects2#">#:ExamLevelSubjects2# <br/> #:LevelWiseDateSheetDate2#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects3#">#:ExamLevelSubjects3# <br/> #:LevelWiseDateSheetDate3#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects4#">#:ExamLevelSubjects4# <br/> #:LevelWiseDateSheetDate4#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects5#">#:ExamLevelSubjects5# <br/> #:LevelWiseDateSheetDate5#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects6#">#:ExamLevelSubjects6# <br/> #:LevelWiseDateSheetDate6#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects7#">#:ExamLevelSubjects7# <br/> #:LevelWiseDateSheetDate7#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects8#">#:ExamLevelSubjects8# <br/> #:LevelWiseDateSheetDate8#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects9#">#:ExamLevelSubjects9# <br/> #:LevelWiseDateSheetDate9#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects10#">#:ExamLevelSubjects10# <br/> #:LevelWiseDateSheetDate10#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects11#">#:ExamLevelSubjects11# <br/> #:LevelWiseDateSheetDate11#</td>
+        <td align="center" valign="middle" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)" title="#:ExamLevelSubjects12#">#:ExamLevelSubjects12# <br/> #:LevelWiseDateSheetDate12#</td>
+
+
+        @*<td valign="middle" onclick="AssetTypeClickEvent(this)" data-ItemId="#:LevelWiseDateSheetID#" title="#:ExamLevelSubjectsApplicableDate#">#:kendo.toString(kendo.parseDate(ExamLevelSubjectsApplicableDate), "MM/dd/yyyy")#</td>*@
+
+
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:LevelWiseDateSheetID#" onclick="ClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:LevelWiseDateSheetID#" onclick="ConfirmInstitutionLevelWiseDateSheetDelete(this)"><img src="../../Images/close.svg"></span>
+
+
+        </td>
+        <input class="clsItemID" type="hidden" value="#:LevelWiseDateSheetID#" />
+
+    </tr>
+
+</script>
+<script>
+    var Code = "@RHome.Code";
+    var Rank = "@RHome.Rank";
+    var Type = "@RHome.Type";
+    var Amount = "@RHome.Amount";
+    var Subject1 = "1 @RHome.Subject /<br/> @RHome.Date";
+    var Subject2 = "2 @RHome.Subject /<br/> @RHome.Date";
+    var Subject3 = "3 @RHome.Subject /<br/> @RHome.Date";
+    var Subject4 = "4 @RHome.Subject /<br/> @RHome.Date";
+    var Subject5 = "5 @RHome.Subject /<br/> @RHome.Date";
+    var Subject6 = "6 @RHome.Subject /<br/> @RHome.Date";
+    var Subject7 = "7 @RHome.Subject /<br/> @RHome.Date";
+    var Subject8 = "8 @RHome.Subject /<br/> @RHome.Date";
+    var Subject9 = "9 @RHome.Subject /<br/> @RHome.Date";
+    var Subject10 = "10 @RHome.Subject /<br/> @RHome.Date";
+    var Subject11 = "11 @RHome.Subject /<br/> @RHome.Date";
+    var Subject12 = "12 @RHome.Subject /<br/> @RHome.Date";
+    var FeeApplicableDate = "@RHome.FeeApplicableDate";
+    var DeleteMsg = "@RHome.ProDeleteConfirm"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var NoRecordFound = '@RHome.NoRecordFound';
+
+</script>
+<script src="~/Scripts/InstitutionName/LevelWiseDateSheetList.js"></script>

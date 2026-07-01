@@ -1,0 +1,126 @@
+﻿@{
+    ///POSList
+    ViewBag.Title = RHome.CheckBookIssueList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.CheckBookIssueList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/Accounts/ChequeBookIssueAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListChequeBookIssue"></div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertChequeBookIssueDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomChequeBookIssueAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Unit List Template PopUp *@
+
+<script type="text/x-kendo-template" id="ChequeBookIssueListTemplate">
+
+    <tr class="pointer table" data-id="#:ChequeBookIssueID#">
+        <td align="center" valign="middle" data-ItemId="#:ChequeBookIssueID#" title="#:ChequeBookIssueCode#">#:ChequeBookIssueCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:ChequeBookIssueID#" title="#:ChequeBookIssueDate#">#:kendo.toString(kendo.parseDate(ChequeBookIssueDate), "MM/dd/yyyy")#</td>
+        <td align="center" valign="middle" data-ItemId="#:ChequeBookIssueID#" title="#:AccountNumber#">#:AccountNumber#</td>
+        <td align="center" valign="middle" data-ItemId="#:ChequeBookIssueID#" title="#:ChequeBookCharges#">#:ChequeBookCharges#</td>
+        <td align="center" valign="middle" data-ItemId="#:ChequeBookIssueID#" title="#:ChequeBookNoFrom#">#:ChequeBookNoFrom#</td>
+        <td align="center" valign="middle" data-ItemId="#:ChequeBookIssueID#" title="#:ChequeBookNoTo#">#:ChequeBookNoTo#</td>
+
+        <td class="text-rightuser" style="padding-left:2em">
+            <span class="messageicon newmsgicon" title="@RHome.View"><img src="../../Images/eye-1.svg" data-ItemId="#:ChequeBookIssueID#" onclick="ChequeBookIssueClickEvent(this)"></span>
+            <span class="messageicon iconcsschange newmsgicon" title="@RHome.Edit" data-ItemId="#:ChequeBookIssueID#" onclick="ChequeBookIssueClickEventEdit(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon iconcsschange newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:ChequeBookIssueID#" onclick="ConfirmDeleteChequeBookIssue(this)"><img src="../../Images/close.svg"></span>
+        </td>
+        <input class="ChequeBookIssueID" type="hidden" value="#:ChequeBookIssueID#" />
+    </tr>
+</script>
+<script>
+
+    var SystemCode = "@RHome.SystemCode";
+    var AccountNumber = "@RHome.AcctNumber";
+    var ServiceCharges = "@RHome.ServiceCharges";
+    var DateOfIssued = "@RHome.DateOfIssued";
+    var ChequeBookNoFrom = "@RHome.ChequeBookNoFrom";
+    var ChequeBookNoTo = "@RHome.ChequeBookNoTo";
+
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemDeleteMsg"
+    @*var Atleastone = "@RHome.OneChequeBookIssue"*@
+    var updateMsg = "@RHome.Empupdate"
+    var ChequeBookIssueDeleteMsg = "@RHome.EmpDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var UserUpdate = "@RHome.UserUpdate";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var NoRecordFound = '@RHome.NoRecordFound'
+</script>
+<script src="~/Scripts/Accounts/ChequeBookIssueList.js"></script>

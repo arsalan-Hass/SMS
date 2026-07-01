@@ -1,0 +1,316 @@
+﻿@model BusinessObject.Module.DocumentsInfo.DocumentsInfoRecord
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.AddAudioAndVideoRecord;
+    if (ViewBag.Page == "Edit")
+    {
+        //DivShow = "show";
+        //ActionbuttonDiv = "col-lg-6 col-md-6";
+        //TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("AudioAndVideoRecordSaveAddEdit", "DocumentsInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveAudioAndVideoRecord", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordID)
+
+
+        <div class="row page-title">
+            <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+            <div class="col-md-4 col-sm-6 textright position-float-left">
+                <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveAudioAndVideoRecord()" data-priv="true" id="POSDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 addrep position-float-right">
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordSystemCode, new { data_required = "false", @id = "AudioAndVideoRecordSystemCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.Code</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordCode, new { data_required = "true", @id = "AudioAndVideoRecordCode", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code">@RHome.Code</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordLessonNo, new { @id = "AudioAndVideoRecordCourtesyOf", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LessonNo">@RHome.LessonNo</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+
+
+                <div class="row">
+
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordLessonDate, new { @maxlength = "10", data_required = "true", @id = "AudioAndVideoRecordDocumentsDate", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LessonDate">@RHome.LessonDate</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordRelevance, new { @id = "AudioAndVideoRecordContact", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Relevance">@RHome.Relevance</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-2 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordMonth, new { @id = "AudioAndVideoRecordMonth", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Month">@RHome.Month</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-2 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordYear, new { @id = "AudioAndVideoRecordYear", data_required = "false", @maxlength = "15", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Year">@RHome.Year</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordTopic, new { @id = "AudioAndVideoRecordAddress", data_required = "false", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Topic">@RHome.Topic</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordLocation, new { @id = "AudioAndVideoRecordAddress", data_required = "false", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AssetLocation">@RHome.AssetLocation</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @{var selectList_type = new SelectList(new List<SelectListItem>
+                                                                                                                                {new SelectListItem { Text = RHome.Video, Value = "Video" }, new SelectListItem { Text = RHome.Audio, Value = "Audio" }, }, "Value", "Text");}
+                            @Html.DropDownListFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordType, selectList_type, "--Select--", new { data_required = "true", @id = "AudioAndVideoRecordType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Type"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordWhereSafe, new { @id = "AudioAndVideoRecordWhereSafe", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.WhereSafe">@RHome.WhereSafe</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecords.AudioAndVideoRecordObservation, new { @id = "AudioAndVideoRecordObservation", data_required = "false", @maxlength = "15", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Observations">@RHome.Observations</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="row page-title">
+                <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.DetailsAudioVideoDocumentRecordList</h2>
+                <div class="col-md-2 position-float-left">
+                    <a class="btn btn-primary pull-right rtl-float add-AudioAndVideoRecordItemDeatils  webprductsicon" data-priv="true" data-added="0"> <i class="glyphicon glyphicon-plus pull-right rtl-float"></i></a>
+
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl_posts_AudioAndVideoRecordItemDeatils">
+                <thead>
+                    <tr>
+                        <th class="text-align-ur">#</th>
+                        <th class="text-align-ur">@RHome.ItemTitle</th>
+                        <th class="text-align-ur">@RHome.ItemWiseDetail</th>
+                        <th class="text-align-ur">@RHome.WhereSafe</th>
+                        <th class="text-align-ur">@RHome.Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl_posts_body_AudioAndVideoRecordItemDeatils">
+                    @if (Model.AudioAndVideoRecordItemDeatils != null)
+                    {
+                        for (int i = 0; i < Model.AudioAndVideoRecordItemDeatils.Count; i++)
+                        {
+                            @Html.HiddenFor(model => Model.AudioAndVideoRecordItemDeatils[i].AudioAndVideoRecordItemDetailID)
+                            <tr id="recGI23-@(i + 1)">
+                                <td><span class="sn2">@(i + 1)</span>.</td>
+                                <td class="col-md-5">
+                                    @Html.TextBoxFor(model => Model.AudioAndVideoRecordItemDeatils[i].AudioAndVideoRecordItemName, new { data_required = "false", @id = "AudioAndVideoRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                                </td>
+                                <td class="col-md-5">
+                                    @Html.TextBoxFor(model => Model.AudioAndVideoRecordItemDeatils[i].AudioAndVideoRecordItemDetail, new { data_required = "false", @id = "AudioAndVideoRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                                </td>
+                                @if (@ViewBag.Page == "Add")
+                                {
+                                    <td>
+                                        @Html.TextBoxFor(model => model.AudioAndVideoRecordItemDeatils[i].WhereToSafeURL, new { type = "file", @id = "AudioAndVideoRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td>
+                                        <a href="@Model.AudioAndVideoRecordItemDeatils[i].AudioAndVideoRecordWherSafeURL" target="_blank">link</a>
+                                    </td>
+                                }
+                                <!--<td>
+                                <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                                @*@Html.CheckBoxFor(model => Model.AudioAndVideoRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                                <!--</td>-->
+
+
+                                <td><a class="btn btn-xs delete-AudioAndVideoRecordItemDeatils webprductsicon " data-priv="true" id="@Model.AudioAndVideoRecordItemDeatils[i].AudioAndVideoRecordItemDetailID" data-id="@(i + 1)"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr id="recGI23-1">
+                            <td><span class="sn2">1</span>.</td>
+                            <td class="col-md-5">
+                                @Html.TextBoxFor(model => Model.AudioAndVideoRecordItemDeatils[0].AudioAndVideoRecordItemName, new { data_required = "false", @id = "AudioAndVideoRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                            </td>
+                            <td class="col-md-5">
+                                @Html.TextBoxFor(model => Model.AudioAndVideoRecordItemDeatils[0].AudioAndVideoRecordItemDetail, new { data_required = "false", @id = "AudioAndVideoRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                            </td>
+                            @if (@ViewBag.Page == "Add")
+                            {
+                                <td>
+                                    @Html.TextBoxFor(model => model.AudioAndVideoRecordItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "AudioAndVideoRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <a href="@Model.AudioAndVideoRecordItemDeatils[0].AudioAndVideoRecordWherSafeURL" target="_blank">link</a>
+                                </td>
+                            }
+                            <!--<td>
+                            <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                            @*@Html.CheckBoxFor(model => Model.AudioAndVideoRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                            <!--</td>-->
+
+                            <td><a class="btn btn-xs delete-AudioAndVideoRecordItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div style="display:none;">
+                <table id="sample_table_AudioAndVideoRecordItemDeatils">
+                    <tr id="">
+                        <td><span class="sn2"></span>.</td>
+                        <td class="col-md-5">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecordItemDeatils[0].AudioAndVideoRecordItemName, new { data_required = "false", @id = "AudioAndVideoRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                        </td>
+                        <td class="col-md-5">
+                            @Html.TextBoxFor(model => Model.AudioAndVideoRecordItemDeatils[0].AudioAndVideoRecordItemDetail, new { data_required = "false", @id = "AudioAndVideoRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                        </td>
+                        @if (@ViewBag.Page == "Add")
+                        {
+                            <td>
+                                @Html.TextBoxFor(model => model.AudioAndVideoRecordItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "AudioAndVideoRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                <a href="@Model.AudioAndVideoRecordItemDeatils[0].AudioAndVideoRecordWherSafeURL" target="_blank">link</a>
+                            </td>
+                        }
+                        <!--<td>
+                        <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                        @*@Html.CheckBoxFor(model => Model.AudioAndVideoRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                        <!--</td>-->
+
+                        <td><a class="btn btn-xs delete-AudioAndVideoRecordItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="CustomAudioAndVideoRecordAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var AudioAndVideoRecordID = "";}
+@if (Model.AudioAndVideoRecords != null && Model.AudioAndVideoRecords.AudioAndVideoRecordID != 0) { AudioAndVideoRecordID = Model.AudioAndVideoRecords.AudioAndVideoRecordID.ToString(); }
+
+<script>
+    var AudioAndVideoRecordID_ = '@AudioAndVideoRecordID';
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var MsgCardNumberAlreadyUsed = "@RHome.MsgCardNumberAlreadyUsed";
+    var ItemDeleteMsg = '@RHome.ItemDeleteMsg';
+    var AddMsg = '@RHome.FormAddMsg';
+    var UpdateMsg = '@RHome.FormUpdateMsg';
+</script>
+
+<script src="~/Scripts/DocumentsInfo/AudioAndVideoRecordAddEdit.js"></script>

@@ -1,0 +1,10 @@
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\bin\Debug\Inventory.dacpac
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\bin\Debug\Inventory.dll
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\bin\Debug\Inventory.pdb
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\obj\Debug\Model.xml
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\obj\Debug\refactor.xml
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\obj\Debug\postdeploy.sql
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\obj\Debug\predeploy.sql
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\obj\Debug\Inventory.dll
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\obj\Debug\Inventory.pdb
+D:\Projects\IMSS\Inventory\SMS\Database\Inventory\obj\Debug\Inventory.sqlproj.AssemblyReference.cache

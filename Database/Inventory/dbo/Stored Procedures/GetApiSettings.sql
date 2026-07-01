@@ -1,0 +1,7 @@
+﻿
+CREATE PROCEDURE GetApiSettings
+	
+AS
+BEGIN
+	SELECT * FROM APISetting
+END

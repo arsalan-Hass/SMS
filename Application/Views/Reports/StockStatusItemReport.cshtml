@@ -1,0 +1,154 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilter
+@{
+    ViewBag.Title = @RHome.ReportIssuance;
+    var Culture = "";
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")         
+    Culture = "Urdu";
+    RtlClass = "k-rtl";
+}
+
+    
+
+
+
+@using (Ajax.BeginForm("ExportStockStatusItemReports", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmStockStatusItemFilter", enctype = "multipart/form-data", autocomplete = "off" }))
+
+{
+    @Html.HiddenFor(model => Model.FilterFor)
+
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.StockStatusReportHd</h2>
+        <div class="col-md-4 textright position-float-left">
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="SearchStockStatusItem();" id="IssuranceItemFilter" title=@RHome.Print><img src="~/Images/print-icon.png"></span>
+            @*<a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="ConfirmUpdateOrderStatus(this);" title="@RHome.Donebtn" disabled="disabled"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>*@
+        </div>
+    </div>
+
+    <div class="row martop10">
+        <div class="col-md-4 position-float-right">
+            <div class="col-md-4 position-float-right">
+                <span class="input__label-content input__label-content--yoshiko">@RHome.ItemFastMovingLbl</span>
+            </div>
+            <div class="col-md-6 typechecking position-float-right">
+                <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.No</span>
+                <label class="switch">
+
+                  @if (Model == null || Model.isCheckedFastMovingItem == true)
+                    {
+                        @Html.CheckBox("isCheckedFastMovingItem", true, new { @class = "notChanged" })
+                    }
+                    else
+                    {
+                        @Html.CheckBox("isCheckedFastMovingItem", false, new { @class = "notChanged" })
+                    }
+                    <span class="slider round"></span>
+
+                </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.Yes</span>
+            </div>
+        </div>
+
+        <div class="col-md-4 position-float-right">
+            <div class="col-md-4 position-float-right">
+                <span class="input__label-content input__label-content--yoshiko">@RHome.StockOutItemlbl</span>
+            </div>
+            <div class="col-md-6 typechecking position-float-right">
+                <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.Yes</span>
+                <label class="switch">
+
+                    @if (Model == null || Model.isCheckedStockOutItem == true)
+                    {
+                        @Html.CheckBox("isCheckedStockOutItem", true, new { @class = "notChanged" })
+                    }
+                    else
+                    {
+                        @Html.CheckBox("isCheckedStockOutItem", false, new { @class = "notChanged" })
+                    }
+                    <span class="slider round"></span>
+
+                </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.No</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateStart, new { data_required = "true", @id = "DateStart", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StartDate">@RHome.StartDate</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateEnd, new { data_required = "true", @id = "DateEnd", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+            <div class="row">
+               
+               
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Items, new SelectList(ViewBag.ItemsList, "Value", "Text"), "All", new { @id = "Items", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ItemTitle"></span>
+                    </span>
+                </div>
+
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Department, new SelectList(ViewBag.ListDepartment, "Value", "Text"), "All", new { @id = "Department", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle"></span>
+                    </span>
+                </div>
+
+            </div>
+           
+            
+                        
+        </div>
+    </div>       
+ 
+
+    <div id="CustomIssuanceReceivedItemAlert" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divAlertMessage"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="btn-margin">
+                            <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+<script>
+
+    var IssuanceReceivedItemMasg = "@RHome.IssuanceReceivedItemMasg"
+    var Culture = '@Culture';
+
+
+</script>
+<script src="~/Scripts/Reports/StockStatusItemReport.js"></script>

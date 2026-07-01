@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="97bf3c5322a24b95bf0ce69ca0ed6389" Name="Diagram1" ZoomLevel="32">
+        <EntityTypeShape EntityType="InventoryManagementModel.ActivityLog" Width="1.5" PointX="7.75" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Department" Width="1.5" PointX="12" PointY="55.25" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Division" Width="1.5" PointX="9.75" PointY="55.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Document" Width="1.5" PointX="9.75" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ExpenseHeadsType" Width="1.5" PointX="9.75" PointY="4.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Form" Width="1.5" PointX="0.75" PointY="1.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.InvoicePayment" Width="1.5" PointX="7.75" PointY="9.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ItemIssuance" Width="1.5" PointX="18.75" PointY="31.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Menu" Width="1.5" PointX="0.75" PointY="5.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.MenuDetail" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Module" Width="1.5" PointX="9.75" PointY="8.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Notification" Width="1.5" PointX="0.75" PointY="10.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PaymentLoan" Width="1.5" PointX="2.75" PointY="10.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Privilege" Width="1.5" PointX="5.25" PointY="1" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PurchaseOrderDetail" Width="1.5" PointX="16.5" PointY="111.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.RequestExpensePaymentDetail" Width="1.5" PointX="11.75" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.RequirementItemOrderDetail" Width="1.5" PointX="9.75" PointY="11.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Role" Width="1.5" PointX="14.25" PointY="12.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ServicesType" Width="1.5" PointX="13.75" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StockLedger" Width="1.5" PointX="11.75" PointY="9.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Unit" Width="1.5" PointX="7.5" PointY="55.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccTransactionType" Width="1.5" PointX="15.75" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Bank" Width="1.5" PointX="5.25" PointY="75.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Branch" Width="1.5" PointX="7.5" PointY="75.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Class" Width="1.5" PointX="0.75" PointY="65.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ClassQuarter" Width="1.5" PointX="0.75" PointY="15.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ClassSection" Width="1.5" PointX="3" PointY="175.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ClassSubject" Width="1.5" PointX="3" PointY="161" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ClassTerm" Width="1.5" PointX="3" PointY="157" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ClassTermDetail" Width="1.5" PointX="5.25" PointY="160.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ClassTimeTable" Width="1.5" PointX="3" PointY="171" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Department1" Width="1.5" PointX="1.5" PointY="42.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Exam" Width="1.5" PointX="6" PointY="70.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.FeeType" Width="1.5" PointX="15" PointY="31.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.RequestTeacherExam" Width="1.5" PointX="3" PointY="65.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StaffAttendance" Width="1.5" PointX="3" PointY="51.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StaffClassAttendance" Width="1.5" PointX="3" PointY="70.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StaffLeaveApplication" Width="1.5" PointX="8.75" PointY="49.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StaffLeaveApproval" Width="1.5" PointX="11" PointY="50.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StaffLeaveConfirmation" Width="1.5" PointX="11" PointY="45.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StaffResignApplication" Width="1.5" PointX="5.75" PointY="50.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StaffType" Width="1.5" PointX="1.5" PointY="47" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafHealthSafety" Width="1.5" PointX="3" PointY="30.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdAdmissionTest" Width="1.5" PointX="9" PointY="65.25" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdAttendance" Width="1.5" PointX="14.25" PointY="45.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdComittment" Width="1.5" PointX="14.25" PointY="104.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdGateEntryExit" Width="1.5" PointX="14.25" PointY="59.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdGuarrentyComittment" Width="1.5" PointX="14.25" PointY="87.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdHealthSafety" Width="1.5" PointX="14.25" PointY="95.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdInterestDetail" Width="1.5" PointX="14.25" PointY="82.875" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdIntroducerComittment" Width="1.5" PointX="14.25" PointY="53" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdNotebookCheck" Width="1.5" PointX="6" PointY="65.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdParentComittment" Width="1.5" PointX="14.25" PointY="74.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdResultSheetFull" Width="1.5" PointX="14.25" PointY="64.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdResultSheetSingle" Width="1.5" PointX="3" PointY="60.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdRoomAllotment" Width="1.5" PointX="6" PointY="60.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.LookupType" Width="1.5" PointX="8.75" PointY="15.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PastSearch" Width="1.5" PointX="10.75" PointY="15.75" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Department_Division" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Department_Units" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Division_Units" />
+        <AssociationConnector Association="InventoryManagementModel.FK_MenuDetail_Forms" />
+        <AssociationConnector Association="InventoryManagementModel.FK_MenuDetail_Menu" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Privileges_MenuDetail" />
+        <AssociationConnector Association="InventoryManagementModel.R_10" />
+        <AssociationConnector Association="InventoryManagementModel.R_29" />
+        <AssociationConnector Association="InventoryManagementModel.R_32" />
+        <AssociationConnector Association="InventoryManagementModel.R_33" />
+        <AssociationConnector Association="InventoryManagementModel.R_36" />
+        <AssociationConnector Association="InventoryManagementModel.R_41" />
+        <AssociationConnector Association="InventoryManagementModel.R_44" />
+        <AssociationConnector Association="InventoryManagementModel.R_47" />
+        <AssociationConnector Association="InventoryManagementModel.R_50" />
+        <AssociationConnector Association="InventoryManagementModel.R_53" />
+        <AssociationConnector Association="InventoryManagementModel.R_77" />
+        <AssociationConnector Association="InventoryManagementModel.R_78" />
+        <AssociationConnector Association="InventoryManagementModel.R_81" />
+        <AssociationConnector Association="InventoryManagementModel.R_82" />
+        <AssociationConnector Association="InventoryManagementModel.R_55" />
+        <AssociationConnector Association="InventoryManagementModel.R_59" />
+        <AssociationConnector Association="InventoryManagementModel.R_56" />
+        <AssociationConnector Association="InventoryManagementModel.R_58" />
+        <AssociationConnector Association="InventoryManagementModel.R_72" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafEducationalDetail" Width="1.5" PointX="3" PointY="22.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountTransaction" Width="1.5" PointX="18.375" PointY="5.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountPOS" Width="1.5" PointX="11.375" PointY="18.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountTransactionLog" Width="1.5" PointX="20.375" PointY="6.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ErrorLog" Width="1.5" PointX="7.375" PointY="20.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PaymentLoanTransaction" Width="1.5" PointX="20.375" PointY="16.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountCashWithDrawal" Width="1.5" PointX="21.375" PointY="10.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkersEducationalDetail" Width="1.5" PointX="18.625" PointY="26.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkersExperienceDetail" Width="1.5" PointX="18.625" PointY="22.25" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkersVerificationFinalApproval" Width="1.5" PointX="18.625" PointY="80.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdResponsibleAdmission" Width="1.5" PointX="21.5" PointY="64.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.SMSDocument" Width="1.5" PointX="22.375" PointY="6.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdAuthorizeContactDetail" Width="1.5" PointX="22.375" PointY="16.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdEducationalDetail" Width="1.5" PointX="21.5" PointY="58.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdIntroducer" Width="1.5" PointX="21.5" PointY="75.25" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdReligionInstDetail" Width="1.5" PointX="21.5" PointY="71.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdFamilyDetail" Width="1.5" PointX="21.5" PointY="49.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdFamilyFamDetail" Width="1.5" PointX="21.5" PointY="53.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdFamilyScholarDetail" Width="1.5" PointX="3.375" PointY="15.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdForeignTravelDetail" Width="1.5" PointX="21.5" PointY="80.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StdParentDetail" Width="1.5" PointX="21.5" PointY="84" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkersIntroducerInfo" Width="1.5" PointX="10.625" PointY="40.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Financial" Width="1.5" PointX="24" PointY="52.875" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Financial_Division" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Financial_Units" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountVerifier" Width="1.5" PointX="16.25" PointY="119.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountHeirsInfo" Width="1.5" PointX="23.375" PointY="21.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Staff" Width="1.5" PointX="17" PointY="51.5" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Staff_Division" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Staff_Units" />
+        <AssociationConnector Association="InventoryManagementModel.R_37" />
+        <AssociationConnector Association="InventoryManagementModel.R_43" />
+        <AssociationConnector Association="InventoryManagementModel.R_40" />
+        <AssociationConnector Association="InventoryManagementModel.R_61" />
+        <AssociationConnector Association="InventoryManagementModel.R_38" />
+        <AssociationConnector Association="InventoryManagementModel.R_39" />
+        <AssociationConnector Association="InventoryManagementModel.R_42" />
+        <AssociationConnector Association="InventoryManagementModel.R_46" />
+        <AssociationConnector Association="InventoryManagementModel.R_49" />
+        <AssociationConnector Association="InventoryManagementModel.R_52" />
+        <AssociationConnector Association="InventoryManagementModel.R_54" />
+        <AssociationConnector Association="InventoryManagementModel.R_57" />
+        <AssociationConnector Association="InventoryManagementModel.R_68" />
+        <AssociationConnector Association="InventoryManagementModel.R_71" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafIntroducer" Width="1.5" PointX="19.25" PointY="41.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafIntroducerComittment" Width="1.5" PointX="19.25" PointY="75.625" />
+        <AssociationConnector Association="InventoryManagementModel.R_69" />
+        <AssociationConnector Association="InventoryManagementModel.R_70" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashTill" Width="1.5" PointX="23.875" PointY="48.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashVault" Width="1.5" PointX="26.875" PointY="54.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashCurrentVault" Width="1.5" PointX="18.625" PointY="102" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CurrencyNote" Width="1.5" PointX="18.625" PointY="96.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.POSCardActivation" Width="1.5" PointX="5.375" PointY="24.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountCashDeposit" Width="1.5" PointX="24.375" PointY="15.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CurrencyNoteTransation" Width="1.5" PointX="18.625" PointY="118" />
+        <EntityTypeShape EntityType="InventoryManagementModel.GeneralLedgerAccountTransfer" Width="1.5" PointX="25.375" PointY="20.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafInterestDetail" Width="1.5" PointX="19.25" PointY="60" />
+        <AssociationConnector Association="InventoryManagementModel.R_67" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ChequeBookIssue" Width="1.5" PointX="24.375" PointY="4.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafReligionInstDetail" Width="1.5" PointX="19.25" PointY="65.625" />
+        <AssociationConnector Association="InventoryManagementModel.R_62" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafLanguageExpertDetail" Width="1.5" PointX="19.25" PointY="54.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafTeachingExpertiseDetail" Width="1.5" PointX="19.25" PointY="70.375" />
+        <AssociationConnector Association="InventoryManagementModel.R_64" />
+        <AssociationConnector Association="InventoryManagementModel.R_66" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafBookReadDetail" Width="1.5" PointX="19.25" PointY="109.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StafCourseExpertiseDetail" Width="1.5" PointX="19.25" PointY="105.75" />
+        <AssociationConnector Association="InventoryManagementModel.R_65" />
+        <AssociationConnector Association="InventoryManagementModel.R_63" />
+        <EntityTypeShape EntityType="InventoryManagementModel.User" Width="1.5" PointX="16.5" PointY="10.875" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuance_Users" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Users_Roles" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashTillAccount" Width="1.5" PointX="18.625" PointY="125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Employee" Width="1.5" PointX="19.25" PointY="48" />
+        <EntityTypeShape EntityType="InventoryManagementModel.EmployeeJob" Width="1.5" PointX="24.5" PointY="82.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Employee_Department" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Employee_Division" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Employee_Units" />
+        <AssociationConnector Association="InventoryManagementModel.FK_EmployeeJobs_Employee" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuance_Employee" />
+        <EntityTypeShape EntityType="InventoryManagementModel.POSCardIssuance" Width="1.5" PointX="21.375" PointY="26.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountCashDepositDetail" Width="1.5" PointX="26.625" PointY="7.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_AccountCashDepositDetail_AccountCashDeposit" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountCashWithDrawalDetail" Width="1.5" PointX="23.625" PointY="26.375" />
+        <AssociationConnector Association="InventoryManagementModel.FK_AccountCashWithDrawalDetail_AccountCashWithDrawal" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountCashTransfer" Width="1.5" PointX="26.375" PointY="26.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ChartOfAccountMaster" Width="1.5" PointX="18.375" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.MonthlySalaryTransferDetail" Width="1.5" PointX="29.625" PointY="39.25" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Project" Width="1.5" PointX="27.375" PointY="19.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashInterAccountTransferMaster" Width="1.5" PointX="28.375" PointY="1.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashInterAccountTransferDetail" Width="1.5" PointX="30.625" PointY="1" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CashInterAccountTransferDetail_CashInterAccountTransferMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashPaymentAccountDetail" Width="1.5" PointX="30.625" PointY="12" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashPaymentAccountMaster" Width="1.5" PointX="28.375" PointY="12.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CashPaymentAccountDetail_CashPaymentAccountMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashDepositAccountDetail" Width="1.5" PointX="30.625" PointY="25" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CashDepositAccountMaster" Width="1.5" PointX="28.375" PointY="25.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CashDepositAccountDetail_CashDepositAccountMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.City" Width="1.5" PointX="3" PointY="75.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Province" Width="1.5" PointX="13.375" PointY="22.75" />
+        <AssociationConnector Association="InventoryManagementModel.R_9" />
+        <EntityTypeShape EntityType="InventoryManagementModel.POSIssuance" Width="1.5" PointX="15.375" PointY="22.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Student" Width="1.5" PointX="29.25" PointY="44.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Student_Division" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Student_Units" />
+        <AssociationConnector Association="InventoryManagementModel.R_74" />
+        <AssociationConnector Association="InventoryManagementModel.R_45" />
+        <AssociationConnector Association="InventoryManagementModel.R_28" />
+        <AssociationConnector Association="InventoryManagementModel.R_34" />
+        <AssociationConnector Association="InventoryManagementModel.R_25" />
+        <AssociationConnector Association="InventoryManagementModel.R_17" />
+        <AssociationConnector Association="InventoryManagementModel.R_14" />
+        <AssociationConnector Association="InventoryManagementModel.R_15" />
+        <AssociationConnector Association="InventoryManagementModel.R_20" />
+        <AssociationConnector Association="InventoryManagementModel.R_60" />
+        <AssociationConnector Association="InventoryManagementModel.R_27" />
+        <AssociationConnector Association="InventoryManagementModel.R_21" />
+        <AssociationConnector Association="InventoryManagementModel.R_19" />
+        <AssociationConnector Association="InventoryManagementModel.R_22" />
+        <AssociationConnector Association="InventoryManagementModel.R_23" />
+        <AssociationConnector Association="InventoryManagementModel.R_35" />
+        <AssociationConnector Association="InventoryManagementModel.R_26" />
+        <AssociationConnector Association="InventoryManagementModel.R_13" />
+        <AssociationConnector Association="InventoryManagementModel.R_18" />
+        <AssociationConnector Association="InventoryManagementModel.FK__StdRespon__StdID__0E591826" />
+        <AssociationConnector Association="InventoryManagementModel.R_51" />
+        <AssociationConnector Association="InventoryManagementModel.R_48" />
+        <AssociationConnector Association="InventoryManagementModel.R_30" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Asset" Width="1.5" PointX="20.375" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.IssuanceReturn" Width="1.5" PointX="28.625" PointY="34.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ItemType" Width="1.5" PointX="2.75" PointY="98" />
+        <EntityTypeShape EntityType="InventoryManagementModel.RequestExpensePaymentMaster" Width="1.5" PointX="9.375" PointY="23.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Account" Width="1.5" PointX="12" PointY="61.875" />
+        <AssociationConnector Association="InventoryManagementModel.FK_IssuanceReturn_Department" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Account_Division" />
+        <AssociationConnector Association="InventoryManagementModel.FK_IssuanceReturn_Employee" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Account_Units" />
+        <AssociationConnector Association="InventoryManagementModel.FK__AccountVe__Accou__17C286CF" />
+        <AssociationConnector Association="InventoryManagementModel.R_11" />
+        <AssociationConnector Association="InventoryManagementModel.R_12" />
+        <EntityTypeShape EntityType="InventoryManagementModel.JobTitle" Width="1.5" PointX="14.25" PointY="115" />
+        <EntityTypeShape EntityType="InventoryManagementModel.RequirementItemOrderMaster" Width="1.5" PointX="5.375" PointY="12.75" />
+        <AssociationConnector Association="InventoryManagementModel.FK_JobTitle_Department" />
+        <AssociationConnector Association="InventoryManagementModel.FK_EmployeeJobs_JobTitle" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ItemSubType" Width="1.5" PointX="5" PointY="98" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PurchaseOrderMaster" Width="1.5" PointX="14.25" PointY="124.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Section" Width="1.5" PointX="14.25" PointY="41.625" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Currency" Width="1.5" PointX="11.375" PointY="89.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ShopName" Width="1.5" PointX="5.375" PointY="5.75" />
+        <AssociationConnector Association="InventoryManagementModel.FK_PurchaseOrderMaster_Department" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Section_Department" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemSubType_ItemType" />
+        <AssociationConnector Association="InventoryManagementModel.FK_PurchaseOrderDetail_PurchaseOrderMaster" />
+        <AssociationConnector Association="InventoryManagementModel.FK__CashCurre__Curre__1590259A" />
+        <AssociationConnector Association="InventoryManagementModel.FK__CashTill__Curren__69E778DD" />
+        <AssociationConnector Association="InventoryManagementModel.FK__CashTillA__Curre__1E8F7FEF" />
+        <AssociationConnector Association="InventoryManagementModel.FK__CashVault__Curre__6BCFC14F" />
+        <AssociationConnector Association="InventoryManagementModel.FK__CurrencyN__Curre__08362A7C" />
+        <AssociationConnector Association="InventoryManagementModel.FK__CurrencyN__Curre__25C68D63" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ItemIssuanceMaster" Width="1.5" PointX="16.5" PointY="35.375" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuanceMaster_Department" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuance_ItemIssuanceMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.MilkSaleConsumption" Width="1.5" PointX="16.375" PointY="17.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.BankSpecimenSignature" Width="1.5" PointX="14.25" PointY="35.75" />
+        <AssociationConnector Association="InventoryManagementModel.FK_BankSpecimenSignature_Account" />
+        <EntityTypeShape EntityType="InventoryManagementModel.InstitutionDetail" Width="1.5" PointX="13.375" PointY="16.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.InstitutionFeeStructure" Width="1.5" PointX="13.375" PointY="26.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.RegistrationInfo" Width="1.5" PointX="5.375" PointY="31.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AdmissionInfo" Width="1.5" PointX="23.375" PointY="31.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkerTeacherDataInfo" Width="1.5" PointX="7.375" PointY="31.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.FeeDiscountMaster" Width="1.5" PointX="15.375" PointY="26.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.EmployeeMasterRecord" Width="1.5" PointX="31.375" PointY="5.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountType" Width="1.5" PointX="24.375" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.SalaryMasterRecord" Width="1.5" PointX="25.375" PointY="11.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AttendanceMasterRecord" Width="1.5" PointX="31.375" PointY="16.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StaffLeaveRecordDetail" Width="1.5" PointX="28.375" PointY="29.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.InstitutionExamGetMarkSubject" Width="1.5" PointX="33.375" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AllowanceType" Width="1.5" PointX="0.75" PointY="26.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.DeductionType" Width="1.5" PointX="33.375" PointY="9.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AllowanceRecordInfo" Width="1.5" PointX="33.375" PointY="13.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.DeductionRecordInfo" Width="1.5" PointX="33.375" PointY="18.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.FeeCollection" Width="1.5" PointX="33.375" PointY="23.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PercentageType" Width="1.5" PointX="25.375" PointY="33.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.TrusteeShipInfo" Width="1.5" PointX="33.375" PointY="30.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentContactMessage" Width="1.5" PointX="9.375" PointY="34.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.SubStore" Width="1.5" PointX="11.375" PointY="34.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.FeeMasterCollection" Width="1.5" PointX="0.75" PointY="35.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Supplier" Width="1.5" PointX="14.375" PointY="4.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentObtainedMarksExamMaster" Width="1.5" PointX="35.375" PointY="22.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentObtainedMarksExamMDetail" Width="1.5" PointX="35.375" PointY="26.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountTypeMaster" Width="1.5" PointX="35.375" PointY="31.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountGroupMaster" Width="1.5" PointX="33.375" PointY="35.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AccountSubGroupMaster" Width="1.5" PointX="35.375" PointY="35.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.MonthlySalaryTransferMaster" Width="1.5" PointX="27.375" PointY="38.75" />
+        <AssociationConnector Association="InventoryManagementModel.FK_MonthlySalaryTransferDetail_MonthlySalaryTransferMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.GeneralLedgerAccount" Width="1.5" PointX="13.625" PointY="134" />
+        <AssociationConnector Association="InventoryManagementModel.FK__GeneralLe__Curre__092A4EB5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.IndividualAccountMaster" Width="1.5" PointX="37.375" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.EmployeeWorkOnDailyBasi" Width="1.5" PointX="37.375" PointY="11.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Item" Width="1.5" PointX="37.375" PointY="18.125" />
+        <AssociationConnector Association="InventoryManagementModel.FK_IssuanceReturn_Items" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuance_Items" />
+        <EntityTypeShape EntityType="InventoryManagementModel.POSPaymentDetail" Width="1.5" PointX="9.375" PointY="28.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.POSPayment" Width="1.5" PointX="37.375" PointY="26.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.EmployeeWorkOnDailyBasisMaster" Width="1.5" PointX="37.375" PointY="36.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkersInfo" Width="1.5" PointX="0.75" PointY="50.75" />
+        <AssociationConnector Association="InventoryManagementModel.FK__WorkersEd__Worke__4E739D3B" />
+        <AssociationConnector Association="InventoryManagementModel.FK__WorkersEx__Worke__55209ACA" />
+        <AssociationConnector Association="InventoryManagementModel.FK__WorkersIn__Worke__627A95E8" />
+        <AssociationConnector Association="InventoryManagementModel.FK__WorkersVe__Worke__673F4B05" />
+        <EntityTypeShape EntityType="InventoryManagementModel.GuestInfoDetail" Width="1.5" PointX="41.625" PointY="17.375" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentLeavesInfoDetail" Width="1.5" PointX="31.625" PointY="47.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.GuestInfoItemDeatil" Width="1.5" PointX="41.625" PointY="1.875" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkerLeavesInfo" Width="1.5" PointX="39.375" PointY="9.5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkerLeavesInfoDetail" Width="1.5" PointX="41.625" PointY="12.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_WorkerLeavesInfoDetail_WorkerLeavesInfo" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentLeavesItemDeatil" Width="1.5" PointX="28.625" PointY="61.125" />
+        <EntityTypeShape EntityType="InventoryManagementModel.WorkerLeavesItemDeatil" Width="1.5" PointX="41.625" PointY="7.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_WorkerLeavesItemDeatil_WorkerLeavesInfo" />
+        <EntityTypeShape EntityType="InventoryManagementModel.EmployeeWorkOnDailyBasisDetail" Width="1.5" PointX="39.375" PointY="21.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.LandDocumentRecord" Width="1.5" PointX="39.375" PointY="27.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.OfficeDocumentRecord" Width="1.5" PointX="32.375" PointY="39.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AudioAndVideoRecord" Width="1.5" PointX="39.375" PointY="33.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentLeaf" Width="1.5" PointX="26.375" PointY="47.875" />
+        <AssociationConnector Association="InventoryManagementModel.FK_StudentLeavesInfoDetail_StudentLeaves" />
+        <AssociationConnector Association="InventoryManagementModel.FK_StudentLeavesItemDeatil_StudentLeaves" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CraftsmanInfoDetail" Width="1.5" PointX="41.625" PointY="44.25" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CraftsmanInfoItemDeatil" Width="1.5" PointX="41.625" PointY="40.25" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CraftsmanInfoMaster" Width="1.5" PointX="39.375" PointY="41.125" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CraftsmanInfoDetail_CraftsmanInfoMaster" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CraftsmanInfoItemDeatil_CraftsmanInfoMaster" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CraftsmanInfoMaster_CraftsmanInfoMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.InOutRecordMaster" Width="1.5" PointX="34.375" PointY="39.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.LandDocumentRecordItemDeatil" Width="1.5" PointX="41.625" PointY="28.75" />
+        <AssociationConnector Association="InventoryManagementModel.FK_LandDocumentRecordItemDeatil_LandDocumentRecord" />
+        <EntityTypeShape EntityType="InventoryManagementModel.OfficeDocumentRecordItemDeatil" Width="1.5" PointX="34.625" PointY="44.875" />
+        <AssociationConnector Association="InventoryManagementModel.FK_OfficeDocumentRecordItemDeatil_OfficeDocumentRecord" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AudioAndVideoRecordItemDeatil" Width="1.5" PointX="41.625" PointY="34.5" />
+        <AssociationConnector Association="InventoryManagementModel.FK_AudioAndVideoRecordItemDeatil_AudioAndVideoRecord" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentClassDetailCollection" Width="1.5" PointX="16.375" PointY="40.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.EducationStuentInfoLog" Width="1.5" PointX="43.375" PointY="21.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.InstitutionExamLevelSubject" Width="1.5" PointX="44.375" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentDisciplineInfo" Width="1.5" PointX="44.375" PointY="15.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CurrencyRateTypeMaster" Width="1.5" PointX="13.625" PointY="110.125" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CurrencyRateTypeMaster_Currency" />
+        <EntityTypeShape EntityType="InventoryManagementModel.LoanRecordTypeMaster" Width="1.5" PointX="44.375" PointY="26.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AboutInfoDetail" Width="1.5" PointX="44.375" PointY="32.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.TitleInfoMaster" Width="1.5" PointX="44.375" PointY="36.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.SalesRecordInfo" Width="1.5" PointX="44.375" PointY="40.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.EducationStuentInfo" Width="1.5" PointX="46.375" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentDailyAttendanceMaster" Width="1.5" PointX="16.375" PointY="45.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentDailyAttendanceDetail" Width="1.5" PointX="30.375" PointY="29.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.InstitutionLevelWiseDateSheet" Width="1.5" PointX="46.375" PointY="6.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.GeneralLedgerTransation" Width="1.5" PointX="13.625" PointY="140.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK__GeneralLe__Curre__71889AA5" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentFundDepositItemDeatil" Width="1.5" PointX="39.625" PointY="48.875" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentVacationInfo" Width="1.5" PointX="7.375" PointY="40.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AssetsInfoMaster" Width="1.5" PointX="4.375" PointY="46.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AssetsRecordsInfo" Width="1.5" PointX="46.625" PointY="38.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_AssetsRecordsInfo_AboutInfoDetail" />
+        <AssociationConnector Association="InventoryManagementModel.FK_AssetsRecordsInfo_AssetsInfoMaster" />
+        <AssociationConnector Association="InventoryManagementModel.FK_AssetsRecordsInfo_TitleInfoMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PropertyTypeMaster" Width="1.5" PointX="46.375" PointY="24.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CommodityTypeMaster" Width="1.5" PointX="46.375" PointY="28.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.CommodityRecordsInfo" Width="1.5" PointX="48.625" PointY="31.75" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CommodityRecordsInfo_AboutInfoDetail" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CommodityRecordsInfo_CommodityTypeMaster" />
+        <AssociationConnector Association="InventoryManagementModel.FK_CommodityRecordsInfo_TitleInfoMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ServicesTypeMaster" Width="1.5" PointX="44.375" PointY="46.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ServicesRecordsInfo" Width="1.5" PointX="46.625" PointY="46.25" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ServicesRecordsInfo_ServicesTypeMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PropertyRecordsInfo" Width="1.5" PointX="48.625" PointY="22.875" />
+        <AssociationConnector Association="InventoryManagementModel.FK_PropertyRecordsInfo_PropertyTypeMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentClassMasterCollection" Width="1.5" PointX="4.375" PointY="41.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentFundDeposit" Width="1.5" PointX="37.375" PointY="60.625" />
+        <AssociationConnector Association="InventoryManagementModel.FK_StudentFundDepositItemDeatil_StudentFundDeposit" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentObtainedMarksMonthlyWiseDetail" Width="1.5" PointX="21.375" PointY="43.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StudentObtainedMarksMonthlyWiseMaster" Width="1.5" PointX="35.375" PointY="5.75" />
+        <EntityTypeShape EntityType="InventoryManagementModel.GuestInfoMaster" Width="1.5" PointX="39.375" PointY="53" />
+        <AssociationConnector Association="InventoryManagementModel.FK_GuestInfoDetail_GuestInfoMaster" />
+        <AssociationConnector Association="InventoryManagementModel.FK_GuestInfoMaster_GuestInfoMaster" />
+        <EntityTypeShape EntityType="InventoryManagementModel.AmountRecordsInfo" Width="1.5" PointX="48.375" PointY="0.75" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

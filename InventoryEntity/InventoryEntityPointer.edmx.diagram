@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="28d5d6856854496eb93e316b56b0517b" Name="Diagram1">
+        <EntityTypeShape EntityType="InventoryManagementModel.C__RefactorLog" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ActivityLog" Width="1.5" PointX="7.75" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Asset" Width="1.5" PointX="7.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Department" Width="1.5" PointX="5.25" PointY="26.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Division" Width="1.5" PointX="3" PointY="37" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Document" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Employee" Width="1.5" PointX="9.75" PointY="26.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Form" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.IssuanceReturn" Width="1.5" PointX="12" PointY="27.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ItemIssuance" Width="1.5" PointX="15" PointY="26.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ItemIssuanceMaster" Width="1.5" PointX="7.5" PointY="26" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Item" Width="1.5" PointX="12.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ItemSubType" Width="1.5" PointX="5" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ItemType" Width="1.5" PointX="2.75" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.JobTitle" Width="1.5" PointX="7.5" PointY="30.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.LookupType" Width="1.5" PointX="9.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Menu" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.MenuDetail" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Notification" Width="1.5" PointX="9.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PaymentLoan" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Privilege" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Project" Width="1.5" PointX="2.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PurchaseOrderDetail" Width="1.5" PointX="9.75" PointY="35.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PurchaseOrderMaster" Width="1.5" PointX="7.5" PointY="34.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Role" Width="1.5" PointX="10.5" PointY="42.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Section" Width="1.5" PointX="7.5" PointY="41.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ServicesType" Width="1.5" PointX="4.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.StockLedger" Width="1.5" PointX="6.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Supplier" Width="1.5" PointX="11.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.sysdiagram" Width="1.5" PointX="11.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.Unit" Width="1.5" PointX="0.75" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.User" Width="1.5" PointX="12.75" PointY="41.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.ErrorLog" Width="1.5" PointX="11.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryManagementModel.PastSearch" Width="1.5" PointX="11.75" PointY="12.75" IsExpanded="true" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Department_Division" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Department_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Employee_Department" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_IssuanceReturn_Department" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuanceMaster_Department" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_JobTitle_Department" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_PurchaseOrderMaster_Department" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Section_Department" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Division_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Employee_Division" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Employee_JobTitle" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Employee_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_IssuanceReturn_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuance_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_MenuDetail_Forms" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_IssuanceReturn_Items" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuance_ItemIssuanceMaster" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuance_Items" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemIssuance_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_ItemSubType_ItemType" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_MenuDetail_Menu" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Privileges_MenuDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_PurchaseOrderDetail_PurchaseOrderMaster" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryManagementModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

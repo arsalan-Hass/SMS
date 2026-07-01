@@ -1,0 +1,59 @@
+﻿@model Entity.Item
+@{
+    
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+@using (Ajax.BeginForm("SaveDocument", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmSaveDoc", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+    @*@Html.Hidden("IDKey",(int)ViewBag.EmpId)*@
+    @*@Html.HiddenFor(model => Model.DocumentId)*@
+    <div class="row page-title">
+        <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@RHome.DocumentUpload</h2>
+        <div class="col-md-4 col-sm-6 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveDocument()" data-priv="true" id="DocumentSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            @*<a href="#/" onclick="javascript: window.location.href = document.referrer ;" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close.svg"></span></a>*@
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-6 position-float-right">
+                    <span class="input input--yoshiko urdu-input">
+                        @*@Html.TextBoxFor(model => Model.Title, new {  data_Doc= "true", @id = "DocTitle", @maxlength = "50", @class = "input__field input__field--yoshiko alpha-only notChanged", autocomplete = "off" })*@
+
+
+                        <label class="input__label input__label--yoshiko" for="First Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.UnitTitle*">@RHome.UnitTitle*</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="input input--yoshiko urdu-input">
+                        @*@Html.TextBoxFor(model => Model.Description, new { @id = "DocDescription", data_Doc = "true", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })*@
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Description*">@RHome.Description*</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 upload position-float-right">
+                    <input type="file" id="Path" name="Path" class="notChanged"/>
+                </div>
+            </div>          
+
+        </div>
+    </div>
+}
+
+
+
+

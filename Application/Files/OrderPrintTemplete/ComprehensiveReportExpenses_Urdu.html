@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+  
+    <style>
+           @font-face {
+font-family: 'Tagesschrift';
+src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+}
+
+body{
+font-family: 'Tagesschrift';
+}   .export-table {
+            overflow: visible !important;
+        }
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+
+            page-break-inside: avoid;
+        }
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+        
+        h1 {
+    margin: 0 0 5px 0;
+}
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+        
+        h1 {
+    margin: 0 0 5px 0;
+}
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction: rtl;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px ;    direction: rtl; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr>
+            <td width="30%" rowspan="4" valign="top"><img src="http://34.212.144.160:817/Images/logo.png" style="margin:0px 0px 0px 0px" /><br>
+              <br>
+              <br>
+              </td>
+            <td height="41" style="text-align: center;"><h1> جامعۃ العروۃ الوثقی</h1></td>
+            <!--<td width="60%">&nbsp;</td>-->
+            <td width="30%" rowspan="4" valign="top"  style="text-align: left;direction: ltr;"><strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;"> تاریخ رپورٹ :  {Issuedate}</strong>
+                 <br>
+                 <br>
+                 <br>
+                 <br>
+              <br>
+               شروع کرنے کی تاریخ   :  {Startdate}    :  تاریخ اختتام    {Enddate}</td>
+        </tr>
+      
+        <tr>
+            <td height="41" style="text-align: center;"><h1> اخراجات کی جامع رپورٹ </h1></td>
+        </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="620" style="min-height:620px">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="4%" style="text-align: center;"><h4> نمبر شمار</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> درخواست نمبر</h4></td>
+                                <td width="8%" style="text-align: center;"><h4>آرڈر نمبر</h4></td>
+                                <td width="8%" style="text-align: center;"><h4>تاریخ </h4></td>
+                                <td width="8%" style="text-align: center;"><h4> نام  </h4></td>
+                                <td width="6%" style="text-align: center;"><h4> مقدار</h4></td>
+                                <td width="6%" style="text-align: center;"><h4> قیمت </h4></td>
+                                <td width="8%" style="text-align: center;"><h4>رقم</h4></td>
+
+                                <td width="8%" style="text-align: center;"><h4> محکمہ</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> سیکشن</h4></td>
+                                <td width="8%" style="text-align: center;"><h4>سپلائر</h4></td>
+                                <td width="8%" style="text-align: center;"><h4>آرڈر کی تفصیل </h4></td>
+                                <td width="8%" style="text-align: center;"><h4> مشاهده  </h4></td>
+                                <td width="8%" style="text-align: center;"><h4> آئٹم کے تفصیل</h4></td>
+                               
+                            </tr>
+                        </thead>
+
+                        <tbody>{td}</tbody>
+
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>  
+
+</body>
+</html>

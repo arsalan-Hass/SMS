@@ -1,0 +1,83 @@
+﻿@model Entity.SMSDocument
+@{
+
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+@using (Ajax.BeginForm("SaveStdDocument", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmStdSaveDoc", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+
+    <div class="row page-title">
+        <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@RHome.DocumentUpload</h2>
+        <div class="col-md-4 col-sm-6 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveStdDocument()" data-priv="true" id="DocumentStdSave" title="@RHome.Save"><img src="~/Images/plus-symbol.svg"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-6 position-float-right">
+                    <span class="input input--yoshiko">
+                        @*@Html.TextBoxFor(model => Model.Title, new { data_Doc = "true", @id = "DocTitle", @maxlength = "50", @class = "input__field input__field--yoshiko alpha-only notChanged", autocomplete = "off" })*@
+                        @{var selectList2 = new SelectList(new List<SelectListItem>
+                                { new SelectListItem { Text = @RHome.IdentityCard, Value = @RHome.IdentityCard }, new SelectListItem { Text = @RHome.EducationalCertificate, Value = @RHome.EducationalCertificate }, new SelectListItem { Text = @RHome.Certificate, Value = @RHome.Certificate }, new SelectListItem { Text = @RHome.MedicalCertificate, Value = @RHome.MedicalCertificate }, new SelectListItem { Text = @RHome.Photo, Value = @RHome.Photo }, new SelectListItem { Text = @RHome.GuardianandguarantorIDcard, Value = @RHome.GuardianandguarantorIDcard }, }, "Value", "Text");}
+                        @Html.DropDownListFor(model => Model.Title, selectList2, "--Select--", new { data_required = "true", @id = "DocTitle", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Document*"></span>
+                    </span>
+                </div>
+                <div class="col-md-6">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.Description, new { @id = "DocDescription", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Description">@RHome.Description</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 upload position-float-right">
+                    <input type="file" style="width: 527px;" id="Path" name="Path" class="notChanged" accept="application/pdf,image/*" />
+                </div>
+            </div>
+        </div>
+    </div>
+                            }
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.DocumentList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListDocumentStd"></div>
+        </div>
+        @*<div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>*@
+    </div>
+</div>
+<script type="text/x-kendo-template" id="DocumentStdListTemplate">
+
+    <tr class="pointer table" data-id="#:DocumentId #">
+
+        <td align="center" valign="middle" data-ItemId="#:DocumentId #" onclick="EmployeeClickEvent(this)" title="#:DocTitle2#">#:Title#</td>
+        <td align="center" valign="middle" data-ItemId="#:DocumentId #" onclick="EmployeeClickEvent(this)" title="#:Description#">#:Description#</td>
+        <td align="center" valign="middle" data-ItemId="#:DocumentId #" onclick="EmployeeClickEvent(this)" title="#:UserLoginID#">#:UserLoginID#</td>
+        <td valign="middle" onclick="DivisionClickEvent(this)" data-ItemId="#:DocumentId #" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "MM/dd/yyyy")#</td>
+
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.View" data-ItemId="#:DocumentId #" data-Document="#:Path#" onclick="DocumentStdClickEvent(this)"><img src="../../Images/eye-1.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:DocumentId #" data-Document="#:Path#" onclick="ConfirmDeleteDocumentStd(this)"><img src="../../Images/close.svg"></span>
+
+            @*<span class="circle-small userlock bg-red webprductsicon webprductsiconenroll" title="Locked" onclick="" style="display:#:lockspan#"><img src="#:src_#"></span>*@
+        </td>
+        <input class="EmployeeId" type="hidden" value="#:DocumentId #" />
+    </tr>
+</script>

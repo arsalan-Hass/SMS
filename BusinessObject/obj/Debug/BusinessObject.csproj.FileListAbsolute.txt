@@ -1,0 +1,12 @@
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\bin\Debug\BusinessObject.dll
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\bin\Debug\BusinessObject.pdb
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\bin\Debug\Entity.dll
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\bin\Debug\Entity.pdb
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\bin\Debug\Entity.dll.config
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\obj\Debug\BusinessObject.csproj.AssemblyReference.cache
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\obj\Debug\BusinessObject.csproj.CoreCompileInputs.cache
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\obj\Debug\BusinessObject.csproj.CopyComplete
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\obj\Debug\BusinessObject.dll
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\obj\Debug\BusinessObject.pdb
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\bin\Debug\EntityFramework.dll
+D:\Projects\IMSS\Inventory\SMS\BusinessObject\bin\Debug\EntityFramework.xml

@@ -1,0 +1,151 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879} = {D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}
+		{A7B2344C-0073-4F75-AC52-964049A52521} = {A7B2344C-0073-4F75-AC52-964049A52521}
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F} = {9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BusinessLogic", "BusinessLogic", "{FFDF07D0-3851-4D5C-8141-33C79B1C3F3F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BusinessObject", "BusinessObject", "{D7440437-7729-4554-AE6B-C040C136A435}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataAccess", "DataAccess", "{C4276FD4-46A3-4E9F-AF6D-368270B127F3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogic", "BusinessLogic\BusinessLogic.csproj", "{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A7B2344C-0073-4F75-AC52-964049A52521} = {A7B2344C-0073-4F75-AC52-964049A52521}
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F} = {9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessObject", "BusinessObject\BusinessObject.csproj", "{A7B2344C-0073-4F75-AC52-964049A52521}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A7B2344C-0073-4F75-AC52-964049A52521} = {A7B2344C-0073-4F75-AC52-964049A52521}
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Database", "Database", "{F34F3E57-11A7-4800-8602-79DB352D4888}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ExternalLibrary", "ExternalLibrary", "{20F78CDE-6FAB-4A28-9BE7-5925DD52077C}"
+	ProjectSection(SolutionItems) = preProject
+		ExternalLibrary\Aspose.Cells.dll = ExternalLibrary\Aspose.Cells.dll
+		ExternalLibrary\AuthorizeNet.dll = ExternalLibrary\AuthorizeNet.dll
+		ExternalLibrary\Excel.dll = ExternalLibrary\Excel.dll
+		packages\HtmlAgilityPack.1.7.1\lib\Net45\HtmlAgilityPack.dll = packages\HtmlAgilityPack.1.7.1\lib\Net45\HtmlAgilityPack.dll
+		ExternalLibrary\ICSharpCode.SharpZipLib.dll = ExternalLibrary\ICSharpCode.SharpZipLib.dll
+		ExternalLibrary\Ionic.Zip.dll = ExternalLibrary\Ionic.Zip.dll
+		ExternalLibrary\itextsharp.dll = ExternalLibrary\itextsharp.dll
+		ExternalLibrary\Newtonsoft.Json.dll = ExternalLibrary\Newtonsoft.Json.dll
+		ExternalLibrary\NReco.PdfGenerator.dll = ExternalLibrary\NReco.PdfGenerator.dll
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entity", "DataAccess\Entity\Entity.csproj", "{B5490EEF-3C33-424C-9386-69764BDCF295}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "Inventory", "Database\Inventory\Inventory.sqlproj", "{6116FB63-9E61-4038-9564-6DFE63466990}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}.Debug|x86.Build.0 = Debug|Any CPU
+		{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}.Release|x86.ActiveCfg = Release|Any CPU
+		{BDEA07CF-7668-4FD0-B9AB-7300B40634D9}.Release|x86.Build.0 = Release|Any CPU
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}.Debug|x86.Build.0 = Debug|Any CPU
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}.Release|x86.ActiveCfg = Release|Any CPU
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879}.Release|x86.Build.0 = Release|Any CPU
+		{A7B2344C-0073-4F75-AC52-964049A52521}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7B2344C-0073-4F75-AC52-964049A52521}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7B2344C-0073-4F75-AC52-964049A52521}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A7B2344C-0073-4F75-AC52-964049A52521}.Debug|x86.Build.0 = Debug|Any CPU
+		{A7B2344C-0073-4F75-AC52-964049A52521}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7B2344C-0073-4F75-AC52-964049A52521}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7B2344C-0073-4F75-AC52-964049A52521}.Release|x86.ActiveCfg = Release|Any CPU
+		{A7B2344C-0073-4F75-AC52-964049A52521}.Release|x86.Build.0 = Release|Any CPU
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}.Debug|x86.Build.0 = Debug|Any CPU
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}.Release|x86.ActiveCfg = Release|Any CPU
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F}.Release|x86.Build.0 = Release|Any CPU
+		{B5490EEF-3C33-424C-9386-69764BDCF295}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5490EEF-3C33-424C-9386-69764BDCF295}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5490EEF-3C33-424C-9386-69764BDCF295}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B5490EEF-3C33-424C-9386-69764BDCF295}.Debug|x86.Build.0 = Debug|Any CPU
+		{B5490EEF-3C33-424C-9386-69764BDCF295}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5490EEF-3C33-424C-9386-69764BDCF295}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5490EEF-3C33-424C-9386-69764BDCF295}.Release|x86.ActiveCfg = Release|Any CPU
+		{B5490EEF-3C33-424C-9386-69764BDCF295}.Release|x86.Build.0 = Release|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Debug|x86.Build.0 = Debug|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Debug|x86.Deploy.0 = Debug|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Release|x86.ActiveCfg = Release|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Release|x86.Build.0 = Release|Any CPU
+		{6116FB63-9E61-4038-9564-6DFE63466990}.Release|x86.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D67BDB1C-A3DA-4DBC-818D-C73D26DD0879} = {FFDF07D0-3851-4D5C-8141-33C79B1C3F3F}
+		{A7B2344C-0073-4F75-AC52-964049A52521} = {D7440437-7729-4554-AE6B-C040C136A435}
+		{9CADC5DE-4231-4A3C-9AB6-D8ABC3D3228F} = {C4276FD4-46A3-4E9F-AF6D-368270B127F3}
+		{B5490EEF-3C33-424C-9386-69764BDCF295} = {C4276FD4-46A3-4E9F-AF6D-368270B127F3}
+		{6116FB63-9E61-4038-9564-6DFE63466990} = {F34F3E57-11A7-4800-8602-79DB352D4888}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 7
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://itconcepts.visualstudio.com/
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = DataAccess\\Entity\\Entity.csproj
+		SccProjectTopLevelParentUniqueName1 = Inventory\u0020Management.sln
+		SccProjectName1 = DataAccess/Entity
+		SccLocalPath1 = DataAccess\\Entity
+		SccProjectUniqueName2 = BusinessObject\\BusinessObject.csproj
+		SccProjectTopLevelParentUniqueName2 = Inventory\u0020Management.sln
+		SccProjectName2 = BusinessObject
+		SccLocalPath2 = BusinessObject
+		SccProjectUniqueName3 = DataAccess\\DataAccess.csproj
+		SccProjectTopLevelParentUniqueName3 = Inventory\u0020Management.sln
+		SccProjectName3 = DataAccess
+		SccLocalPath3 = DataAccess
+		SccProjectUniqueName4 = BusinessLogic\\BusinessLogic.csproj
+		SccProjectTopLevelParentUniqueName4 = Inventory\u0020Management.sln
+		SccProjectName4 = BusinessLogic
+		SccLocalPath4 = BusinessLogic
+		SccProjectUniqueName5 = Application\\Application.csproj
+		SccProjectName5 = Application
+		SccLocalPath5 = Application
+		SccProjectUniqueName6 = Database\\Inventory\\Inventory.sqlproj
+		SccProjectTopLevelParentUniqueName6 = Inventory\u0020Management.sln
+		SccProjectName6 = Database/Inventory
+		SccLocalPath6 = Database\\Inventory
+	EndGlobalSection
+EndGlobal

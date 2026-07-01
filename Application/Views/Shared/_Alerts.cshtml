@@ -1,0 +1,21 @@
+﻿<style>
+    .hide{
+    display:none;
+    }
+</style>
+<a class="faa-parent animated-hover">
+    <span><img id="iRing" src="/Images/ring.svg" class="ringicon"></span>
+    <span id="spanAlertCount">0 alerts</span>
+    <i class="fa fa-chevron-down" aria-hidden="true">
+    </i>
+</a>
+<div class="alertdivlisting hide"  >
+    <div id="divMenu"></div>
+    <div class="row alertlistfooter ">
+        <div class="col-sm-12 alertlisftfooterchild">
+            <a href="@Url.Action("List","Alert")"> View all alerts </a>
+        </div>
+    </div>
+
+</div>
+<script src="~/Scripts/Alert/AlertHeader.js"></script>

@@ -1,0 +1,500 @@
+﻿@model BusinessObject.Module.IncomeModuleInfo.LoanRecordType
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    ViewBag.Title = RHome.AddAmountTitle + " " + RHome.AddEditTitle;
+
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+    }
+
+}
+
+@using (Ajax.BeginForm("AddAmountRecordAddEdit", "IncomeModuleInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveAmountRecord", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+
+    @Html.HiddenFor(model => Model.AmountRecordsInfos.AmountRecordID)
+    <div class="row page-title">
+        <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+        <div class="col-md-8 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveAmountRecord()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.AmountRecordsInfos.AmountRecordCode, new { data_required = "true", @id = "AmountRecordCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+                <label class="input__label input__label--yoshiko" for="First Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code*">@RHome.Code*</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @if (Model.AmountRecordsInfos != null && Model.AmountRecordsInfos.CreatedAt != null)
+                {
+                    @Html.TextBoxFor(model => Model.AmountRecordsInfos.CreatedAt, new { @id = "CreatedAt", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                }
+                else
+                {
+                    @Html.TextBoxFor(model => Model.AmountRecordsInfos.CreatedAt, new { data_required = "true", @id = "CreatedAt", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                }
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.DropDownListFor(model => Model.AmountRecordsInfos.CurrencyID, new SelectList(Model.Currency, "CurrencyID", "CurrencyCode", 166), "--Select--", new { @id = "_CurrencyID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Currency"></span>
+            </span>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.DropDownListFor(model => Model.AmountRecordsInfos.AmountRecordAccountTypeCode, new SelectList(ViewBag.ListChartOfAccount, "Value", "Text"), "---Select---", new { @id = "AccountTypeCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetAccountGroupCode(this);" })
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.AccountTypeCode*"></span>
+            </span>
+
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.DropDownListFor(model => Model.AmountRecordsInfos.AmountRecordAccountGroupCode, new SelectList(ViewBag.ListAccountGroup, "Value", "Text"), "---Select---", new { @id = "AccountGroupCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetAccountSubGroupCode(this);" })
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.AccountGroupCode*"></span>
+            </span>
+
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.DropDownListFor(model => Model.AmountRecordsInfos.AmountRecordAccountSubGroupCode, new SelectList(ViewBag.ListAccountSubGroup, "Value", "Text"), "---Select---", new { @id = "AccountSubGroupCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetIndividualAccountCode(this);" })
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.AccountSubGroupCode*"></span>
+            </span>
+
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.AmountRecordsInfos.Amount, new { @id = "Amount", data_required = "true", @maxlength = "10", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Preacher*">@RHome.Preacher*</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.DropDownListFor(model => Model.AmountRecordsInfos.TitleInfoID, new SelectList(ViewBag.ListTitleInfo, "Value", "Text"), "---Select---", new { @id = "_TitleInfo", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                @* @Html.TextBoxFor(model => Model.ItemID, new { @maxlength = "10", data_required = "true", @id = "ddItem", @class = "input__field input__field--yoshiko notChanged kendo-dropdown-custom DDRequired" })*@
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.TitleName*"></span>
+            </span>
+
+        </div>
+        <div id="div_Duration" class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.AmountRecordsInfos.Duration, new { @id = "Duration", data_required = "true", @maxlength = "10", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Duration">@RHome.Duration</span>
+                </label>
+            </span>
+        </div>
+        <div id="div_KindOfKhums" style="display:none" class="col-md-2 position-float-right">
+            <span class="input input--yoshiko position-float-right">
+                @{
+                    var selectList2 = new SelectList(
+                        new List<SelectListItem>
+                        {
+                                             new SelectListItem {Text = @RHome.Handful, Value = "Handful"},
+                                             new SelectListItem {Text = @RHome.Installments, Value = "Installments"},
+
+
+}, "Value", "Text");
+                }
+                @Html.DropDownListFor(model => Model.AmountRecordsInfos.KindOfKhums, selectList2, "--Select--", new { @id = "KindOfKhums", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" style="margin-top: -7px;" data-content="@RHome.KindOfKhums"></span>
+            </span>
+        </div>
+        <div id="div_TotalInstallment" style="display:none" class="col-md-2 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.AmountRecordsInfos.TotalInstallments, new { @id = "TotalInstallments", @maxlength = "10", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.TotalInstallments*">@RHome.TotalInstallments</span>
+                </label>
+            </span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.DropDownListFor(model => Model.AmountRecordsInfos.AboutInfoID, new SelectList(ViewBag.ListAboutInfo, "Value", "Text"), "---Select---", new { @id = "_About", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                @* @Html.TextBoxFor(model => Model.ItemID, new { @maxlength = "10",  @id = "ddItem", @class = "input__field input__field--yoshiko notChanged kendo-dropdown-custom DDRequired" })*@
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.About"></span>
+            </span>
+        </div>
+        <div class="col-md-8 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.AmountRecordsInfos.AboutDetails, new { @id = "AboutDetails", @maxlength = "500", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AboutDetails*">@RHome.AboutDetails*</span>
+                </label>
+            </span>
+        </div>
+    </div>
+    <div class="row page-title">
+        <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@RHome.Debit</h2>
+        @*<div class="col-md-4 col-sm-6 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveMonthlySalaryTransfer()" data-priv="true" id="CashDepositDetailsSave" title="@RHome.Save"><img src="~/Images/plus-symbol.svg"></span>
+            <a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="CompleteSaveCashDeposit(this);" title="@RHome.Donebtn" disabled="disabled" data-View="Disbale"> <span class="addicon webprductsicon tickicon webprductsiconenroll"><img src="~/Images/tick-symbol.svg"></span></a>
+        </div>*@
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div id="div_NIC1" class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.AmountRecordAccountNoDebit, new { data_required = "true", @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10, onkeyup = "FetchAccountNumber(this.value);" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber*">@RHome.AcctNumber*</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.AmountRecordAccountTitleDebit, new { data_required = "true", @id = "AccountTitle", @class = "input__field input__field--yoshiko notChanged  no-numbers", @maxlength = 15, @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.AmountRecordAccountTransferBalanceDebit, new { @id = "MonthlySalaryTransferBalance", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AccountBalance">@RHome.AccountBalance</span>
+                        </label>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row page-title">
+        <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@RHome.Credit</h2>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div id="div_NIC1" class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.AmountRecordAccountNoCredit, new { data_required = "true", @id = "AccountNumber2", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10, onkeyup = "FetchAccountNumber2(this.value);" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber*">@RHome.AcctNumber*</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.AmountRecordAccountTitleCredit, new { data_required = "true", @id = "AccountTitle2", @class = "input__field input__field--yoshiko notChanged  ", onkeypress = "return DigitsOnly(event)", @maxlength = 15, @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-4  position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.AmountRecordAccountTransferAmountCredit, new { data_required = "true", @id = "MonthlySalaryEmployeeAmount", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount*">@RHome.Amount*</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    @*<div class="row page-title">
+            <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@RHome.PaymentMethod</h2>
+        </div>
+        <div class="row">
+            <div class="col-md-12 addrep position-float-right">
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @{var selectList3 = new SelectList(new List<SelectListItem>
+                                                                                                { new SelectListItem { Text = @RHome.BankAccountNumber, Value = "BankAccountNumber" }, new SelectListItem { Text = RHome.Cheque, Value =  "Cheque" }, new SelectListItem { Text = RHome.Reference, Value = "Reference" }, new SelectListItem { Text = RHome.Cash, Value = "Cash" }, }, "Value", "Text");}
+                            @Html.DropDownListFor(model => Model.AmountRecordsInfos.PaymentMethodType, selectList3, "--Select--", new { @id = "_PaymentMethodType", @class = "input__field input__field--yoshiko selectuser3 addselect  kendo-dropdown-custom notChangedR", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.PaymentInstrument*" style="margin-top: -10px;"></span>
+                        </span>
+                    </div>
+
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AmountRecordsInfos.Detail, new { @id = "Detail", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Detail">@RHome.Detail</span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="col-md-4  position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AmountRecordsInfos.BankName, new { @id = "BankName", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.BankName">@RHome.BankName</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 addrep position-float-right">
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AmountRecordsInfos.Branch, new { @id = "Branch", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Branch">@RHome.Branch</span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="col-md-4  position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AmountRecordsInfos.BankAccountNumber, new { @id = "BankAccountNumber", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 15, onkeypress = "return DigitsOnly(event)" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.BankAccountNumber/ @RHome.Cheque">@RHome.BankAccountNumber/ @RHome.Cheque</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.AmountRecordsInfos.PaymentMethodTypeDate, new { @maxlength = "20", @id = "PaymentMethodTypeDate", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>*@
+
+    <div class="row page-title">
+        <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@RHome.PayerDetails</h2>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @{var selectList4 = new SelectList(new List<SelectListItem>
+                                                                                                        { new SelectListItem { Text = @RHome.ByPerson, Value = "ByPerson" }, new SelectListItem { Text = RHome.InPerson, Value =  "InPerson" }, }, "Value", "Text");}
+                        @Html.DropDownListFor(model => Model.AmountRecordsInfos.PayerDetailType, selectList4, "--Select--", new { @id = "_PayerDetailType", @class = "input__field input__field--yoshiko selectuser3 addselect  kendo-dropdown-custom notChangedR", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Type" style="margin-top: -10px;"></span>
+                    </span>
+                </div>
+
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.PayerNameOfPerson, new { @id = "PayerNameOfPerson", @class = "input__field input__field--yoshiko notChanged" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.NameOfPerson">@RHome.NameOfPerson</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-4  position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.Area, new { @id = "Area", @class = "input__field input__field--yoshiko notChanged" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Area">@RHome.Area</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.PayerMobileNumber, new { @id = "PayerMobileNumber", @class = "input__field input__field--yoshiko notChanged  ", onkeypress = "return DigitsOnly(event)", @maxlength = 15 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Mobile">@RHome.Mobile</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.PayerWhatsAppNumber, new { @id = "PayerWhatsAppNumber", @class = "input__field input__field--yoshiko notChanged  ", onkeypress = "return DigitsOnly(event)", @maxlength = 15 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.WhatsAppNumber">@RHome.WhatsAppNumber</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row page-title">
+        <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@RHome.Receipt</h2>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.ReceiptNumber, new { @id = "ReceiptNumber", @class = "input__field input__field--yoshiko notChanged  ", onkeypress = "return DigitsOnly(event)", @maxlength = 15 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.IssuanceReceiptNo">@RHome.IssuanceReceiptNo</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @{var selectList5 = new SelectList(new List<SelectListItem>
+                                                                                                                    { new SelectListItem { Text = @RHome.ByPerson, Value = "ByPerson" }, new SelectListItem { Text = RHome.InPerson, Value =  "InPerson" }, }, "Value", "Text");}
+                        @Html.DropDownListFor(model => Model.AmountRecordsInfos.ReceiptType, selectList5, "--Select--", new { @id = "_ReceiptType", @class = "input__field input__field--yoshiko selectuser3 addselect  kendo-dropdown-custom notChangedR", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Type" style="margin-top: -10px;"></span>
+                    </span>
+                </div>
+
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.ReceiptNameOfPerson, new { @id = "ReceiptNameOfPerson", @class = "input__field input__field--yoshiko notChanged" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.NameOfPerson">@RHome.NameOfPerson</span>
+                        </label>
+                    </span>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+            <div class="row">
+                <div class="col-md-2  position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.ReceiptMobileNumber, new { @id = "ReceiptMobileNumber", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 15, onkeypress = "return DigitsOnly(event)" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Mobile">@RHome.Mobile</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-2 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.ReceiptWhatsAppNumber, new { @id = "ReceiptWhatsAppNumber", @class = "input__field input__field--yoshiko notChanged  ", onkeypress = "return DigitsOnly(event)", @maxlength = 15 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.WhatsAppNumber">@RHome.WhatsAppNumber</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.FinanceDepartmentOffice, new { @id = "FinanceDepartmentOffice", @class = "input__field input__field--yoshiko notChanged" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.FinanceDepartmentOffice">@RHome.FinanceDepartmentOffice</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.AmountRecordsInfos.ReceiptReceiveDate, new { @maxlength = "20", @id = "ReceiptReceiveDate", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.PoItemReceiveDate">@RHome.PoItemReceiveDate</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+}
+
+<div id="ProjectConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomLoanRecordTypeAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+</script>
+<script src="~/Scripts/IncomeModuleInfo/AddAmountRecordAddEdit.js"></script>

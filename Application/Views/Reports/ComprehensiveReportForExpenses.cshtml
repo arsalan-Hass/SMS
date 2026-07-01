@@ -1,0 +1,150 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilter
+@{
+    ViewBag.Title = @RHome.ComprehensiveExpenseReport;
+}
+
+@using (Ajax.BeginForm("ExportComprehensiveExpenseReport", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmComprehensiveExpenseFilter", enctype = "multipart/form-data", autocomplete = "off" }))
+
+{
+    @Html.HiddenFor(model => Model.FilterFor)
+
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.ComprehensiveExpenseReport</h2>
+        <div class="col-md-4 textright position-float-left">
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="SearchComprehensiveExpense();" id="IssuranceItemFilter" title=@RHome.Print><img src="~/Images/print-icon.png"></span>
+            @*<a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="ConfirmUpdateOrderStatus(this);" title="@RHome.Donebtn" disabled="disabled"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>*@
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateStart, new { data_required = "true", @id = "DateStart", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StartDate">@RHome.StartDate</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateEnd, new { data_required = "true", @id = "DateEnd", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.SupplierTypes, new SelectList(ViewBag.ListCurrency, "Value", "Text"), "---Select---", new { @id = "IssuanceProcess", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.OrderProcess*"></span>
+                    </span>
+                </div>    
+               
+               
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Items, new SelectList(ViewBag.ItemsList, "Value", "Text"), "---Select---", new { @id = "PurchaseItem", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off", @readonly = "readonly" })
+                        @Html.DropDownListFor(model => Model.ServicesId, new SelectList(ViewBag.ListServicesType, "Value", "Text"), "---Select---", new { @id = "ServicesType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                        @Html.DropDownListFor(model => Model.AssetId, new SelectList(ViewBag.ListAssetType, "Value", "Text"), "---Select---", new { @id = "AssetType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                        @Html.DropDownListFor(model => Model.ExpensePaymentTitleID, new SelectList(ViewBag.ListItems, "Value", "Text"), "---Select---", new { @id = "ExpensePaymentTitle", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span id="LabelItemService" class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom"></span>
+                    </span>
+                </div>
+            </div>
+           
+            <div class="row">                          
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Department, new SelectList(ViewBag.ListDepartment, "Value", "Text"), "All", new { @id = "Department", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" ,@onchange = "return GetItemDepartmentWise(this);" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle"></span>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.SectionID, new SelectList(ViewBag.ListSection, "Value", "Text"), "---Select---", new { @id = "Section", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.SecName"></span>
+                    </span>
+                </div>
+            </div> 
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.IssuedTo, new SelectList(ViewBag.Supplier, "Value", "Text"), "---Select---", new { @id = "_Supplier", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.SupplierTitle"></span>
+                    </span>
+                </div>
+            </div>         
+            <div class="row wasoliradiodiv">
+                <div class="col-md-2 position-float-right">
+                    <input type="radio"  name="IssuranceReceivedReport" id="@RHome.RequestPurchaseExpenses" value="1">
+                    <label for="@RHome.RequestPurchaseExpenses">@RHome.RequestPurchaseExpenses</label>
+             </div>
+                <div class="col-md-2 position-float-right">
+                    <input type="radio" name="IssuranceReceivedReport" id="@RHome.ApprovedRequests" value="2">
+                    <label for="@RHome.ApprovedRequests">@RHome.ApprovedRequests</label>
+                </div>
+            </div>
+            <div class="row wasoliradiodiv">
+              <div class="col-md-2 position-float-right">
+                    <input type="radio"  name="IssuranceReceivedReport" id="@RHome.MergingpaymentsTitle" value="3">
+                  <label for="@RHome.MergingpaymentsTitle">@RHome.MergingpaymentsTitle</label>
+                </div>
+                <div class="col-md-3 position-float-right">
+                    <input type="radio" name="IssuranceReceivedReport" id="@RHome.POReveivedOrderList" value="4">
+                    <label for="@RHome.POReveivedOrderList">@RHome.POReveivedOrderList</label>
+                </div>
+            </div>
+            <div class="row wasoliradiodiv">
+                <div class="col-md-2 position-float-right">
+                    <input type="radio" name="IssuranceReceivedReport" id="All" value="5">
+                    <label for="All">All</label>
+                </div>
+               
+            </div>
+                        
+        </div>
+    </div>       
+ 
+
+    <div id="CustomIssuanceReceivedItemAlert" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divAlertMessage"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="btn-margin">
+                            <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+<script>
+
+    var IssuanceReceivedItemMasg = "@RHome.IssuanceReceivedItemMasg";
+    var POItemName = '@RHome.POItemName';
+    var ServicesType = '@RHome.ServicesTypeTittle';
+    var AssetName = '@RHome.AssetName';
+    var ExpenseHeadType = '@RHome.ExpenseHeadTittle'
+
+
+</script>
+<script src="~/Scripts/Reports/ComprehensiveReportForExpenses.js"></script>

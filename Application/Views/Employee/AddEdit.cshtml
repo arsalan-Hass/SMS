@@ -1,0 +1,229 @@
+﻿@model BusinessObject.Module.Settings.Employee
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.EmpTitle;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+        @using (Ajax.BeginForm("AddEdit", "Employee", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveEmployee", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.EmployeeId)
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveEmployee()" data-priv="true" id="EmployeeDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="@TxtDiv position-float-right">
+
+                    <div class="row">
+                        <div class="col-md-6 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.EmployeeCode, new { data_required = "true", @id = "EmployeeCode", @class = "input__field input__field--yoshiko alpha-only", autocomplete = "off" ,@readonly = true})
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.EmpCode*">@RHome.EmpCode*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.FirstName, new { data_required = "true", @id = "FirstName", @class = "input__field input__field--yoshiko alpha-only notChanged", autocomplete = "off" })
+
+
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.FirstName*">@RHome.FirstName*</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.LastName, new { @id = "LastName", data_required = "true", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LastName*">@RHome.LastName*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.Email, new { @id = "Email", data_email = "true", @class = "input__field input__field--yoshiko notChanged", @onblur = "return checkEmployeeEmail(this.value, '"+ RHome.EmailFormatMsg + "', 'Email');" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Email">@RHome.Email</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.NIC, new { @id = "NIC", data_required = "true", @maxlength = "15", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @onblur = "return checkEmployeeEmail(this.value, '" + RHome.EmailFormatMsg + "',  'NIC');" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.NIC*">@RHome.NIC*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.Phone, new { data_required = "true", @id = "Phone", @maxlength = "14", @class = "input__field input__field--yoshiko notChanged" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.phone">@RHome.phone</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.Mobile, new { @id = "Mobile", data_required = "true", @maxlength = "12", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Mobile*">@RHome.Mobile*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-sm-6 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.UnitId, new SelectList((System.Collections.IEnumerable)ViewData["ddlUnit"], "UnitId", "Title"), "--Select--", new {  @id = "UnitId", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetDivision(this);" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.UnitLable*"></span>
+                            </span>
+                           
+                        </div>
+
+                    </div>
+                    <div class="row">
+                     
+                        <div class="col-sm-6 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => model.DivisionId, new SelectList(ViewBag.ListDivision, "Value", "Text"), "--Select--", new { @id = "DivisionId", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetDept(this);" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.BranchTitle*"></span>
+                            </span>
+                            
+                        </div>
+                        <div class="col-sm-6 ">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.DepartmentId, new SelectList(ViewBag.ListDept, "Value", "Text"), "--Select--", new { @id = "DepartmentId", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetJobtitle(this);" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle*"></span>
+                            </span>
+                            
+                        </div>
+                    </div>
+                   
+                    <div class="row">                      
+                        <div class="col-sm-6 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.JobTitles, new SelectList(ViewBag.ListJobTitle, "Value", "Text"), new { @id = "JobTitleId", @class = " selectuser3 addselect select2", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate" style="margin: 8px;" data-content="@RHome.JobTitle*"></span>
+                            </span>
+                        </div>
+                        
+                        
+                        <div class="col-md-6 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextAreaFor(model => Model.Address, new { data_required = "true", @id = "Address", @class = "input__field input__field--yoshiko notChanged" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Address">@RHome.Address</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+        <div class="col-lg-6 col-md-6 col-sm-12">
+    <div style="display:@DivShow">
+        @Html.Partial("~/Views/Shared/_UploadDocument.cshtml", (Entity.Document)ViewBag.DocumentModel, new ViewDataDictionary(ViewData))
+    </div>
+</div>      
+    </div>
+    
+<div id="CustomAlertEmployeeDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomEmployeeAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var empid__ = '@Model.EmployeeId';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var JobTitles = @Html.Raw(Json.Encode(Model.JobTitles))
+</script>
+<script src="~/Scripts/Employee/EmployeeAddEdit.js"></script>
+
+
+

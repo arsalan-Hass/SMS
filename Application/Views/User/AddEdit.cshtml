@@ -1,0 +1,720 @@
+﻿@model  Entity.User
+@{
+    List<Entity.User_Role_Privileges_Result> Data__ = (List<Entity.User_Role_Privileges_Result>)ViewBag.UserRoleMenu;
+    List<Entity.User_Role_Privileges_Result> Parents = (List<Entity.User_Role_Privileges_Result>)ViewBag.UserRoleMenuParents;
+
+
+    var Isdeleted = true;
+    var IsLocked = true;
+    var ModuleID = true;
+}
+@using (Ajax.BeginForm("AddEdit", "User", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveUser", enctype = "multipart/form-data" , autocomplete = "off" }))
+{
+    @Html.HiddenFor(m=>m.UserID)
+    @Html.HiddenFor(m => m.IsMaster)
+    <input hidden value="@ViewBag.IsManagementList" id="Check" />
+   <input hidden value="@ViewBag.LoggedinUser" id="LoggedInUserCheck"/>
+<div class="row page-title">
+    <h2 class="col-md-4 pageheading" id="lbl_Heading">@ViewBag.Title</h2>
+    <div class="col-md-8 textright position-float-left">
+        <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveUser()" data-priv="true" id="UserDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+        <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+    </div>
+</div>
+    <div class="row">
+        <div class="col-md-6 rightpadding25 position-float-right  addrep">
+            <div class="row martop20">
+                <div class="col-md-6 typechecking position-float-right">
+                    <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.Active</span>
+                    <label class="switch">
+
+                        @if (Model.UserID == 0 || Model.Status == "Active")
+                        {
+                            Isdeleted = true;
+                        }
+                        else if (Model.Status == "Inactive")
+                        {
+                            Isdeleted = false;
+                        }
+                        
+                        @Html.CheckBox("isDeleted", Isdeleted)
+                        <span class="slider round"></span>
+                    </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.InActive</span>
+                </div>
+
+                @*<div class="col-md-6 typechecking position-float-right">
+                    <span class="checktype1 activecheck">@RHome.InventoryManagement</span>
+                    <label class="switch">
+
+                        @if (ViewBag.IsManagementList)
+                        {                           
+                            @Html.CheckBox("isManagement", true, new { @onclick = "OnManagementClick(false)", @class = "notChanged" })
+                        }
+                        else
+                        {
+                            @Html.CheckBox("isManagement", false, new { @onclick = "OnManagementClick(true)", @class = "notChanged" })
+                        }                       
+
+                        <span class="slider round"></span>
+                    </label><span class="checktype1 inactivecheck">@RHome.SchoolManagement</span>
+                </div>*@
+            </div>
+@if (ViewBag.IsManagementList == true)
+{
+            <div id="DivisionDDL" class="row">
+                <div class="col-sm-6 deptright ">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => model.DivisionID, new SelectList(ViewBag.ListDivision, "Value", "Text"), "--Select--", new { @id = "DivisionId", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged  kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.BranchTitle*"></span>
+                    </span>
+                </div>
+            </div>
+}
+            <div class="row">
+                <div class="col-md-6 position-float-right"> 
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.FirstName, new { data_required = "true", @id = "FirstName", @maxlength = "50", @class = "input__field input__field--yoshiko alpha-only notChanged", autocomplete = "off" })
+
+
+                        <label class="input__label input__label--yoshiko" for="First Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.FirstName*">@REPPortal.Content.Texts.RHome.FirstName*</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.LastName, new { @id = "LastName", data_required = "true", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.LastName*">@REPPortal.Content.Texts.RHome.LastName*</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.PhoneNo, new {  @maxlength = "10", @id = "PhoneNo", @class = "input__field input__field--yoshiko notChanged" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.PhoneNumber">@REPPortal.Content.Texts.RHome.PhoneNumber</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-sm-6">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.Email, new { @type = "Email", @id = "Email", @maxlength = "50", data_email = "true", data_required = "true", @class = "input__field input__field--yoshiko notChanged", @onblur= "checkEmail(this.value)", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Email Address">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.Email*">@REPPortal.Content.Texts.RHome.Email*</span>
+                        </label>
+                    </span>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-sm-6  position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.UserLoginID, new { @id = "UserLoginID", data_required = "true", @maxlength = "50", @class = "input__field input__field--yoshiko phnnum field-required notChanged", @onblur = "checkUserName(this.value)", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Username">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.UserName*">@REPPortal.Content.Texts.RHome.UserName*</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-sm-6 ">
+                   
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.RoleID, new SelectList((System.Collections.IEnumerable)ViewData["ddlRoles"], "RoleID", "RoleName", Model.RoleID), @REPPortal.Content.Texts.RHome.SelectRole, new {  @id = "RoleID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" , @onchange = "GetDepartmentDDL(this)" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@REPPortal.Content.Texts.RHome.UserRole*"></span>
+                     </span>
+                   
+                </div>
+            </div>
+
+            <div id="DepartmentDDL" class="row">
+                <div class="col-sm-6 deptright ">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.DepartmentId, new SelectList((System.Collections.IEnumerable)ViewData["ddlDepartment"], "DepartmentId", "Title"), "---Select---", new { @id = "DepartmentId", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off"})
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle*"></span>
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="row martop20" id="divgenpass">
+                <div class="col-sm-6  col-md-6 position-float-right">@REPPortal.Content.Texts.RHome.Generaterandompassword</div>
+                <div class="col-sm-6  col-md-6 typechecking">
+                    <span class="checktype checktype1 activecheck">@REPPortal.Content.Texts.RHome.Yes</span>
+                    <label class="switch"> 
+                        @if (Model.IsLocked == null)
+                        {
+                            IsLocked = false;
+                        }
+                        else
+                        {
+                            IsLocked = (bool)Model.IsLocked;
+                        }
+
+
+
+                        @Html.CheckBox("IsLocked", IsLocked, new { @onclick = "GenerateRandom(this)", @class = "notChanged" })
+
+                        <span class="slider round"></span>
+                    </label><span class="checktype checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.No</span>
+                </div>
+            </div>
+            <div class="row" id="divpass_">
+                <div class="col-sm-6 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.Password, new { @id = "passwordn", @type = "password", @maxlength = "20",@data_required="true", @class = "input__field input__field--yoshiko notChanged" })
+                        <label class="input__label input__label--yoshiko" for="User Password">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.Password*">@REPPortal.Content.Texts.RHome.Password*</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-sm-6">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.Password, new { @id = "Password", @type = "password", @maxlength = "20", @class = "input__field input__field--yoshiko" })
+                        <label class="input__label input__label--yoshiko" for="Confirm Password">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.ConfirmPassword">@REPPortal.Content.Texts.RHome.ConfirmPassword</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-sm-12 passwordstrength">
+                    <div id="password-strength">
+
+                        <!-- Strength Boxes: Box1 -->
+                        <div class="boxes box1">
+                            <div class="bar-text"></div>
+                            <div class="bar"></div>
+                        </div>
+
+                        <!-- Strength Boxes: Box2 -->
+                        <div class="boxes box2">
+                            <div class="bar"></div>
+                        </div>
+
+                        <!-- Strength Boxes: Box3 -->
+                        <div class="boxes box3">
+                            <div class="bar"></div>
+                        </div>
+
+                        <!-- Strength Boxes: Box4 -->
+                        <div class="boxes box4">
+                            <div class="bar"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-6 leftpadding25   addrep">
+            <div class="lockeddiv" style="display:none">
+                <div class="lockeddivimg"> <div><img src="~/Images/lock.png" /></div></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 position-float-right">
+                    <h2 class="col-md-6 pageheading urdu-float-right">@REPPortal.Content.Texts.RHome.Access</h2>
+                </div>
+             </div>
+                <div class="row">
+                    <div class="col1user ">
+                        <span  id="UserAddPager" class="plusign plususer" data-pager="plus" onclick=ClickAll('Page')><img src="~/Images/add.png" class="plusignimg" /></span>
+                        <span class="pageall" onclick=ClickAll('Page')>@RHome.Page</span>
+                    </div>
+                    <div class="col2user">
+                    
+                        <span class="" onclick=ClickAll('view')>@RHome.View</span>
+                       
+
+                    </div>
+                    <div class="col3user">
+
+                        <span class="" onclick=ClickAll('edit')>@RHome.Edit</span>
+
+                    </div>
+                </div>
+
+
+
+            <ul class="cd-accordion-menu animated" id="accessaccordion">
+                @{
+
+                    if (Session["Lang"].ToString() == "ur-PK")
+                    {
+                        foreach (var item in Parents)
+                        {
+                            var Childrens = Data__.Where(m => m.UMenuTitle == item.UMenuTitle && m.MenuType == 1);
+
+                            var Childrens0 = Data__.Where(m => m.UMenuTitle == item.UMenuTitle && m.MenuType == 0);
+
+                            var completebtn = "smcompltebtn";
+                            var failedbtn = "smfailedbtn";
+
+                            if (Childrens0.Count() != 0)
+                            {
+                                foreach (var itemchild_0 in Childrens0)
+                                {
+
+                                    <li class="onlyparent">
+                                        <label class="lastchild"> @itemchild_0.UMenuTitle</label>
+
+                                        <div>
+
+
+
+                                            @if ((bool)itemchild_0.WritePermission)
+                                            {
+                                                <span data-span="edit" id="E_@itemchild_0.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="0" data-save="true">Granted</span>
+                                            }
+                                            else
+                                            {
+                                                <span data-span="edit" id="E_@itemchild_0.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="0" data-save="true">Restricted</span>
+                                            }
+
+                                            @if ((bool)itemchild_0.ViewPermission)
+                                            {
+                                                <span data-span="view" id="V_@itemchild_0.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="0" data-save="true">Granted</span>
+                                            }
+                                            else
+                                            {
+                                                <span data-span="view" id="V_@itemchild_0.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="0" data-save="true">Restricted</span>
+                                            }
+                                        </div>
+                                    </li>
+
+
+                                }
+
+                            }
+
+
+
+                            if (Childrens.Count() == 0)
+                            {
+
+                            }
+                            else
+                            {
+                                <li class="has-children">
+                                    <input type="checkbox" name="@item.DetailID" id="@item.DetailID">
+                                    <label for="@item.DetailID">@item.UMenuTitle </label>
+
+                                    <div>
+
+
+
+                                        <span id="E_@item.MenuTitle" class="@completebtn" onclick="ChangeClick(this)" menu-level="0" data-span="edit">Not Set</span>
+
+
+
+                                        <span id="V_@item.MenuTitle" class="@completebtn" onclick="ChangeClick(this)" menu-level="0" data-span="view">Not Set</span>
+
+
+                                    </div>
+
+                                    @if (Childrens.Count() > 0)
+                                    {
+                                        <ul>
+                                            @foreach (var itemchild in Childrens)
+                                            {
+
+                                                var Childrens2 = Data__.Where(m => m.MenuRef == itemchild.DetailID && m.MenuType == 2);
+
+                                                if (Childrens2.Count() == 0)
+                                                {
+                                                    <li>
+                                                        <label class="lastchild">@itemchild.UTitle </label>
+                                                        <div>
+
+
+
+                                                            @if ((bool)itemchild.WritePermission)
+                                                            {
+                                                                <span data-span="edit" id="E_@itemchild.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.UMenuTitle">Granted</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span data-span="edit" id="E_@itemchild.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.UMenuTitle">Restricted</span>
+                                                            }
+
+                                                            @if ((bool)itemchild.ViewPermission)
+                                                            {
+                                                                <span data-span="view" id="V_@itemchild.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.UMenuTitle">Granted</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span data-span="view" id="V_@itemchild.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.UMenuTitle">Restricted</span>
+                                                            }
+
+
+
+                                                        </div>
+                                                    </li>
+
+                                                }
+                                                else
+                                                {
+                                                    <li class="has-children">
+                                                        <input type="checkbox" name="C_@itemchild.DetailID" id="C_@itemchild.DetailID">
+                                                        <label for="C_@itemchild.DetailID">@itemchild.UTitle</label>
+                                                        <div>
+
+
+
+                                                            @if ((bool)itemchild.WritePermission)
+                                                            {
+                                                                <span data-span="edit" id="E_@itemchild.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.UMenuTitle">Granted</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span data-span="edit" id="E_@itemchild.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.UMenuTitle">Restricted</span>
+                                                            }
+
+                                                            @if ((bool)itemchild.ViewPermission)
+                                                            {
+                                                                <span data-span="view" id="V_@itemchild.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.UMenuTitle">Granted</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span data-span="view" id="V_@itemchild.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.UMenuTitle">Restricted</span>
+                                                            }
+                                                        </div>
+                                                        <ul>
+                                                            @foreach (var itemchild2 in Childrens2)
+                                                            {
+                                                                <li>
+                                                                    <label class="lastchild">@itemchild2.UTitle </label>
+                                                                    <div>
+
+
+
+                                                                        @if ((bool)itemchild2.WritePermission)
+                                                                        {
+                                                                            <span data-span="edit" id="E_@itemchild2.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="2" data-save="true" data-parent="@itemchild.UTitle">Granted</span>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <span data-span="edit" id="E_@itemchild2.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="2" data-save="true" data-parent="@itemchild.UTitle">Restricted</span>
+                                                                        }
+
+                                                                        @if ((bool)itemchild2.ViewPermission)
+                                                                        {
+                                                                            <span data-span="view" id="V_@itemchild2.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="2" data-save="true" data-parent="@itemchild.UTitle">Granted</span>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <span data-span="view" id="V_@itemchild2.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="2" data-save="true" data-parent="@itemchild.UTitle">Restricted</span>
+                                                                        }
+                                                                    </div>
+                                                                </li>
+
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+
+                                            }
+                                        </ul>
+                                    }
+                                </li>
+                            }
+
+                        }
+                    }
+                    else
+                    {
+                        foreach (var item in Parents)
+                        {
+                            var Childrens = Data__.Where(m => m.MenuTitle == item.MenuTitle && m.MenuType == 1);
+
+                            var Childrens0 = Data__.Where(m => m.MenuTitle == item.MenuTitle && m.MenuType == 0);
+
+                            var completebtn = "smcompltebtn";
+                            var failedbtn = "smfailedbtn";
+
+                            if (Childrens0.Count() != 0)
+                            {
+                                foreach (var itemchild_0 in Childrens0)
+                                {
+
+                                <li class="onlyparent">  <label class="lastchild"> @itemchild_0.MenuTitle</label> 
+                                        
+                                    <div>
+                                     
+
+
+                                        @if ((bool)itemchild_0.WritePermission)
+                                        {
+                                            <span data-span="edit" id="E_@itemchild_0.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="0" data-save="true">Granted</span>
+                                        }
+                                        else
+                                        {
+                                            <span data-span="edit" id="E_@itemchild_0.DetailID" class="@failedbtn" onclick="ChangeClick(this)"  menu-level="0" data-save="true">Restricted</span>
+                                        }
+
+                                        @if ((bool)itemchild_0.ViewPermission)
+                                        {
+                                            <span data-span="view" id="V_@itemchild_0.DetailID" class="@completebtn" onclick="ChangeClick(this)"  menu-level="0" data-save="true">Granted</span>
+                                        }
+                                        else
+                                        {
+                                            <span data-span="view" id="V_@itemchild_0.DetailID" class="@failedbtn" onclick="ChangeClick(this)"  menu-level="0" data-save="true">Restricted</span>
+                                        }
+                                    </div>
+                                </li>
+
+
+                                }
+
+                            }
+
+
+
+                            if (Childrens.Count() == 0)
+                            {
+
+                            }
+                            else
+                            {
+                            <li class="has-children">
+                                <input type="checkbox" name="@item.DetailID" id="@item.DetailID">
+                                <label for="@item.DetailID" >@item.MenuTitle </label>
+                                
+                               <div>
+
+
+                                    
+                                        <span id="E_@item.MenuTitle" class="@completebtn" onclick="ChangeClick(this)" menu-level="0" data-span="edit">Not Set</span>
+                                    
+
+                                   
+                                        <span id="V_@item.MenuTitle" class="@completebtn" onclick="ChangeClick(this)" menu-level="0" data-span="view">Not Set</span>
+                                   
+
+                                </div>
+
+                                @if (Childrens.Count() > 0)
+                                {
+                                    <ul>
+                                        @foreach (var itemchild in Childrens)
+                                        {
+
+                                            var Childrens2 = Data__.Where(m => m.MenuRef == itemchild.DetailID && m.MenuType == 2);
+
+                                            if (Childrens2.Count() == 0)
+                                            {
+                                                <li><label class="lastchild">@itemchild.Title </label>  
+                                                    <div>
+                                                       
+
+
+                                                        @if ((bool)itemchild.WritePermission)
+                                                        {
+                                                            <span data-span="edit" id="E_@itemchild.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.MenuTitle">Granted</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span data-span="edit" id="E_@itemchild.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="1" data-save="true"  data-parent="@item.MenuTitle">Restricted</span>
+                                                        }
+
+                                                        @if ((bool)itemchild.ViewPermission)
+                                                        {
+                                                            <span data-span="view" id="V_@itemchild.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="1" data-save="true"  data-parent="@item.MenuTitle">Granted</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span data-span="view" id="V_@itemchild.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="1" data-save="true"  data-parent="@item.MenuTitle">Restricted</span>
+                                                        }
+
+                                                         
+                                                         
+                                                     </div>
+                                                </li>
+
+                                            }
+                                            else
+                                            {
+                                                <li class="has-children">
+                                                    <input type="checkbox" name="C_@itemchild.DetailID" id="C_@itemchild.DetailID">
+                                                    <label for="C_@itemchild.DetailID">@itemchild.Title</label> 
+                                                     <div> 
+                                                       
+
+
+                                                         @if ((bool)itemchild.WritePermission)
+                                                         {
+                                                             <span data-span="edit" id="E_@itemchild.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.MenuTitle">Granted</span>
+                                                         }
+                                                         else
+                                                         {
+                                                             <span data-span="edit" id="E_@itemchild.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.MenuTitle">Restricted</span>
+                                                         }
+
+                                                         @if ((bool)itemchild.ViewPermission)
+                                                         {
+                                                             <span data-span="view" id="V_@itemchild.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.MenuTitle">Granted</span>
+                                                         }
+                                                         else
+                                                         {
+                                                             <span data-span="view" id="V_@itemchild.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="1" data-save="true" data-parent="@item.MenuTitle">Restricted</span>
+                                                         }
+                                                      </div>
+                                                    <ul>
+                                                        @foreach (var itemchild2 in Childrens2)
+                                                        {
+                                                            <li>
+                                                                <label class="lastchild">@itemchild2.Title </label> 
+                                                                <div>
+                                                                    
+
+
+                                                                    @if ((bool)itemchild2.WritePermission)
+                                                                    {
+                                                                        <span data-span="edit" id="E_@itemchild2.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="2" data-save="true" data-parent="@itemchild.Title">Granted</span>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <span data-span="edit" id="E_@itemchild2.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="2" data-save="true" data-parent="@itemchild.Title">Restricted</span>
+                                                                    }
+
+                                                                    @if ((bool)itemchild2.ViewPermission)
+                                                                    {
+                                                                        <span data-span="view" id="V_@itemchild2.DetailID" class="@completebtn" onclick="ChangeClick(this)" menu-level="2" data-save="true" data-parent="@itemchild.Title">Granted</span>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <span data-span="view" id="V_@itemchild2.DetailID" class="@failedbtn" onclick="ChangeClick(this)" menu-level="2" data-save="true" data-parent="@itemchild.Title">Restricted</span>
+                                                                    }
+                                                                </div>
+                                                             </li>
+
+                                                        }
+                                                    </ul>
+                                                </li>
+                                            }
+
+
+                                        }
+                                    </ul>
+                                }
+                            </li>
+                                }
+
+                            }
+                        }
+                    }
+            </ul>
+
+
+
+
+        </div>
+    </div>
+   
+                    }
+<div id="UserConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="CustomAlertUserAdd" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                            Hello
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnStay" type="button" data-dismiss="modal" class="modalok" onclick="return true">Stay here</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="exportbtn" onclick="RedirectToList()">Go back</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="CustomMessgeModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" type="button" onclick="return true;" data-dismiss="modal" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var userid__ = '@Model.UserID';
+    var LanguageSession = '@Session["Lang"].ToString()'
+    var UserNameAlready = '@RHome.UserNameAlready';
+    var UserEmailAlready = '@RHome.UserEmailAlready';
+    var OneUser = "@RHome.OneUser";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var UserDelete = "@RHome.UserDelete";
+    var UserDeleteConfirm = "@RHome.UserDeleteConfirm";
+    var UserUpdate = "@RHome.UserUpdate";
+    var PassordConfirmMsg = '@RHome.PassordConfirmMsg';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+
+</script>
+<script src="~/Scripts/Users/UserAddEdit.js"></script>

@@ -1,0 +1,58 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilter
+@{
+    ViewBag.Title = @RHome.ReportEmployee;
+}
+
+
+
+@using (Html.BeginForm("ExportEmployee", "Reports", FormMethod.Post,
+                                                  new
+                                                  {
+                                                      enctype = "multipart/form-data",
+                                                      id = "frmEmployeeFilter"
+                                                  }))
+{
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.ReportEmployee</h2>
+        <div class="col-md-4 textright position-float-left">
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="SearchEmployee();" id="ItemFilter" title="Export"><img src="~/Images/cloud-computing.svg"></span>
+            @*<a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="ConfirmUpdateOrderStatus(this);" title="@RHome.Donebtn" disabled="disabled"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>*@
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Unit, new SelectList(ViewBag.Unit, "Value", "Text"), "All", new { @id = "Unit", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "GetDivision(this)" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.UnitLable"></span>
+                    </span>
+
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Department, new SelectList(ViewBag.ListDepartment, "Value", "Text"), "All", new { @id = "Department", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "GetJob(this)" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle"></span>
+                    </span>
+
+                </div>
+            </div>
+
+            <div class="row">
+             
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Job, new SelectList(ViewBag.ListJob, "Value", "Text"), "All", new { @id = "Job", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.JobTitle"></span>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+}
+<script src="~/Scripts/Reports/EmployeeFilter.js"></script>

@@ -1,0 +1,350 @@
+﻿@model BusinessObject.Module.Account.SpecimenSignature
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.SpecimenSignature;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+<div class="row">
+    @using (Ajax.BeginForm("SpecimenSignature", "Account", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveSpecimenSignature", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @*@Html.HiddenFor(model => Model.SpecimenSignatures.SpecimenSignatureID)*@
+        @*@Html.HiddenFor(model => Model.SpecimenSignatures.AccountTitle)*@
+
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveSpecimenSignature()" data-priv="true" id="SpecimenSignatureDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div style="margin-top:40px;" class="col-md-2 position-float-right">
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.AcctNumber*"></span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.SpecimenSignatures.AccountNumber, new { data_required = "true", @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 10, onkeyup = "FetchAccountNumber(this.value);", onkeypress = "return DigitsOnly(event)" })
+                            </span>
+                        </div>
+                        <div style="margin-top:40px;" class="col-md-2 position-float-right">
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.AcctTitle*"></span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.SpecimenSignatures.AccountTitle, new { data_required = "true", @id = "AccountTitle1", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 15, @readonly = true })
+                            </span>
+                        </div>
+                       
+                    </div>
+                    <div class="row">
+                        <div style="margin-top:40px;" class="col-md-2 position-float-right">
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.ClientNumber*"></span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.SpecimenSignatures.CustomerNo, new { @maxlength = "12", data_required = "false", @id = "CustomerNo", @class = "input__field input__field--yoshiko notChanged mobile-format" })
+                            </span>
+                        </div>
+                        <div style="margin-top:40px;" class="col-md-2 position-float-right">
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Date*"></span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.SpecimenSignatures.SpecimenSignatureDate, new { @maxlength = "10", data_required = "true", @id = "SpecimenSignatureCode", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div style="margin-top:40px;" class="col-md-2 position-float-right">
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.ToBeOperate*"></span>
+                        </div>
+                        <div style="margin-top:20px;" class="col-md-2 position-float-right">
+                            <input type="checkbox" name="ToBeOperate" id="@RHome.Singly" value="@RHome.Singly">
+                            <label for="@RHome.Singly">@RHome.Singly</label>
+                        </div>
+                        <div style="margin-top:20px;" class="col-md-2 position-float-right">
+                            <input type="checkbox" name="ToBeOperate" id="@RHome.Jointly" value="@RHome.Jointly">
+                            <label for="@RHome.Jointly">@RHome.Jointly</label>
+                        </div>
+                        <div style="margin-top:20px;" class="col-md-2 position-float-right">
+                            <input type="checkbox" name="ToBeOperate" id="@RHome.EitherorSurvivor" value="@RHome.EitherorSurvivor">
+                            <label for="@RHome.EitherorSurvivor">@RHome.EitherorSurvivor</label>
+                        </div>
+                        <div style="margin-top:20px;" class="col-md-2 position-float-right">
+                            <input type="checkbox" name="ToBeOperate" id="@RHome.JointlySignatures" value="@RHome.JointlySignatures">
+                            <label for="@RHome.JointlySignatures">@RHome.JointlySignatures</label>
+                        </div>
+                        <div id="ToBeOperate" class="col-md-8 position-float-right">
+                            <label style="margin-bottom:18px; color:red" class="input__label input__label--yoshiko " for="ToBeOperate">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row" style="padding-bottom:10px;display:none;" id="div_Name">
+                        <div class="col-md-6 position-float-right">
+                            <div class="row">
+                                <div style="margin-top:50px;" class="col-md-2 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Name*"></span>
+                                </div>
+                                <div class="col-md-8 position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.SpecimenSignatures.AccountTitle, new { data_required = "true", @maxlength = "50", @id = "AccountTitle2", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers", @readonly = true })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row col-lg-12">
+                                <div style="background:#f5f5f5;">
+                                    <canvas id="signature-pad-C5" class="signature-pad" width=400 height=200></canvas>
+                                    <div id="divsignature-pad-C5" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                </div>
+                                <div>
+                                    <button id="clear-C5">@RHome.Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="border:solid;border-color:black; padding:10px;">
+                        <div class="row" style="padding-bottom:10px;">
+
+                            <div class="col-md-6 position-float-right">
+                                <div class="row">
+                                    <div style="margin-top:50px;" class="col-md-1 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Name"></span>
+                                    </div>
+                                    <div class="col-md-11 position-float-right">
+                                        <span class="input input--yoshiko">
+                                            @Html.TextBoxFor(model => Model.SpecimenSignatures.AccountTitle, new { data_required = "true", @maxlength = "50", @id = "AccountTitle3", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers", @readonly = true })
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div style="margin-top:50px;" class="col-md-1 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="1"></span>
+                                    </div>
+                                    <div style="margin-top:50px;" class="col-md-10 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.SamplesignatureAndStamp"></span>
+                                    </div>
+                                </div>
+                                <div class="row col-lg-12">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-C1" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-C1" class="signature-pad" width="400" height="200" style="display:none">
+                                        <img src="" /></div>
+                                    </div>
+                                    <div>
+                                        <button id="clear-C1">@RHome.Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 position-float-right" style="border-left:solid;border-color:black;">
+                                <div class="row ">
+                                    <div style="margin-top:50px;" class="col-md-1 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Name*"></span>
+                                    </div>
+                                    <div class="col-md-11 position-float-right">
+                                        <span class="input input--yoshiko">
+                                            @Html.TextBoxFor(model => Model.SpecimenSignatures.AccountTitle, new { data_required = "true", @maxlength = "50", @id = "AccountTitle4", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers", @readonly = true })
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div style="margin-top:50px;" class="col-md-1 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="2"></span>
+                                    </div>
+                                    <div style="margin-top:50px;" class="col-md-10 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.SamplesignatureAndStamp"></span>
+                                    </div>
+                                </div>
+                                <div class="row col-lg-12">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-C2" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-C2" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                    <div>
+                                        <button id="clear-C2">@RHome.Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="border-top:solid;border-color:black;">
+                            <div class="col-md-6 position-float-right">
+                                <div class="row">
+                                    <div style="margin-top:50px;" class="col-md-1 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Name*"></span>
+                                    </div>
+                                    <div class="col-md-11 position-float-right">
+                                        <span class="input input--yoshiko">
+                                            @Html.TextBoxFor(model => Model.SpecimenSignatures.AccountTitle, new { data_required = "true", @maxlength = "50", @id = "AccountTitle5", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers", @readonly = true })
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div style="margin-top:50px;" class="col-md-1 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="3"></span>
+                                    </div>
+                                    <div style="margin-top:50px;" class="col-md-10 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.SamplesignatureAndStamp"></span>
+                                    </div>
+                                </div>
+                                <div class="row col-lg-12">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-C3" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-C3" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                    <div>
+                                        <button id="clear-C3">@RHome.Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 position-float-right" style="border-left:solid;border-color:black;">
+                                <div class="row ">
+                                    <div style="margin-top:50px;" class="col-md-1 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.Name*"></span>
+                                    </div>
+                                    <div class="col-md-11 position-float-right">
+                                        <span class="input input--yoshiko">
+                                            @Html.TextBoxFor(model => Model.SpecimenSignatures.AccountTitle, new { data_required = "true", @maxlength = "50", @id = "AccountTitle6", @class = "input__field input__field--yoshiko notChanged buttom-line no-numbers", @readonly = true })
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div style="margin-top:50px;" class="col-md-1 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="4"></span>
+                                    </div>
+                                    <div style="margin-top:50px;" class="col-md-10 position-float-right">
+                                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.SamplesignatureAndStamp"></span>
+                                    </div>
+                                </div>
+                                <div class="row col-lg-12">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-C4" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-C4" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                    <div>
+                                        <button id="clear-C4">@RHome.Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row" style="border:dashed;border-color:black; padding-top:10px;">
+                        <div class="row">
+                            <h2 class="col-md-8 pageheading position-float-right " id="lbl_Heading">@RHome.ForBankUseOnly</h2>
+                        </div>
+                        <div class="col-md-6 position-float-right">
+                            <div class="row">
+                                <div style="margin-top:20px;" class="col-md-6 position-float-right">
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom font-size-30px" data-content="@RHome.ApproverOfSignature"></span>
+                                </div>
+                            </div>
+                            <div class="row col-lg-12">
+                                <div style="background:#f5f5f5;">
+                                    <canvas id="signature-pad-C6" class="signature-pad" width=400 height=200></canvas>
+                                    <div id="divsignature-pad-C6" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                </div>
+                                <div>
+                                    <button id="clear-C6">@RHome.Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="CustomAlertSpecimenSignatureDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomSpecimenSignatureAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var SpecimenSignatureID = ""; var SpecimenSignatureType = "";}
+@*@if (Model.SpecimenSignatures != null) { SpecimenSignatureID = Model.SpecimenSignatures.SpecimenSignatureID.ToString(); SpecimenSignatureType = Model.SpecimenSignatures.SpecimenSignatureID.ToString(); }*@
+
+<script>
+    var SpecimenSignatureID_ = '@SpecimenSignatureID';
+    var SpecimenSignatureCode_ = '@SpecimenSignatureType';
+    var Culture = '@Culture';
+
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var SelectAnyOne = '@RHome.SelectAnyOne'
+</script>
+<script src="~/Content/AdminPortalTheme/assets/js/signature_pad.min.js"></script>
+<script src="~/Scripts/Accounts/SpecimenSignature.js"></script>

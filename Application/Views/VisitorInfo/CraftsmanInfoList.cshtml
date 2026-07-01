@@ -1,0 +1,123 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.CraftsmanInfoList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.CraftsmanInfoList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/VisitorInfo/CraftsmanInfoAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+       </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListCraftsmanInfo"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+
+
+<div id="CustomAlertCraftsmanDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="CraftsmanInfoTemplate">
+    <div class="@RtlClass">
+        <div class="IssuanceItemgrid inner-grid"></div>
+    </div>
+
+</script>
+
+@* User List Template PopUp *@
+<script type="text/x-kendo-template" id="CraftsmanInfoDetailListTemplate">
+
+    <tr class="pointer table" data-id="#:CraftsmanInfoDetailID #">
+
+        <td align="center" valign="middle" data-ItemId="#:CraftsmanInfoDetailID #" title="#:CraftsmanLabourName#">#:CraftsmanLabourName#</td>
+        <td align="center" valign="middle" data-ItemId="#:CraftsmanInfoDetailID #" title="#:CraftsmanLabourFatherName#">#:CraftsmanLabourFatherName#</td>
+        <td align="center" valign="middle" data-ItemId="#:CraftsmanInfoDetailID #" title="#:CraftsmanLabourPhoneNumber#">#:CraftsmanLabourPhoneNumber#</td>
+        <td align="center" valign="middle" data-ItemId="#:CraftsmanInfoDetailID #" title="#:CraftsmanLabourCityName#">#:CraftsmanLabourCityName#</td>
+         <input class="CraftsmanInfoDetailID" type="hidden" value="#:CraftsmanInfoDetailID #" />
+
+    </tr>
+
+</script>
+<script>
+    var SystemCode = "@RHome.SystemCode";
+    var LabourName = "@RHome.LabourName";
+    var Father = "@RHome.Father";
+    var NIC = "@RHome.NIC";
+    var PhoneNumber = "@RHome.PhoneNumber";
+    var CityName = "@RHome.CityName";
+    var Hours = "@RHome.Hours";
+    var Work = "@RHome.Work";
+    var PerformanceStatus = "@RHome.PerformanceStatus";
+    var DurationOfTime = "@RHome.DurationOfTime";
+    var NatureOfWork = "@RHome.NatureOfWork";
+    var Createddate = "@RHome.CreatedDate";
+    var Createdby = "@RHome.Createdby";
+    var StartDate = "@RHome.StartDate";
+
+    var DeleteMsg = "@RHome.ProDeleteConfirm"
+
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var NoRecordFound = '@RHome.NoRecordFound';
+    var TimeRequired = '@RHome.Hours (@RHome.TimeRequired)';
+    var JobDescription = '@RHome.JobDescription';
+    var PerformanceStatus = '@RHome.PerformanceStatus';
+    var DurationOfTime = '@RHome.DurationOfTime';
+    var NatureOfWork = '@RHome.NatureOfWork';
+    var Name = '@RHome.Name';
+    var Priority = '@RHome.Priority';
+    var Delete = '@RHome.Delete';
+    var Edit = '@RHome.Edit';
+    var UserID = '@ViewBag.UserID';
+    var ArrivalDate = '@RHome.ArrivalDate';
+    var ReturnDate = '@RHome.ReturnDate';
+    var ContractorName = '@RHome.ContractorName';
+</script>
+<script src="~/Scripts/VisitorInfo/CraftsmanInfoList.js"></script>

@@ -1,0 +1,357 @@
+﻿@model BusinessObject.Module.PurchaseOrder.PurchaseOrder
+@{
+    ViewBag.Title = RHome.ItemsReceiptAdjustment;
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    var _type = "";
+    var Display = "";
+    var Query = Request.QueryString["ViewMode"];
+    var Title = "";
+
+    if (Query == "1")
+    {
+        Display = "none";
+        Title = RHome.OrderDetail;
+    }
+    else
+    {
+        Title = RHome.ItemsReceiptAdjustment;
+    }
+    //ViewBag.Title = RHome.JobTitle + " " + RHome.AddEditTitle;
+    if (ViewBag.PageType == "Edit")
+    {
+        _type = "Edit";
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("AddEdit", "ItemsReceiptAdjustment", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmItemsReceiptAdjustment", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.PurchaseOrderMaster.PurchaseOrderMasterID)
+        @Html.HiddenFor(model => Model.Type, new { Value = _type })
+        <div class="row page-title">
+            <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@Title</h2>
+            
+            <div class="col-md-4 textright position-float-left">
+                <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveAdjustmentOrder()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 addrep position-float-right">
+                <div class="row">
+
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko urdu-input">
+                            @Html.TextBoxFor(model => Model.PurchaseOrderMaster.AdjustmentOrderNo, new { @id = "AdjustmentOrderNo", @maxlength = "50", @class = "input__field input__field--yoshiko alpha-only", autocomplete = "off", @readonly = true })
+
+
+                            <label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.IssuanceRecordNumber">@RHome.IssuanceRecordNumber</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko urdu-input">
+                            @Html.DropDownListFor(model => Model.PurchaseOrderMaster.ItemReceiptNo, new SelectList(ViewBag.ListItemReceiptNo, "Value", "Text"), "---Select---", new { @id = "ddlItemReceiptNo", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "return GetReceiptAutoFillData(this);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.IssuanceReceiptNo*"></span>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.PurchaseOrderMaster.MergeOrderID, new SelectList(ViewBag.ListRequestOrderNo, "Value", "Text"), "---Select---", new { @id = "ddlListRequestOrderNo", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "return GetPOOrderAutoFillData(this);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.OrderNum*"></span>
+                        </span>
+                    </div>
+                </div>   
+                          
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                           
+                            @Html.TextBoxFor(model => Model.PurchaseOrderMaster.CreatedDate, new { @maxlength = "10", data_required = "true", @id = "RequestDate", @class = "input__field input__field--yoshiko notChanged datepicker", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.PoItemReceiveDate*">@RHome.PoItemReceiveDate*</span>
+                </label>
+                          
+                        </span>
+                    </div>           
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.PurchaseOrderMaster.SupplierId, new SelectList(ViewBag.Supplier, "Value", "Text"), "---Select---", new { @id = "SupplierId", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ItemProvider*"></span>
+                        </span>
+
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.PurchaseOrderMaster.EmployeeID, new SelectList(ViewBag.ListEmployee, "Value", "Text"), "---Select---", new { @id = "EmployeeID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off"})
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.PoItemReceiveEmployee*"></span>
+                        </span>
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <div class="row">
+                            <div class="col-md-12 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.DropDownListFor(model => Model.PurchaseOrderMaster.ReceivedBy, new SelectList(ViewBag.ListDeprtmentEmployee, "Value", "Text"), "---Select---", new { @id = "ReceivedBy", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.IssuanceReceived*"></span>
+                                </span>
+                            </div>
+                            <div class="col-md-6 position-float-right">
+                                <span class="input input--yoshiko urdu-input">
+                                    @Html.TextBoxFor(model => Model.PurchaseOrderMaster.Fare, new { @maxlength = "10", @id = "Fare", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                    <label class="input__label input__label--yoshiko" for="Last Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POFare*">@RHome.POFare*</span>
+                                    </label>
+                                </span>
+                               
+                            </div>
+                            <div class="col-md-6 position-float-right">
+                                <span class="input input--yoshiko urdu-input">
+                                    @Html.TextBoxFor(model => Model.PurchaseOrderMaster.Labor, new { @maxlength = "10", @id = "Labor", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                    <label class="input__label input__label--yoshiko" for="Last Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POLabor*">@RHome.POLabor*</span>
+                                    </label>
+                                </span>
+
+                            </div>
+                        </div>
+                      </div>
+
+
+                    <div class="col-md-4 position-float-right">
+                        <div class="row">
+                            <div class="col-md-12 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @if (_type == "Edit")
+                                    {
+                                        @Html.DropDownListFor(model => Model.PurchaseOrderMaster.DepartmentId, new SelectList(ViewBag.Department, "Value", "Text", Model.PurchaseOrderMaster.DepartmentId != null ? Model.PurchaseOrderMaster.DepartmentId : null), "---Select---", new { @id = "Department", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                    }
+                                    else
+                                    {
+                                        @Html.DropDownListFor(model => Model.PurchaseOrderMaster.DepartmentId, new SelectList(ViewBag.Department, "Value", "Text", Model.PurchaseOrderMaster.DepartmentId != null ? Model.PurchaseOrderMaster.DepartmentId : null), "---Select---", new { @id = "Department", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                    }
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle*"></span>
+                                </span>
+                            </div>
+                            <div class="col-md-6 position-float-right">
+                                <span class="input input--yoshiko urdu-input">
+                                    @Html.TextBoxFor(model => Model.PurchaseOrderMaster.Commission, new { @maxlength = "10", @id = "Commission", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                    <label class="input__label input__label--yoshiko" for="Last Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POCommission*">@RHome.POCommission*</span>
+                                    </label>
+                                </span>
+                            </div>
+                            <div class="col-md-6 position-float-right">
+                                <span class="input input--yoshiko urdu-input">
+                                    @Html.TextBoxFor(model => Model.PurchaseOrderMaster.Miscellaneous, new { @maxlength = "10", @id = "Miscellaneous", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                    <label class="input__label input__label--yoshiko" for="Last Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POMiscellaneous*">@RHome.POMiscellaneous*</span>
+                                    </label>
+                                </span>
+                            </div>    
+                            </div>                                                 
+                            </div>
+
+                            <div class="col-md-4 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextAreaFor(model => Model.PurchaseOrderMaster.Explanation, new { @id = "Explanation", @class = "input__field input__field--yoshiko notChanged observationfield" })
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Explanation">@RHome.Explanation</span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    }
+
+    <div class="row page-title" style="margin-top: 20px;">
+        <div class="position-float-right col-md-6  col-lg-9 col-sm-12">
+            <h2 class="pageheading">@RHome.POItemTitle</h2>           
+        </div>
+        <div class="position-float-right col-md-6  col-lg-3 col-sm-12">           
+            <h2 class="pageheading">@RHome.POTotal</h2>
+            <div class="col-md-8 position-float-left">
+                <h2 id="lbl_TotalAmount" style="text-align: right;"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 tableprntdiv data-tables @RtlClass">
+            <div>
+                <div id="PurchaseDetailgrid"></div>
+            </div>
+            <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+        </div>
+
+
+    </div>
+</div>
+
+@* Update Quantity Modal *@
+<div id="UpdateQuantity" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row updatequantity">
+                    <div class="col-sm-12">
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right"><label>@RHome.POQuantityReceived</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="hidden" id="ItemId" />
+                                <input type="text" id="UpateQuanity" class="form-controll" />
+                                <input type="hidden" id="Update_type" />
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right "><label>@RHome.UnitPrice</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" id="UnitPrice" class="form-controll" />
+                                <input type="hidden" id="UnitID" />
+                                <input type="hidden" id="ItemType" />
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateOrder();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomItemAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="ConfirmAlertOrder" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/x-kendo-template" id="PurchaseDetailTemplate">
+
+    <tr class="pointer table" data-id="#:PurchaseOrderDetailId #">
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:Name#">#:Name#</td>
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:UnitMeasures#">#:UnitMeasures#</td>
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:RecievedQuantity#">#:RecievedQuantity#</td>
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:Rate#">#:Rate#</td>
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:TotalRate#">#:TotalRate#</td>
+        <td class="text-rightuser" style="display:@Display">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-rate="#:Rate#" data-type="Approve" data-UnitId="#:ItemId#" onclick="UpdateItem(this)"><img src="../../images/edit-icon.svg"></span>
+            @*<span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:PurchaseOrderDetailId #" onclick="UpdateItem(this)"><img src="../../Images/edit-icon.svg"></span>*@
+            @*<span class="messageicon newmsgicon bg-red" data-View="Disbale" title="@RHome.Delete" data-ItemId="#:PurchaseOrderDetailId #" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>*@
+        </td>
+        <input class="PurchaseDetailId" type="hidden" value="#:PurchaseOrderDetailId #" />
+
+    </tr>
+
+</script>
+
+<script>
+                var POQuantity = '@RHome.POQuantity';
+                var POItemName = '@RHome.POItemName';
+                var PORate = '@RHome.UnitPrice';
+                var Culture = '@Culture';
+                var OrderMsg = '@RHome.POOrderItemAddMsg';
+                var ConfirmPendingOrderMsg = '@RHome.ConfirmPendingOrderMsg';
+                var OrderDate = '@ViewBag.OrderDate';
+                var OrderId = '@ViewBag.MasterId';
+                var PageView = '@ViewBag.PageType';
+                var CultureType = '@Session["Lang"]';
+                var Action = '@RHome.Action';
+                var itemDeletemsg = '@RHome.ItemDeleteMsg'
+                var UnitMeasure = '@RHome.UnitMeasures'
+                var ServicesType = '@RHome.ServicesTypeTittle'
+                var TotalRate = '@RHome.TotalRate'
+                var NoRecordFound = '@RHome.NoRecordFound';
+                  var AssetName = '@RHome.AssetName';
+                  var PoItemReceiveQty = '@RHome.PoItemReceiveQty'
+
+
+
+
+</script>
+<script src="~/Scripts/ItemsReceiptAdjustment/ItemsReceiptAdjustmentAddEdit.js"></script>
+

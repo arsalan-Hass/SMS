@@ -1,0 +1,310 @@
+﻿@if (Session[REPPortal.Properties.Resources.AdminSessionUsers] == null)
+{
+    Response.Redirect("~/Login");
+}
+else
+{
+
+    List<Entity.GetMenuByPrivilages_Result> Privledges = (List<Entity.GetMenuByPrivilages_Result>)Session[REPPortal.Properties.Resources.AdminPrivilages];
+    Entity.User CurrentUser = (Entity.User)Session[REPPortal.Properties.Resources.AdminSessionUsers];
+    var routeValues = System.Web.HttpContext.Current.Request.RequestContext.RouteData.Values;
+
+    string route = (string)routeValues.Where(x => x.Key == "controller").Select(x => x.Value).FirstOrDefault() + "/" + (string)routeValues.Where(x => x.Key == "action").Select(x => x.Value).FirstOrDefault();
+    ViewBag.ActionSet = routeValues.Select(x => x.Value).FirstOrDefault();
+    ViewBag.CurrentRoute = route;
+
+    var EditCheck = Privledges.Where(x => x.TargetLink == route).Select(x => x.WritePermission).FirstOrDefault();
+    if (EditCheck == null && route != "Dashboard/Index" && route != "Promo/AddPromoCode" && route != "Promo/EditPromoCode" && route != "Promo/ArchivedPromoCode" && route != "Broker/Edit" && route != "Broker/Add" && route != "Broker/Duplicate" && route != "Settings/EditEmailTemplate" && route != "Enrollment/Detail" && route != "Base/Detail" && route != "Alert/List" && route != "Product/ViewProduct" && route != "Home/ResourceNotFound" && route != "Settings/EditEFLTemplate")
+    {
+        Response.Redirect("~/Dashboard");
+    }
+    else if (EditCheck == true)
+    {
+        ViewBag.WritePrivs = "Allow";
+        ViewBag.InnerWritePrivs = "Allow";
+    }
+    else if (EditCheck == false)
+    {
+        ViewBag.WritePrivs = "Deny";
+        ViewBag.InnerWritePrivs = "Deny";
+    }
+
+    //if there are no rights. editcheck will be null
+
+    <!DOCTYPE html>
+    <html>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <link rel="shortcut icon" type="image/x-icon" href="~/favicon.ico">
+        @*<link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">*@
+        <link href="~/Content/AdminPortalTheme/assets/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+        <link href="~/Content/AdminPortalTheme/assets/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="~/Content/AdminPortalTheme/assets/css/select2.min.css" rel="stylesheet" />
+
+        <link href="~/Content/AdminPortalTheme/assets/css/admin.css" rel="stylesheet" />
+        @*<link href="~/Content/AdminPortalTheme/assets/css/font-awesome-animation1.css" rel="stylesheet" />*@
+        <link href="~/Content/AdminPortalTheme/assets/css/hamburgers.css" rel="stylesheet" />
+        <link href="~/Content/AdminPortalTheme/assets/css/jquery.mmenu.css" rel="stylesheet" />
+        <link href="~/Content/AdminPortalTheme/assets/css/set2.css" rel="stylesheet" />
+
+        @* <link href="~/Content/urdu.css" rel="stylesheet" />*@
+        @{
+            if (Session["Lang"] != null)
+            {
+                if (Session["Lang"].ToString() == "ur-PK")
+                {
+                    <link href="~/Content/urdu.css" rel="stylesheet" />
+                }
+            }
+
+        }
+        <link href="~/ThirdPartyControls/kenduUI/kendo.common.min.css" rel="stylesheet" />
+        <link href="~/ThirdPartyControls/kenduUI/kendo.default.min.css" rel="stylesheet" />
+        <link href="~/ThirdPartyControls/kenduUI/kendo.default.mobile.min.css" rel="stylesheet" />
+
+        <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/bootstrap.daterangepicker/2/daterangepicker.css" />
+        @*<link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">*@
+        <link rel="stylesheet" href="~/Content/jquery-ui.css">
+
+        <script src="~/Content/AdminPortalTheme/assets/js/jquery.min.js"></script>
+
+
+        <script src="~/ThirdPartyControls/kenduUI/js/kendo.all.min.js"></script>
+
+        <link rel="stylesheet" href="//kendo.cdn.telerik.com/2018.1.221/styles/kendo.rtl.min.css" />
+        @RenderSection("css", required: false)
+
+        <style>
+            .input-validation-error {
+                border: solid 1px red !important;
+            }
+
+            .k-i-sort-asc-sm:before {
+                content: "\e128";
+            }
+
+            .k-i-sort-desc-sm:before {
+                content: "\e127";
+            }
+        </style>
+
+        <title>@ViewBag.Title</title>
+        <script>
+            var check_ = "";
+        </script>
+
+    </head>
+    <body>
+        <input type="hidden" id="hdnSeletedREPVal" value="" />
+        <input type="hidden" id="hdnSeletedREPName" value="" />
+        <input type="hidden" id="WritePrivledges" value="@ViewBag.WritePrivs" />
+        <input type="hidden" id="InnerWritePrivs" value="@ViewBag.InnerWritePrivs" />
+        <input type="hidden" id="CurrentRoute" value="@ViewBag.CurrentRoute" />
+        <input type="hidden" id="ActionSet" value="@ViewBag.ActionSet" />
+
+
+        <div class="container-fluid">
+
+            <div class="row topheader">
+                @Html.Partial("_Menu")
+                <div class="col-sm-3 logopading position-float-right"><img class="logo" src="~/Images/logo.png"></div>
+                <div class="col-sm-2  col-lg-2 zeropadding alertdiv position-float-left pull-right">
+                    @Html.Partial("_Alerts")
+                </div>
+
+                <div class="top-links col-sm-5 pull-right position-float-left">
+                    <ul>
+                        <li class="language-selector">
+                            @{
+                                var _selectedLanguage = Session["Lang"];
+                            }
+                            @Html.DropDownList("LangDD", new List<SelectListItem>
+                    {
+                                            new SelectListItem() {Text = "اردو", Value="ur-PK",Selected = _selectedLanguage.ToString() == "ur-PK" ?  true :  false },
+                                            new SelectListItem() {Text = "English", Value="en-US", Selected = _selectedLanguage.ToString() == "en-US" ?  true :  false },
+                    }, new { @class = "form-control", @onchange = "return Lang(this) " })
+                        </li>
+                        <li class="setting"><img src="~/Images/setting-icon.png" alt="Setting" /><a href="/User/EditProfile" title="@RHome.Setting" class="moreFull"></a></li>
+                        <li class="top-logout"><img src="~/Images/logout-icon.png" alt="Logout" /><a href="/Base/LogoutBase" title="@RHome.Logout" class="moreFull"></a></li>
+                        <li class="welcome">@RHome.Welcome<br /><strong>@CurrentUser.FirstName.ToString() @CurrentUser.LastName.ToString() </strong></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="row contentdiv">
+
+                <div class="container">
+
+                    <div class="row">
+
+                        <div id="divSearchResult">
+                            @RenderBody()
+
+                        </div>
+                        <div id="errorPopUp"></div>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="modal fade creditInfo_Modal txt model-content" id="AlterConfirm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <button type='button' class='close' data-dismiss='modal'>
+                            <span aria-hidden='true'>&times;</span>
+                            <span class='sr-only'>Close</span>
+                        </button>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="divAlertMessage"><span id="lblConfirmMessage"></span> </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="modalok" id="btnConfirmYes">@RHome.Yes</button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="exportbtn" id="btnConfirmNo" data-dismiss="modal">@RHome.No</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .loader {
+                position: fixed;
+                left: 0px;
+                top: 0px;
+                width: 100%;
+                height: 100%;
+                z-index: 999999;
+                background: url('../../../../Images/loader.gif') 50% 50% no-repeat rgb(249,249,249);
+                /*background: url('Images/482.gif') 50% 50% no-repeat transparent;*/
+                opacity: .5;
+            }
+        </style>
+
+        <div id="divLoader" class="loader" style="display:none"></div>
+        <div id="CustomAlert" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <button type="button" class="close" data-dismiss="modal">
+                            <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                        </button>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div id="divAlertMessage"> <label id="lbl_message" data-label-pop="true"></label></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="btn-margin">
+                                <button id="btnOk" type="button" onclick="return true;" data-dismiss="modal" class="modalok ">Ok</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="internetModal" class="internetModal" style="display:none">
+            <div class="modal-body">
+                <p>Internet unavailable! please check your internet connection.</p>
+            </div>
+        </div>
+
+
+
+        @*<script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>*@
+
+        <script src="~/Content/AdminPortalTheme/assets/js/jquery-ui.min.js"></script>
+        <script src="~/Content/AdminPortalTheme/assets/js/jquery.mask.js"></script>
+        <script type="text/javascript" src="//cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+        <script src="~/Content/AdminPortalTheme/assets/js/bootstrap.min.js"></script>
+        <script src="~/Content/AdminPortalTheme/assets/js/jquery.mmenu.js"></script>
+        <script type="text/javascript" src="//cdn.jsdelivr.net/bootstrap.daterangepicker/2/daterangepicker.js"></script>
+        <script src="~/Content/AdminPortalTheme/assets/js/select2.min.js"></script>
+        <script src="~/Content/AdminPortalTheme/assets/js/classie.js"></script>
+        <script src="~/Content/AdminPortalTheme/assets/js/admin.js"></script>
+
+
+        <script src="//cdn.kendostatic.com/2014.3.1029/js/jszip.min.js"></script>
+        <script src="~/Scripts/multiLanguajeDemo.js"></script>
+
+        @RenderSection("scripts", required: false)
+        <script src="~/Scripts/Validations.js"></script>
+        <script src="~/Scripts/filereader.js"></script>
+        <script src="~/Scripts/FileSaver.js"></script>
+        <script>
+
+            var selectedLanguage = "@Session["Lang"].ToString()";
+            var EmailFormatmsg = '@RHome.EmailFormatMsg'
+            var DocTitle = '@RHome.UnitTitle'
+            var DocDate = '@RHome.UploadedDate'
+            var createdby = '@RHome.UploadedBy'
+            var DocMsg = '@RHome.DocumentUploadMsg'
+            var DocConfirmMsg = '@RHome.DocConfirmMsg'
+            var Action = '@RHome.Action'
+            var Required = '@RHome.requied';
+            var EmailFormatMsg = '@RHome.EmailFormatMsg';
+            var DocMsg = '@RHome.DocMsg';
+
+        </script>
+        <script src="~/Scripts/General.js"></script>
+
+
+        <script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+
+
+
+        @*<script src="~/Scripts/bicubicInterpolation.js"></script>*@
+        <script type="text/javascript">
+
+            check_ = "@ViewBag.InnerWritePrivs";
+            var Menutitle = "@RHome.MenuTitle";
+
+            localStorage.setItem('Language', selectedLanguage)
+            console.log(Menutitle)
+
+            $(document).ready(function () {
+                $('#menu li').find("[aria-owns='" + $('#menu').find('.active').parent().parent().last().parent().attr('id') + "']").trigger('click');
+
+            });
+
+
+            function Lang(Value) {
+
+
+                var Url = "@Url.Action("ChangeLanguage", "Base")"
+                $.ajax({
+                    type: 'GET',
+                    url: Url,
+                    data: { lang: $('#LangDD').val() },
+                    success: function (data) {
+
+                        if (data)
+                            location.reload();
+                    }
+
+                })
+            }
+
+        </script>
+
+
+
+
+    </body>
+</html>
+                        }

@@ -1,0 +1,216 @@
+﻿@{
+
+    ViewBag.Title = RHome.EducationMaleStuList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-4  col-lg-4 col-sm-8">        <h2 class="pageheading"> @RHome.EducationMaleStuList</h2></div>
+    <div class="position-float-left col-md-6 col-lg-8 col-sm-7 textright">
+        <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="OpenMaleFemaleForm_onclick(this)" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span>
+        @*<span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="FindStudentInfoImportDoc(this);" data-priv="true" id="ItemImportFilter" title="@RHome.DataImport"><img src="~/Images/cloud-computing.svg"></span>
+        <span class="cloudicon1 webprductsicon webprductsiconenroll newiconpromo" onclick="btnStdInfosDocExport_onclick();" data-priv="true" id="ActionButtonExport" title="@RHome.DataExport"><img src="/Images/cloud-computing1.png"></span>*@
+     </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListStudentInfo"></div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertStudentInfoDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomStudentInfoAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ItemImport" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-header custommodalheader">
+            StudentInfo Import Document
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            @using (Ajax.BeginForm("SaveStudentInfoImportDocument", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmStudentInfoDocImport", enctype = "multipart/form-data", autocomplete = "off" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 addrep position-float-right">
+                            <div class="col-md-12">
+                                <div class="col-md-12 downloadtext">
+                                    <span class="downloadicon" id="TemplateDownloadButton" onclick="btn_SampleDownload()" title="Template sample download" data-dl="false"><img style="width:30px ; margin-right:15px " src="/Images/download-icon.png"> Download sample template</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 upload position-float-right">
+                                    <label class="col-md-3 control-label  m_top">
+                                        Select file
+                                    </label>
+                                    <input type="file" id="Path" name="PathStudentInfo" class="notChanged" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="ImportConfirm" type="button" onclick="SaveStudentInfoDoc();" class="exportbtn" disabled="disabled">Yes,Import</button>
+                                </div>
+
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="btnCancel" type="button" onclick="ResetImportModal();" data-dismiss="modal" class="modalok">Go Back</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="StudentInfoExport" class="modal fade" role="dialog">
+    <div class="modal-dialog customermodalmain">
+        <div class="modal-header custommodalheader">
+            Export StudentInfo Documents
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="ExAll" class=""><input type="radio" id="exportall" name="radio-group" class="clsRadio"><label for="exportall">Export All StudentInfo</label></div>
+                        <div class="position-float-right" style="margin-right: 15px;margin-top: -29px;width: 260px;">
+                            <span class="col-md-8" style="width: 207px;">
+                                @{
+                                    var selectList2 = new SelectList(
+                                        new List<SelectListItem>
+                                        {
+                                             new SelectListItem {Text = @RHome.StudyingUniversity, Value = "StudyingUniversity"},
+                                             new SelectListItem {Text = @RHome.LeftUniversity, Value = "LeftUniversity"},
+                                             new SelectListItem {Text = @RHome.RunAwayUniversity, Value = "RunAwayUniversity"},
+                                             new SelectListItem {Text = @RHome.LeaveIllness, Value = "LeaveIllness"},
+
+                                        }, "Value", "Text");
+                                }
+                                <input type="hidden" />
+                                @Html.DropDownList("ReceiverPerson", new SelectList(selectList2, "Value", "Text"), "---Select---", new { @id = "_ReceiverPerson", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired" })                              
+                            </span>
+                            <label for="exportall">@RHome.CurrentStatus</label>
+                        </div>
+                        @*<div id="ExOnly" class="mar-top10" style="display: none;"><input type="radio" id="exportonly" name="radio-group" class="clsRadio"><label for="exportonly">Only Selected StudentInfo</label></div>*@
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnYes" type="button" data-dismiss="modal" class="exportbtn" onclick="btnStudentInfoDocExport_Callback();">Yes, Export</button></div>
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok">Go Back</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Unit List Template PopUp *@
+
+<script type="text/x-kendo-template" id="StudentInfoListTemplate">
+
+    <tr class="pointer table" data-id="#:EducationStdID#">
+        <td align="center" valign="middle" data-ItemId="#:EducationStdID#" onclick="StudentInfoClickEvent(this)" title="#:EducationStdCode#">#:EducationStdCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:EducationStdID#" onclick="StudentInfoClickEvent(this)" title="#:StdCode#">#:StdCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:EducationStdID#" onclick="StudentInfoClickEvent(this)" title="#:Name#">#:Name#</td>
+        <td align="center" valign="middle" data-ItemId="#:EducationStdID#" onclick="StudentInfoClickEvent(this)" title="#:FatherName#">#:FatherName#</td>
+        <td align="center" style="direction:initial" valign="middle"  data-ItemId="#:EducationStdID#" onclick="StudentInfoClickEvent(this)" title="#:StdCurrentStatus#">#:StdCurrentStatus#</td>
+        <td align="center" valign="middle" data-ItemId="#:EducationStdID#" onclick="StudentInfoClickEvent(this)" title="#:StdLevelWiseCurrentClass#">#:StdLevelWiseCurrentClass#</td>
+        <td align="center" valign="middle" data-ItemId="#:EducationStdID#" onclick="StudentInfoClickEvent(this)" title="#:Class#">#:Class#</td>
+
+        <td class="text-rightuser" style="padding-left:3em">
+            <span class="messageicon iconcsschange newmsgicon" title="@RHome.Edit"  data-ItemId="#:EducationStdID#" onclick="StudentInfoClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon iconcsschange newmsgicon bg-red" title="@RHome.Delete"  data-ItemId="#:EducationStdID#" onclick="ConfirmDeleteEducationStudentInfo(this)"><img src="../../Images/close.svg"></span>
+        </td>
+        <input class="StudentInfoId" type="hidden" value="#:EducationStdID#" />
+    </tr>
+</script>
+<script>
+
+    var SystemCode = "@RHome.SystemCode";
+    var JamiaCode = "@RHome.JamiaCode";
+    var StuName = "@RHome.StuName";
+    var Name = "@RHome.Name";
+    var Father2 = "@RHome.FatherName";
+    var Email = "@RHome.Email";
+    var CurrentStatus = "@RHome.CurrentStatus";
+    var itemCreateddate = "@RHome.DOB";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemDeleteMsg"
+    var updateMsg = "@RHome.Empupdate"
+    var StudentInfoDeleteMsg = "@RHome.EmpDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var UserUpdate = "@RHome.UserUpdate";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var GenderMsg = '@RHome.GenderMsg'
+    var Rank = '@RHome.Rank'
+    var Class = '@RHome.Class'
+</script>
+<script src="~/Scripts/EducationInfo/EducationStudentListMale.js"></script>

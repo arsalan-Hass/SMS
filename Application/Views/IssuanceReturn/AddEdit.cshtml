@@ -1,0 +1,350 @@
+﻿@model BusinessObject.Module.Settings.IssuanceItem
+@{
+    ViewBag.Title = RHome.IssuanceReturnAddTitle;//ViewBag.Heading;
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    var Display = "";
+    var Query = Request.QueryString["ViewMode"];
+    var Title = "";
+
+    if (Query == "1")
+    {
+        Display = "none";
+        Title = RHome.ItemDetail;
+    }
+    else
+    {
+        Title = RHome.IssuanceReturnAddTitle;
+    }
+    //ViewBag.Title = RHome.JobTitle + " " + RHome.AddEditTitle;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+        RtlClass = "k-rtl";
+    }
+
+}
+<div class="row">
+    @using (Ajax.BeginForm("AddEdit", "IssuanceReturn", new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmSaveIssuanceReturn", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.ItemIssuanceID)
+        @Html.HiddenFor(model => Model.RequestNumber, new { @id = "RequestNo" })
+        <div class="row page-title">
+            <h2 class="col-md-6 pageheading position-float-right" id="lbl_Heading"> @Title </h2>
+            <h2 class="col-md-3 pageheading position-float-right" id="lbl_Heading"></h2>
+            <div class="col-md-2 textright position-float-left">
+                <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveIssuanceReceipt()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 addrep position-float-right">
+                <div class="row">
+
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko urdu-input">
+                            @Html.TextBoxFor(model => Model.ItemIssuanceCode, new { @id = "AdjustmentOrderNo", @maxlength = "50", @class = "input__field input__field--yoshiko alpha-only", autocomplete = "off", @readonly = true })
+
+
+                            <label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.IssuanceRecordNumber">@RHome.IssuanceRecordNumber</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko urdu-input">
+                            @Html.DropDownListFor(model => Model.IssuanceReceiptNo, new SelectList(ViewBag.ListIssuanceReceiptNo, "Value", "Text"), "---Select---", new { @id = "ddlIssuanceReceiptNo", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "return GetReceiptAutoFillData(this);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.IssuanceReceiptNo*"></span>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.RequestNumber, new SelectList(ViewBag.ListIssuanceReturn, "Value", "Text"), "---Select---", new { @id = "ddlListRequestOrderNo", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "return GetIssuanceAutoFillData(this);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.IssuanceCountNo*"></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+
+                            @Html.TextBoxFor(model => Model.CreatedDate, new { @maxlength = "10", data_required = "true", @id = "RequestDate", @class = "input__field input__field--yoshiko notChanged datepicker", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.IssuanceReturnDate*">@RHome.IssuanceReturnDate*</span>
+                            </label>
+
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.DepartmentID, new SelectList(ViewBag.ListDepartment, "Value", "Text"), "---Select---", new { @id = "Department", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle*"></span>
+                        </span>
+
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.IssuedTo, new SelectList(ViewBag.ListEmployee, "Value", "Text"), "---Select---", new { @id = "EmployeeID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.IssuanceReceived*"></span>
+                        </span>
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.ApprovedBy, new SelectList(ViewBag.ListDeprtmentEmployee, "Value", "Text"), "---Select---", new { @id = "ReceivedBy", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ItemProvider*"></span>
+                        </span>
+
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.IssuanceProcess, new SelectList(ViewBag.ListCurrency, "Value", "Text"), "---Select---", new { @id = "IssuanceProcess", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ItemIssuanceProcess*"></span>
+                        </span>
+                    </div> 
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextAreaFor(model => Model.Explanation, new { @id = "Explanation", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Explanation">@RHome.Explanation</span>
+                            </label>
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+    }
+    <div style="display:@Display">
+        <div class="row page-title" style="margin-top: 20px;">
+            <div class="position-float-right col-md-6  col-lg-6 col-sm-12">
+                <h2 class="pageheading">@RHome.POItemTitle</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 tableprntdiv data-tables @RtlClass">
+                <div>
+                    <div id="IssuanceItemgrid"></div>
+                </div>
+                <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="UpdateQuantity" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row updatequantity">
+                    <div class="col-sm-12">
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right"><label>@RHome.IssuanceReturnQuantity</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="hidden" id="ItemID" />
+                                <input type="hidden" id="UpdateQty" />
+                                <input type="text" id="UpateQuanity" class="form-controll" />
+                                <input type="hidden" id="Update_type" />
+                            </div>
+                        </div>
+                        <div class="row ">
+                            @* <div class="col-md-4 position-float-right "><label>@RHome.UnitPrice</label></div>*@
+                            <div class="col-md-8 position-float-right">
+                                @*<input type="text" id="UnitPrice" class="form-controll" />*@
+                                @*<input type="hidden" id="UnitID" />*@
+                                @*<input type="hidden" id="ItemType" />*@
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateOrder();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ItemConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomItemAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToLists();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="CustomAlertIssuanceDelete" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="IssuanceReturnTemplate">
+
+    <tr class="pointer table" data-save="true" data-id="#:ItemID#">
+
+        <td align="center" valign="middle" data-itemid="#:ItemID#" title="#:ItemName#">#:ItemName#</td>
+        <td align="center" valign="middle" data-itemid="#:ItemID#" title="#:UnitMeasures#">#:UnitMeasures#</td>
+        <td align="center" valign="middle" data-itemid="#:ItemID#" title="#:IssuanceQuantity#">#:IssuanceQuantity#</td>
+        <td align="center" valign="middle" data-itemid="#:ItemID#" title="#:ReturnQuantity#">#:ReturnQuantity#</td>
+        <td align="center" valign="middle" data-itemid="#:ItemID#" title="#:IssuanceDiscountRate#">#:IssuanceDiscountRate#</td>
+        <td align="center" valign="middle" data-itemid="#:ItemID#" title="#:TotalAmount#">#:TotalAmount#</td>
+        <td class="text-rightuser" style="display:@Display">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-rate="#:IssuanceDiscountRate#" data-type="Approve" data-itemid="#:ItemID#" onclick="UpdateItem(this)"><img src="../../images/edit-icon.svg"></span>
+            @*<span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemID="#:PurchaseOrderDetailId #" onclick="UpdateItem(this)"><img src="../../Images/edit-icon.svg"></span>*@
+            <span class="messageicon newmsgicon bg-red" data-View="Disbale" title="@RHome.Delete" data-itemid="#:ItemID#" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+        </td>
+        <input class="PurchaseDetailId" type="hidden" value="#:ItemIssuanceID #" />
+        @*<input class="SupplierTypes" type="hidden" value="#:SupplierTypes #" />*@
+        @*data-SupplierTypes="#:SupplierTypes#"*@
+    </tr>
+
+</script>
+
+<script>
+    var Employee = '@Html.Raw(Json.Encode(ViewBag.ListEmployee))';
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    console.log(UnsaveChangesMsg);
+    var Itemtype = "@RHome.ItemTypeLable";
+    var ItemSubtype = "@RHome.ItemSubTypeLable";
+    var ItemName = "@RHome.ItemName";
+    var Qunatity = "@RHome.POQuantity";
+    var Unit = "@RHome.UnitLable";
+    var Division = "@RHome.BranchTitle";
+    var Depart = "@RHome.DeptTitle";
+    var job = "@RHome.JobTitle";
+    var Msg1 = "@RHome.IssuanceItemQuantityMsg1";
+    var Msg2 = "@RHome.IssuanceItemQuantityMsg2";
+    var IssuanceIReceiptAddTitle = "@RHome.IssuanceIReceiptAddTitle";
+    var Quanity = "@RHome.Quanity";
+    var Issueby = "@RHome.Issueby";
+    var IssuedItemMsg = '@RHome.IssueItemMsg'
+    var TotalAmount = '@RHome.TotalAmount'
+    var Approval = '@RHome.Approval'
+    var ItemStockMsg = '@RHome.ItemStockMsg'
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var Culture = '@Culture';
+    var OrderDate = '@ViewBag.OrderDate';
+    var POItemName = '@RHome.POItemName';
+    var UnitMeasure = '@RHome.UnitMeasures'
+    var POQuantity = '@RHome.POQuantity';
+    var IssuanceRate = '@RHome.IssuanceRate';
+    var TotalRate = '@RHome.TotalRate'
+    var ItemReceivedQuantity = '@RHome.ItemReceivedQuantity';
+    var ItemProvidedQuantity = '@RHome.ItemProvidedQuantity';
+    var itemDeletemsg = '@RHome.ItemDeleteMsg'
+    var IssuanceReturnItemAddMsg = '@RHome.IssuanceReturnItemAddMsg'
+    var IssuanceReturnQuantity = '@RHome.IssuanceReturnQuantity'
+    var Currency = '@RHome.Currency'
+    var Borrowed = '@RHome.Borrowed'
+
+</script>
+<script src="~/Scripts/IssuanceReturn/IssuanceReturnAddEdit.js"></script>
+

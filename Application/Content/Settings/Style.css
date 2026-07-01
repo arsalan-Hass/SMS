@@ -1,0 +1,25 @@
+﻿
+    .demo-section {
+        min-height: 250px;
+    }
+
+    .k-tabstrip > .k-content {
+        padding: 20px;
+    }
+ .k-grid tr td, .k-pivot-layout .k-grid tr td {
+    border-width:0px;
+}
+ .k-grid-header th.k-header
+ {
+     border-width:0px;
+ }
+ .k-grid-header .k-header{
+     color:#444;
+ }
+ .tablerow-style{
+     width:70px;text-align:center;
+ }
+ .tbody{
+     text-align:center;
+ }
+ 

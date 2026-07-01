@@ -1,0 +1,1457 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B5490EEF-3C33-424C-9386-69764BDCF295}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Entity</RootNamespace>
+    <AssemblyName>Entity</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AboutInfoDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Account.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountCashDeposit.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountCashDepositDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountCashTransfer.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountCashWithDrawal.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountCashWithDrawalDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountGroupMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountHeirsInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountPOS.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountSubGroupMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountTransaction.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountTransactionLog.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountTypeMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountVerifier.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccTransactionType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityLog.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AdmissionInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AllowanceRecordInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AllowanceType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AmountRecordsInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Asset.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AssetsInfoMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AssetsRecordsInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceMasterRecord.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AudioAndVideoRecord.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AudioAndVideoRecordItemDeatil.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Bank.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BankSpecimenSignature.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Branch.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashCurrentVault.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashDepositAccountDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashDepositAccountMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashInterAccountTransferDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashInterAccountTransferMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashPaymentAccountDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashPaymentAccountMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashTill.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashTillAccount.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CashVault.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChartOfAccountMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChequeBookIssue.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="City.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Class.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Class1.cs" />
+    <Compile Include="ClassQuarter.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClassSection.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClassSubject.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClassTerm.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClassTermDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClassTimeTable.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CommodityRecordsInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CommodityTypeMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CraftsmanInfoDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CraftsmanInfoItemDeatil.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CraftsmanInfoMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Currency.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CurrencyNote.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CurrencyNoteTransation.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CurrencyRateTypeMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DeductionRecordInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DeductionType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Department.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Department1.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Division.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Document.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EducationStuentInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EducationStuentInfoLog.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Employee.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeJob.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeMasterRecord.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeWorkOnDailyBasi.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeWorkOnDailyBasisDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeWorkOnDailyBasisMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EntityPointer.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EntityPointer.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EntityPointer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EntityPointer.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EntityPointer.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="EntityPointer1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ErrorLog.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Exam.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExpenseHeadsType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExportAlerts_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExportItems_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FeeCollection.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FeeDiscountMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FeeMasterCollection.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FeeType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Financial.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Form.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GeneralLedgerAccount.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GeneralLedgerAccountTransfer.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GeneralLedgerTransation.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllAllRequirementItemDetailOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllApproveDetailOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllApprovedForFinanceDetailOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllApprovedForFinanceOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllApproveOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllAsset_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllCashDepostDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllChartOFAccount_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllDepartments_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllDivision_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllDocuments_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllEmployees_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllExpenseHeadType_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllGenerateDetailOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllGenerateMasterOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllIssaunceAgainstRequestNo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllIssuanceDetailAgainstPayment_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllIssuanceItem_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllIssuanceMasterDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllIssuancePaymentMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllIssuanceRequestNum_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllIssuanceReturnByItem_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllItemIssuanceMasterDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllItemIssuanceMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllItemRequirementDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllItemRequirementMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllItemSubType_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllItems_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllItemType_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllJobTitle_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllLoanPaymentTransaction_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllMergedPaymentPrintList_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllMilkSaleConsumption_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllOrdersDetailsByPaymentTypes_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPaymentDetailOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPaymentOrderByInvNum_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPaymentOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPendingOrderDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPendingOrders_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllProjects_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPurchaseDetailAdjustmentOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPurchaseDetailOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPurchaseMasterOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPurchaseOrderMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllReceivedAndPaymentDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllReceivedAndPaymentOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllReceivedDetailOrderByInvNumber_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllReceivedDetailOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllReceivedOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllRequestExpensePaymentDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllRequirementItemDetailOrder_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllRequirementItemOrderMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllSections_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllServicesType_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllStdDocuments_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllUnits_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllUsers_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetApiSettings_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetApprovedFinanacePrintDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetApprovedPrintDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetComprehensiveReportForExpenses_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetExpenseOrderDetailPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetFilterDataActivity_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetGeneralSetting_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetGeneratePrintDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetHistoricReceiptsReport_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetIssuanceItemPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetIssuanceLoanStatusPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetIssuanceLoanStatusSummaryPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetIssuanceProcess_ReceivedAmount_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetIssuanceReceivedItem_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetItemAndDepartmentAgainstIssuance_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetLastItemRQOrderNumDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetLastPOOrderNumDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetLastPymentExpense_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetMenuByPrivilages_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetMilkSaleConsumptionMonthlyReport_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetOrderDatailForPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetOrderRequirementForPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPaymentPrintDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPendingApprovalPrintDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPendingPaymentPrintDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetRefrenceByEmployee_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetRepairOutsidePrintOrderDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetStockStatusItemReport_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetStockStatusSummaryReport_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTopIssuance_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTopPendingOrders_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTopReceipt_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTopThreeIssuanceOrderDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTopThreePOAndIssuanceDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTotalAmountOfItems_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTotalItems_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Get_LookupValueId_Text_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Get_SavedSearchByEntityAndUser_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuestInfoDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuestInfoItemDeatil.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuestInfoMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IndividualAccountMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InOutRecordMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InstitutionDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InstitutionExamGetMarkSubject.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InstitutionExamLevelSubject.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InstitutionFeeStructure.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InstitutionLevelWiseDateSheet.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InvoicePayment.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IssuanceReport_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IssuanceReturn.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Item.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ItemIssuance.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ItemIssuanceMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ItemSubType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ItemType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="JobTitle.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LandDocumentRecord.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LandDocumentRecordItemDeatil.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LoanRecordTypeMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LookupType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LookupTypeCheck_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Menu.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MenuDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MilkSaleConsumption.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Module.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MonthlySalaryTransferDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MonthlySalaryTransferMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Notification.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="notmappedAttribute.cs" />
+    <Compile Include="OfficeDocumentRecord.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OfficeDocumentRecordItemDeatil.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OrderDetailReport_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OrderSummaryReport_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PastSearch.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentLoan.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentLoanTransaction.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PercentageType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="POSCardActivation.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="POSCardIssuance.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="POSIssuance.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="POSPayment.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="POSPaymentDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Privilege.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Project.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropertyRecordsInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PropertyTypeMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Province.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PurchaseOrderDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PurchaseOrderMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrationInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReportAccountStatement_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReportEmployeer_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReportSupplier_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RequestExpensePaymentDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RequestExpensePaymentMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RequestTeacherExam.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RequirementItemOrderDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RequirementItemOrderMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Role.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SalaryMasterRecord.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SalesRecordInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Section.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ServicesRecordsInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ServicesType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ServicesTypeMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ShopName.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMSDocument.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAboutInfoDetailDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAccountGroup_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAccountSubGroup_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLAccountTransactionLogs_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAccountType_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAccount_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAdmissionInfoSearch_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAdmissionInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAllowanceRecordDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAllowanceTypeDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAmountRecordDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAssetsInfoMasterDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAssetsRecordsInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAttendanceMasterRecordInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllAudioAndVideoRecordItemDeatil_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLAudioAndVideoRecord_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashDepositAccountDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashDeposit_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashInterAccountTransferDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashPaymentAccountDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashTill_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashTransfer_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashVault_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashWithDrawalDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCashWithDrawal_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCheckInAttendanceRecordInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCheckInstitutionExamLevelSubjectWiseBook_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCheckInstitutionExamLevelSubject_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLChequeBookIssue_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCommodityRecordsInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCommodityTypeMasterDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCraftsmanInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCraftsmanInfoMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllCurrencyRateTypeDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllDeductionRecordDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllEducationStudentInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllEmployeeMasterRecordDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllEmployeeWorkOnDailyBasisDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllEmployeeWorkOnDailyBasis_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllFeeCollect_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllFeeDiscountMasterDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllFeeMasterCollectionDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllFinancial_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllGeneralLedgerAccount_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllGLAccTransfer_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllGuestInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllGuestInfoMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllIndividualAccount_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllInOutRecordMasteDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllInstitutionDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllInstitutionExamGetMarkSubjectDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllInstitutionExamGetMarkSubject_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllInstitutionExamLevelSubject_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllInstitutionFeeStructure_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllInstitutionLevelWiseDateSheet_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllLandDocumentRecordItemDeatil_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLLandDocumentRecord_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllLoanRecordTypeDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllMonthlySalaryTransferDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllMonthlySalaryTransferMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllOfficeDocumentRecordItemDeatil_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLOfficeDocumentRecord_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllPercentageTypeDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLPOSCardIssuance_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllPOSPaymentDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLPOSPayment_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLPOS_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllPropertyRecordsInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllPropertyTypeMasterDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllRegistrationInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllSalaryMasterRecordDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllSalesRecordInfoDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllServicesRecordsInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllServicesTypeMasterDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetALLSpecimenSignatureList_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllSStudentVacationInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStaffLeaveRecordDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStaff_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentClassMasterDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentContactMessage_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentDailyAttendanceDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentDailyAttendanceMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentDisciplineInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentFundDeposit_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentLeaves_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentObtainedMarksMonthlyWiseDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudentObtainedMarksMonthlyWiseMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllStudent_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllSubStoreDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllTitleInfoMaster_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllTrusteeShipInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllWorkerLeavesInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllWorkers_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetAllWorkerTeacherDataInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetDeductionTypeDetails_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetMonthlySalaryTransferDetailPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_GetPOSPaymentOrderDetailPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportAccountStatementwithOpeningBalance_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportAccountStatement_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportAccountTransation_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportAttendanceSheetPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportEmployeeWorkOnDailyBasisInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportExamMonthlyAnuallyTestInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportFeeDefaultersStatement_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportFeeStatement_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportFeeSummaryStatement_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportIndividualEmployeeAttendance_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportPOSPaymentTransation_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportRollNoSlipPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportStudentDailyAttendanceInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportStudentDisciplineInfoDetail_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportStudentFundDeposit_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportStudentInfo_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_ReportStudentPerformance_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SMS_StudentLeavesInfoPrint_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SplitString_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_helpdiagrams_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafBookReadDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafCourseExpertiseDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafEducationalDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Staff.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StaffAttendance.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StaffClassAttendance.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StaffLeaveApplication.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StaffLeaveApproval.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StaffLeaveConfirmation.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StaffLeaveRecordDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StaffResignApplication.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StaffType.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafHealthSafety.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafInterestDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafIntroducer.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafIntroducerComittment.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafLanguageExpertDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafReligionInstDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StafTeachingExpertiseDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdAdmissionTest.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdAttendance.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdAuthorizeContactDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdComittment.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdEducationalDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdFamilyDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdFamilyFamDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdFamilyScholarDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdForeignTravelDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdGateEntryExit.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdGuarrentyComittment.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdHealthSafety.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdInterestDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdIntroducer.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdIntroducerComittment.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdNotebookCheck.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdParentComittment.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdParentDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdReligionInstDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdResponsibleAdmission.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdResultSheetFull.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdResultSheetSingle.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StdRoomAllotment.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockLedger.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Student.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentClassDetailCollection.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentClassMasterCollection.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentContactMessage.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentDailyAttendanceDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentDailyAttendanceMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentDisciplineInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentFundDeposit.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentFundDepositItemDeatil.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentLeaf.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentLeavesInfoDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentLeavesItemDeatil.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentObtainedMarksExamMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentObtainedMarksExamMDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentObtainedMarksMonthlyWiseDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentObtainedMarksMonthlyWiseMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StudentVacationInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SubStore.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Supplier.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TitleInfoMaster.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TrusteeShipInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Unit.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="User.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="User_Role_Privileges_Result.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkerLeavesInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkerLeavesInfoDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkerLeavesItemDeatil.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkersEducationalDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkersExperienceDetail.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkersInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkersIntroducerInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkersVerificationFinalApproval.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkerTeacherDataInfo.cs">
+      <DependentUpon>EntityPointer.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="EntityPointer.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>EntityPointer.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="ClassDiagram1.cd" />
+    <None Include="EntityPointer.edmx.diagram">
+      <DependentUpon>EntityPointer.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="EntityPointer.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>EntityPointer.edmx</DependentUpon>
+      <LastGenOutput>EntityPointer.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="EntityPointer.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>EntityPointer.edmx</DependentUpon>
+      <LastGenOutput>EntityPointer1.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

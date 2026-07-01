@@ -1,0 +1,99 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilter
+@{
+    ViewBag.Title = ViewBag.ReportTitle;
+}
+
+
+
+@using (Html.BeginForm("ExportOrders", "Reports", FormMethod.Post,
+                                                              new
+                                                              {
+                                                                  enctype = "multipart/form-data",
+                                                                  id = "frmOrderFilter"
+                                                              }))
+{
+    @Html.HiddenFor(model => Model.FilterFor)
+    @Html.HiddenFor(model => Model.OrderStatus)
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@ViewBag.ReportTitle</h2>
+        <div class="col-md-4 textright position-float-left">
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="SearchOrder();" id="ItemFilter" title="Export"><img src="~/Images/cloud-computing.svg"></span>
+            @*<a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="ConfirmUpdateOrderStatus(this);" title="@RHome.Donebtn" disabled="disabled"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>*@
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateStart, new { @id = "DateStart", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StartDate">@RHome.StartDate</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateEnd, new { @id = "DateEnd", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                @*<div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.OrderStatus, new SelectList(ViewBag.OrderStatus, "Value", "Text"), new { @id = "OrderStatus", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.OrderStatus"></span>
+                    </span>
+
+                </div>*@
+                @*<div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.OrderStatus, new { @id = "OrderStatus", @class = "input__field input__field--yoshiko notChanged datepicker", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.OrderStatus">@RHome.OrderStatus</span>
+                        </label>
+                    </span>
+                </div>*@
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Department, new SelectList(ViewBag.ListDepartment, "Value", "Text"), "All", new { @id = "Department", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off", @onchange = "GetEmployee(this)" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle"></span>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.OrderBy, new SelectList(ViewBag.EmployeeList, "Value", "Text"), "All", new { @id = "OrderBy", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ReportRequest"></span>
+                    </span>
+
+                </div>
+            </div>
+            <div class="row">
+                
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.ApprovedBy, new SelectList(ViewBag.UsersList , "Value", "Text"), "All", new { @id = "ApprovedBy", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ReportApproved"></span>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.ReportType, new SelectList(ViewBag.ReportType, "Value", "Text"), new { @id = "ReportType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Reporttype"></span>
+                    </span>
+
+                </div>
+            </div>
+            <div class="row">
+               
+            </div>
+
+        </div>
+    </div>
+
+}
+<script src="~/Scripts/Reports/OrderReport.js"></script>

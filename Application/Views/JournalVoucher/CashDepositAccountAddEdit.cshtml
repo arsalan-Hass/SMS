@@ -1,0 +1,260 @@
+﻿@model BusinessObject.Module.JournalVoucher.CashDepositAccount
+@{
+    var DivShow = "";
+    var Culture = "";
+    var Display = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.JournalVoucher;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+        RtlClass = "k-rtl";
+    }
+}
+<div class="row">
+    @using (Ajax.BeginForm("CashDepositAccountAddEdit", "JournalVoucher", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveCashDepositAccount", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.CashDepositAccountMaster.CashDepositAccountID)
+        <div class="row page-title">
+            <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+            <div class="col-md-4 col-sm-6 textright position-float-left">
+                <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveCashDepositAmount()" data-priv="true" id="CashDepositDetailsSave" title="@RHome.Save"><img src="~/Images/plus-symbol.svg"></span>
+                <a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="CompleteSaveCashDepositAmount(this);" title="@RHome.Donebtn" disabled="disabled" data-View="Disbale"> <span class="addicon webprductsicon tickicon webprductsiconenroll"><img src="~/Images/tick-symbol.svg"></span></a>
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+            </div>
+        </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashDepositAccountMaster.CashDepositAccountCode, new { data_required = "false", @id = "CashDepositAccountCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashDepositAccountMaster.CashDepositAccountDateTime, new { @maxlength = "20", data_required = "true", @id = "CashDepositAccountDateTime", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date*">@RHome.Date*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{var selectList_type = new SelectList(new List<SelectListItem>
+                                {new SelectListItem { Text = RHome.GeneralLedgerAccount, Value = "GLAccount" }, new SelectListItem { Text = RHome.CUAccount, Value = "CUAccount" }, }, "Value", "Text");}
+                                @Html.DropDownListFor(model => Model.CashDepositAccountMaster.CashDepositAccountType, selectList_type, "--Select--", new { data_required = "true", @id = "CashDepositType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Type*"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div id="div_NIC1" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashDepositAccountDetail.CashDepositAccountNo, new { data_required = "true", @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 10, onkeyup = "FetchAccountNumber(this.value);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber*">@RHome.AcctNumber*</span>
+                                </label>
+                            </span>
+                        </div>
+
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashDepositAccountDetail.CashDepositAccountTitle, new { data_required = "true", @id = "AccountTitle", @class = "input__field input__field--yoshiko notChanged FCapital", @maxlength = 15, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.CashDepositAccountDetail.CashDepositProjectCode, new SelectList(ViewBag.ListProject, "Value", "Text"), "---Select---", new { @id = "CashDepositProjectCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ProCode*"></span>
+                            </span>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4  position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashDepositAccountDetail.CashDepositAmount, new { data_required = "true", @id = "Amount", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount*">@RHome.Amount*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.CashDepositAccountMaster.CurrencyID, new SelectList(Model.Currency, "CurrencyID", "CurrencyCode", 166), "--Select--", new { @id = "CurrencyID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom pointernone", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Currency"></span>
+                            </span>
+                        </div>
+
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.AccountBalance, new { @id = "AccountBalance", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AccountBalance">@RHome.AccountBalance</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextAreaFor(model => Model.CashDepositAccountMaster.CashDepositAccountNarration, new { @id = "Narration", @class = "input__field input__field--yoshiko notChanged FCapital", @maxlength = 30 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Narration">@RHome.Narration</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                                    }
+    <div class="row page-title" style="margin-top: 20px;">
+        <div class="position-float-right col-md-3  col-lg-10 col-sm-10">
+            <h2 class="pageheading">@RHome.Detail</h2>
+        </div>
+        <div class="position-float-right col-md-3  col-lg-2 col-sm-10">
+            <h2 class="pageheading">@RHome.POTotal</h2>
+            <div class="col-md-8 position-float-left">
+                <h2 id="lbl_TotalAmount" style="text-align: right;" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 tableprntdiv data-tables @RtlClass">
+            <div>
+                <div id="CashDepositAccountDetailgrid"></div>
+            </div>
+            <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+        </div>
+
+    </div>
+</div>
+
+<div id="CustomAlertCashDepositDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomCashDepositAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="CashDepositAccountDetailTemplate">
+
+    <tr class="pointer table" data-id="#:CashDepositAccountDetailID #">
+        <td align="center" valign="middle" data-ItemId="#:CashDepositAccountDetailID #" title="#:CashDepositProjectCode#">#:CashDepositProjectCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:CashDepositAccountDetailID #" title="#:CashDepositProjectTitle#">#:CashDepositProjectTitle#</td>
+        <td align="center" valign="middle" data-ItemId="#:CashDepositAccountDetailID #" title="#:CashDepositAccountNo#">#:CashDepositAccountNo#</td>
+        <td align="center" style="width: 400px;" valign="middle" data-ItemId="#:CashDepositAccountDetailID #" title="#:CashDepositAccountTitle#">#:CashDepositAccountTitle#</td>
+        <td align="center" valign="middle" data-ItemId="#:CashDepositAccountDetailID #" title="#:CashDepositAmount#">#:CashDepositAmount#</td>
+        <td valign="middle" data-ItemId="#:CashDepositAccountDetailID#" title="#:CreatedAt#">#:kendo.toString(kendo.parseDate(CreatedAt),"MM/dd/yyyy")#</td>
+        <td class="text-rightuser" style="display:@Display">
+            <span class="messageicon newmsgicon bg-red" data-View="Disbale" title="@RHome.Delete" data-ItemId="#:CashDepositAccountDetailID #" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+        </td>
+        <input class="PurchaseDetailId" type="hidden" value="#:CashDepositAccountDetailID #" />
+
+    </tr>
+
+</script>
+<script>
+    @*var CashDepositID_ = '@CashDepositID';
+    var CashDepositCode_ = '@CashDepositType';*@
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var TryAgainMsg_ = '@RHome.TryAgainMsg';
+    @*//var PageType_ = '@PageType';*@
+    var SelectType_ = '@RHome.SelectType';
+    var NoRecordFound = '@RHome.NoRecordFound';
+    var AccountNumber = '@RHome.AcctNumber';
+    var AccountTitle = '@RHome.AcctTitle'
+    var CashDeposit_Slip = '@RHome.DepositSlip  @RHome.Number'
+    var Amount = '@RHome.Amount'
+    var SaveMsg = '@RHome.AddCashDepositAmount';
+    var ProjectCode = '@RHome.ProCode';
+    var ProjectTitle = '@RHome.ProTitle';
+    var Narration = '@RHome.Narration';
+    var Name = '@RHome.AcctTitle';
+    var AccCode = '@RHome.AcctCode';
+    var Amount = '@RHome.Amount'
+    var Type = '@RHome.Type'
+    var DateTime = '@RHome.Date'
+    var itemDeletemsg = '@RHome.ItemDeleteMsg'
+
+</script>
+<script src="~/Scripts/JournalVoucher/CashDepositAmountAddEdit.js"></script>

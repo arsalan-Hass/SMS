@@ -1,0 +1,159 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.ItemSubTypeList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.ItemSubTypeList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/ItemSubType/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        @*<span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="@RHome.ActiveInactive"><img src="~/Images/turn-off.svg" /></span>
+    <span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="Delete"><img src="~/Images/close.svg"></span>
+         <span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListSubItems"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+<div id="CustomAlertISTDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomISTAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* User List Template PopUp *@
+<script type="text/x-kendo-template" id="SubItemListTemplate">
+
+    @*# var _statusclass = ''; #
+
+    #  if (Status.toLowerCase() == "active" ) {#
+    #_statusclass = "statusactive";#
+    #  } else if (Status.toLowerCase() == "inactive") {#
+    #_statusclass = "statusinactive";#
+    #  } #*@
+
+    @*# var src_ = ''; #
+        # var lockspan = 'none'; #
+
+        #  if (IsLocked) {#
+        #  src_ = "../../Images/userlocked.svg";#
+        # lockspan = 'inline-block'; #
+        #  } else {#
+        #   src_ = "";#
+        #  } #*@
+
+
+    <tr class="pointer table" data-id="#:ItemSubTypeId#">
+
+        @*<td align="center" valign="middle" class="#:_statusclass#">
+            <input type="checkbox" id="#:ItemSubTypeId#" class="clsAction">
+            <label for="#:ItemSubTypeId#">#:Status#</label>
+        </td>*@
+        <td align="center" valign="middle" data-ItemId="#:ItemSubTypeId#" onclick="ItemSubTypeClickEvent(this)" title="#:ItemSubTypeCode#">#:ItemSubTypeCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemTypeId #" onclick="ItemTypeClickEvent(this)" title="#:DepartmentName#">#:DepartmentName#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemSubTypeId#" onclick="ItemSubTypeClickEvent(this)" title="#:ItemTypeName#">#:ItemTypeName#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemSubTypeId#" onclick="ItemSubTypeClickEvent(this)" title="#:Title#">#:Title#</td>        
+        <td align="center" valign="middle" data-ItemId="#:ItemSubTypeId#" onclick="ItemSubTypeClickEvent(this)" title="#:UserLoginID#">#:UserLoginID#</td>
+        <td valign="middle" onclick="ItemSubTypeClickEvent(this)" data-ItemId="#:ItemSubTypeId#" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "MM/dd/yyyy")#</td>
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:ItemSubTypeId#" onclick="ItemSubTypeClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:ItemSubTypeId#" onclick="ConfirmDeleteItemSubType(this)"><img src="../../Images/close.svg"></span>
+        </td>
+        <input class="clsItemSubTypeID" type="hidden" value="#:ItemSubTypeId#" />
+
+    </tr>
+
+</script>
+<script>
+    @*// var userid__ = '@Model.UserID';*@
+    @*var LanguageParam = "@LanguageValue.ToString()";*@
+    var Subitemcode = "@RHome.ItemSubTypeCode";
+    var SubitemName = "@RHome.ItemSubTypeLable";
+    var itemName = "@RHome.ItemTypeLable";
+    var Createddate = "@RHome.CreatedDate";
+    var Createdby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemSubTypeDeleteMsg"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var DeptTitle = "@RHome.DeptTitle";
+    var updateMsg = "@RHome.SupplierUpdateMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemSubTypeDeleteConfirm"
+    var ConfirmStatusMsg = "@RHome.ConfirmItemStatus"
+    var AddMsg = "@RHome.ItemSubTypeAddMsg"
+    var Atleastone = "@RHome.OneItem"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var ItemStatusMsg = "@RHome.ItemStatusMsg"
+    var AlreadyMsg = "@RHome.AlreadyMsg"
+    var NoRecordFound = '@RHome.NoRecordFound'
+
+</script>
+<script src="~/Scripts/ItemSubType/ItemSubTypeListing.js"></script>

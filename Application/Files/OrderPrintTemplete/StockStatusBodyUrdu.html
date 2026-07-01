@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow1 td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow1 {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction: rtl;">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" >
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow1">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="6%" style="text-align: center;"><h4> نمبر شمار</h4></td>
+                                <td width="18.0%" style="text-align: center;"><h4> نام اشیاء</h4></td>
+                                <td width="10%" style="text-align: center;"><h4> کل وصولی</h4></td>
+                                <td width="7.0%" style="text-align: center;"><h4> کل فراہمی</h4></td>
+                                <td width="10.0%" style="text-align: center;"><h4>اسٹاک میں اشیاء</h4></td>
+                            </tr>
+                        </thead>
+
+                        <tbody>{td1}</tbody>
+
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

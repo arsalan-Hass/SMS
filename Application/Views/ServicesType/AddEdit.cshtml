@@ -1,0 +1,130 @@
+﻿
+@model Entity.ServicesType
+
+@{
+    ViewBag.Title = RHome.ItemTypeLable + " " + RHome.AddEditTitle;
+}
+
+
+@using (Ajax.BeginForm("AddEdit", "ServicesType", new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmSaveServicesType", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+    @Html.HiddenFor(model => Model.ServicesId)
+    <div class="row page-title">
+        <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+        <div class="col-md-8 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveServicesType()" data-priv="true" id="ItemTypeDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-6 position-float-right">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.ServicesCode, new { data_required = "true", @id = "ServicesCode", @maxlength = "50", @class = "input__field input__field--yoshiko alpha-only notChanged", autocomplete = "off", @readonly = true })
+
+
+                        <label class="input__label input__label--yoshiko" for="First Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ServicesCode*">@RHome.ServicesCode*</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.Title, new { @id = "Title", data_required = "true", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ServicesTypeTittle*">@RHome.ServicesTypeTittle*</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.ServiceCharges, new { @maxlength = "10", data_required = "true", @id = "ServiceCharges", @class = "input__field input__field--yoshiko notChanged" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ServiceCharges">@RHome.ServiceCharges</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-6 position-float-left">
+                    <span class="input input--yoshiko">
+                        @Html.TextAreaFor(model => Model.Description, new { @maxlength = "150", @id = "Description", @class = "input__field input__field--yoshiko notChanged" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Description">@RHome.Description</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+
+<div id="ServicesTypeConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="CustomServicesTypeAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+</script>
+<script src="~/Scripts/ServicesType/ServicesTypeAddEdit.js"></script>
+
+

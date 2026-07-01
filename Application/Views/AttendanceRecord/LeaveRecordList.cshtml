@@ -1,0 +1,107 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.LeaveRecordList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.LeaveRecordList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/AttendanceRecord/LeaveRecordAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        @*<span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="Activate/Deactivate"><img src="~/Images/turn-off.svg" /></span>
+            <span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="Delete"><img src="~/Images/close.svg"></span>
+            <span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListLeaveRecord"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+<div id="CustomAlertLeaveRecordDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="LeaveRecordListTemplate">
+
+
+    <tr class="pointer table" data-id="#:LeaveRecordID#">
+
+
+        <td align="center" valign="middle" data-ItemId="#:LeaveRecordID#" onclick="ClickEvent(this)" title="#:LeaveRecordCode#">#:LeaveRecordCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:LeaveRecordID#" onclick="ClickEvent(this)" title="#:LeaveRecordJamiaCode#">#:LeaveRecordJamiaCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:LeaveRecordID#" onclick="ClickEvent(this)" title="#:LeaveRecordName#">#:LeaveRecordName#</td>
+        <td align="center" valign="middle" data-ItemId="#:LeaveRecordID#" onclick="ClickEvent(this)" title="#:LeaveRecordDeptTitle#">#:LeaveRecordDeptTitle#</td>
+        <td align="center" valign="middle" data-ItemId="#:LeaveRecordID#" title="#:LeaveStartDate#">#:kendo.toString(kendo.parseDate(LeaveStartDate), "MM/dd/yyyy")#</td>
+        <td align="center" valign="middle" data-ItemId="#:LeaveRecordID#" title="#:LeaveEndDate#">#:kendo.toString(kendo.parseDate(LeaveEndDate), "MM/dd/yyyy")#</td>
+        <td align="center" valign="middle" data-ItemId="#:LeaveRecordID#" onclick="ClickEvent(this)" title="#:NoOfLeaveDays#">#:NoOfLeaveDays#</td>
+
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:LeaveRecordID#" onclick="ClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:LeaveRecordID#" onclick="ConfirmDeleteLeaveRecord(this)"><img src="../../Images/close.svg"></span>
+
+
+        </td>
+        <input class="clsItemID" type="hidden" value="#:LeaveRecordID#" />
+
+    </tr>
+
+</script>
+<script>
+    var Code = "@RHome.Code";
+    var JamiaCode = "@RHome.JamiaCode";
+    var Name = "@RHome.Name";
+    var DepartmentName = "@RHome.DeptTitle";
+    var LeaveStartDate = "@RHome.LeaveStartDate";
+    var LeaveEndDate = "@RHome.LeaveEndDate";
+    var NoOfLeaveDays = "@RHome.NumberOfLeave";
+    var DeleteMsg = "@RHome.ProDeleteConfirm"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var NoRecordFound = '@RHome.NoRecordFound';
+
+</script>
+<script src="~/Scripts/AttendanceRecord/LeaveRecordList.js"></script>

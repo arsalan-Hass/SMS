@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>POS Payment Transation</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600" rel="stylesheet" />
+    <style type="text/css">
+        body {
+            margin-left: 00px;
+            margin-top: 0px;
+            margin-right: 0px;
+            margin-bottom: 0px;
+        }
+    </style>
+    <style type="text/css" media="print">
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+    </style>
+</head>
+
+<body style="font-family:'Open Sans', sans-serif; font-size:14px">
+    <div style="page-break-after:always">
+        <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;font-size:18px"><b>*****POS Payment Transation*****</b></td>
+            </tr>
+            <tr>
+                <td style="text-align:center;font-size:18px"><b>**Issue Date:{Issuedate}**</b></td>
+            </tr>
+            <tr>
+                <td colspan="1" style="text-align:left;font-size:10px">Issue Date:{Issuedate}</td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align:left;font-size:10px">Start Date:{Startdate}</td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align:right;font-size:10px">End Date:{Enddate}</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td height="78">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td valign="top">
+                                <div class="export-table">
+                                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                                        <thead>
+                                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                                <td width="8%" style="text-align: center;"><h4>S No<br /></h4></td>
+                                                <td width="8%" style="text-align: center;"><h4>Transation Date<br /></h4></td>
+                                                <td width="8%" style="text-align: center;"><h4>Transation ID</h4></td>
+                                                <td width="8%" style="text-align: center;"><h4>Card No</h4></td>
+                                                <td width="8%" style="text-align: center;"><h4>User Name</h4></td>
+                                                <td width="8%" style="text-align: center;"><h4>Amount</h4></td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {td}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:right;font-size:15px">Total:{TotalAmount}</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong style='text-align: left;padding: 10px;border-top:1px solid #ccc'>Signature</strong>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align:left;font-size:10px">Report No:{ReportNo}</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

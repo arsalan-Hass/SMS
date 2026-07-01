@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+    </style>
+</head>
+<body style="direction:rtl">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr>
+            <td width="20%" rowspan="4" valign="top"><img src="http://54.69.16.204:817/Images/logo.png" style="margin:0px 0px 0px 0px" /></td>
+            <td style="text-align: center;"><h1>فنڈ ڈپازٹ کی رپورٹ </h1></td>
+            <!--<td width="60%">&nbsp;</td>-->
+            <td width="20%" style="text-align: left; direction:ltr"><strong style="border-bottom: 1px solid #ccc; padding-bottom: 0px;">تاریخ اجراء  : {Issuedate}</strong></td>
+        </tr>
+        
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="580">
+        <tr>
+            <td height="38" valign="top">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+                    <tr>
+                        <td width="33%" align="right"><span style="text-align: center; direction:ltr"> <strong> تاریخ شروع :</strong>{Startdate}</span></td>
+                        <td width="34%" align="left"><span style="text-align: center; direction:ltr"><strong>تاریخ اختتام :</strong>{Enddate}</span></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+
+                    <tr style="background-color: #ededed;page-break-inside: avoid;">
+                        <td width="3%" style="text-align: center;"><h4>نمبر شمار<br /></h4></td>
+                        <td width="8%" style="text-align: center;"><h4> تاریخ<br /></h4></td>
+                        <td width="8%" style="text-align: center;"><h4> نام<br /></h4></td>
+                        <td width="4%" style="text-align: center;"><h4> کوڈ<br /></h4></td>
+                        <td width="8%" style="text-align: center;"><h4>ٹرانزیکشن آئی ڈی</h4></td>
+                        <td width="5%" style="text-align: center;"><h4>رقم</h4></td>
+                        <td width="8%" style="text-align: center;"><h4>بھیجنے کی تاریخ</h4></td>
+                        <td width="8%" style="text-align: center;"><h4>تاریخ اندراج بینک </h4></td>
+                        <td width="8%" style="text-align: center;"><h4>رابطہ نمبر </h4></td>
+                        <td width="8%" style="text-align: center;"><h4>ملاحظات </h4></td>
+                    </tr>
+                    {td}
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

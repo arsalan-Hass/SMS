@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction:rtl">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr>
+            <td rowspan="2" valign="top" style="width: 0px;"><img src="http://54.69.16.204:817/Images/logo.png" style="margin:0px 0px 0px 0px" /></td>
+            <td style="text-align: center; font-size: large; position: relative; left: 90px; "><h1>حاضری شیٹ امتحانات مئی - جون2023</h1></td>
+        </tr>
+        <tr>
+            <td style="text-align: center; font-size: large; position: relative; left: 90px;"><h1>حاضری شیٹ امتحانات مئی - جون2023</h1></td>
+        </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td height="38" valign="top">
+                <table width="99%" border="0" cellspacing="0" cellpadding="10" height="0">
+                    <tr>
+                        <td height="0" valign="top">
+                            <table width="99%" border="0" cellspacing="5" cellpadding="10">
+                                <tr>
+                                    <td width="25%" align="right"><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 24px;"><strong> امتحانی مرکز :</strong> {InstitutionName}</span><hr style="width: 210px;position: relative;right: 45px;bottom:8px;"></td>
+                                    <td width="25%" align="right"><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 24px;"> <strong> نگران ممتحن  :</strong> </span><hr style="width: 150px;position: relative;right: 25px;bottom:8px;"></td>
+                                    <td width="25%" align="right"><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 24px;"><strong>پرچہ :</strong> {Subject}</span><hr style="width: 150px;position: relative;right: 25px;bottom:8px;"></td>
+                                    <td width="25%" align="right"><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 24px;"><strong> تاریخ :</strong> {Issuedate}</span><hr style="width: 150px;position: relative;right: 25px;bottom:8px;"></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="620" style="min-height:620px">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>نمبر شمار<br /></h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4> رول نمبر<br /></h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>رجسٹریشن نمبر </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>نام </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>ولدیت </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>امتحانی درجہ </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>دستخط </h4></td>
+                            </tr>
+                        </thead>
+
+                        <tbody>{td}</tbody>
+
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,43 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilter
+@{
+    ViewBag.Title = @RHome.SupplierReports;
+}
+
+@using (Ajax.BeginForm("SupplierListReport", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmSupplierListReportFilter", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+    @Html.HiddenFor(model => Model.FilterFor)
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.SupplierReports</h2>
+        <div class="col-md-4 textright position-float-left">
+            @*<span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="SearchIssuance();" id="ItemFilter" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="SearchIssuance();" id="ItemFilter" title=@RHome.Print><img src="~/Images/print-icon.png"></span>
+    @*<a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="ConfirmUpdateOrderStatus(this);" title="@RHome.Donebtn" disabled="disabled"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>*@
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateStart, new { @id = "DateStart", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StartDate">@RHome.StartDate</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateEnd, new { @id = "DateEnd", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                        </label>
+                    </span>
+                </div>
+            </div>                     
+
+        </div>
+    </div>
+
+}
+<script src="~/Scripts/Reports/SupplierReports.js"></script>

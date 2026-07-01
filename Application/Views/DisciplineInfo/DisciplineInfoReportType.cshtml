@@ -1,0 +1,111 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilterSMS
+@{
+    ViewBag.Title = @RHome.StudentDisciplineInfoReportType;
+}
+
+@using (Ajax.BeginForm("ExportReportDisciplineInfoDetail", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmDisciplineInfoDetailFilter", enctype = "multipart/form-data", autocomplete = "off" }))
+
+{
+
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.StudentDisciplineInfoReportType</h2>
+        <div class="col-md-4 textright position-float-left">
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="SearchIssuanceReceivedItem();" id="IssuranceItemFilter" title=@RHome.Print><img src="~/Images/print-icon.png"></span>
+            @*<a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="ConfirmUpdateOrderStatus(this);" title="@RHome.Donebtn" disabled="disabled"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>*@
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateStart, new { @id = "DateStart", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StartDate">@RHome.StartDate</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateEnd, new { @id = "DateEnd", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.JamiaCode, new SelectList(ViewBag.ListStudentCode, "Value", "Text"), "All", new { @id = "_JamiaCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.StudentCode"></span>
+                    </span>
+                </div>
+            </div>          
+            <div class="row wasoliradiodiv" style="font-size: x-large;">
+                <div class="col-md-3 position-float-right">
+                    <input type="radio"  name="TypeStatement" id="@RHome.Prayers" value="1" checked="checked">
+                    <label for="@RHome.Prayers">@RHome.Prayers</label>
+             </div>
+                <div class="col-md-3 position-float-right">
+                    <input type="radio" name="TypeStatement" id="@RHome.Exercise" value="2">
+                    <label for="@RHome.Exercise">@RHome.Exercise</label>
+                </div>
+            </div>
+            <div class="row wasoliradiodiv" style="font-size: x-large;">
+              <div class="col-md-3 position-float-right">
+                    <input type="radio"  name="TypeStatement" id="@RHome.Assembly" value="3">
+                  <label for="@RHome.Assembly">@RHome.Assembly</label>
+                </div>
+                <div class="col-md-3 position-float-right">
+                    <input type="radio" name="TypeStatement" id="@RHome.Lessons" value="4">
+                    <label for="@RHome.Lessons">@RHome.Lessons</label>
+                </div>
+            </div>
+            <div class="row wasoliradiodiv" style="font-size: x-large;">
+                <div class="col-md-3 position-float-right">
+                    <input type="radio" name="TypeStatement" id="@RHome.StudyAndDiscussion" value="5">
+                    <label for="@RHome.StudyAndDiscussion">@RHome.StudyAndDiscussion</label>
+                </div>
+                <div class="col-md-3 position-float-right">
+                    <input type="radio" name="TypeStatement" id="@RHome.OtherOffenses" value="6">
+                    <label for="@RHome.OtherOffenses">@RHome.OtherOffenses</label>
+                </div>
+            </div>  
+                        
+        </div>
+    </div>       
+ 
+
+    <div id="CustomIssuanceReceivedItemAlert" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divAlertMessage"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="btn-margin">
+                            <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+<script>
+
+    var IssuanceReceivedItemMasg = "@RHome.IssuanceReceivedItemMasg"
+
+
+</script>
+<script src="~/Scripts/DisciplineInfo/DisciplineInfoReportType.js"></script>

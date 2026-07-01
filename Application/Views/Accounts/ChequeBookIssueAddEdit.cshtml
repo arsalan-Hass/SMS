@@ -1,0 +1,185 @@
+﻿@model BusinessObject.Module.Account.ChequeBook
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.ChequeBookIssue;
+    if (ViewBag.Page == "Edit")
+    {
+
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("ChequeBookIssueAddEdit", "POS", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmChequeBookIssueAddEdit", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.ChequeBookIssues.ChequeBookIssueID)
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveChequeBookIssue()" data-priv="true" id="ChequeBookIssueDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ChequeBookIssues.ChequeBookIssueCode, new { data_required = "false", @id = "ChequeBookIssueCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ChequeBookIssues.ChequeBookIssueDate, new { @maxlength = "10", data_required = "true", @id = "ChequeBookIssueDate", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateOfIssued*">@RHome.DateOfIssued*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ChequeBookIssues.ChequeBookCharges, new { data_required = "true", @id = "ChequeBookCharges", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ServiceCharges*">@RHome.ServiceCharges*</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ChequeBookIssues.AccountNumber, new { data_required = "true", @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10, onkeyup = "FetchAccountNumber(this.value);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber*">@RHome.AcctNumber*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ChequeBookIssues.AccountTitle, new { data_required = "true", @id = "AccountTitle", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 15, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ChequeBookIssues.Balance, new { @id = "AccountBalance", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AccountBalance">@RHome.AccountBalance</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div id="div_NIC1" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ChequeBookIssues.ChequeBookNoFrom, new { data_required = "true", @id = "ChequeBookNoFrom", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10, onfocusout = "FetchChequeNumber(this);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ChequeBookNoFrom*">@RHome.ChequeBookNoFrom*</span>
+                                </label>
+                            </span>
+                        </div>
+
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ChequeBookIssues.ChequeBookNoTo, new { data_required = "true", @id = "ChequeBookNoTo", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10, onfocusout = "FetchChequeNumber(this);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ChequeBookNoTo*">@RHome.ChequeBookNoTo*</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="CustomAlertPOSDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomChequeBookIssueAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@{var ChequeBookIssueID = ""; }
+@if (Model.ChequeBookIssues != null) { ChequeBookIssueID = Model.ChequeBookIssues.ChequeBookIssueID.ToString(); }
+
+<script>
+    var ChequeBookIssueID_ = '@ChequeBookIssueID';
+    var CheckView = '@ViewBag.Page';
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var PageType_ = '@ViewBag.Page';
+    var AccountTitle_ = "@RHome.AcctTitle";
+    var MsgChequeBookAlreadyUsed = "@RHome.MsgChequeBookAlreadyUsed";
+</script>
+
+<script src="~/Scripts/Accounts/ChequeBookIssueAddEdit.js"></script>

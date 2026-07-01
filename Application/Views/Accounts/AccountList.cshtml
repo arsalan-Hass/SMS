@@ -1,0 +1,317 @@
+﻿@{
+    ///AccountList
+    ViewBag.Title = RHome.AccountList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.AccountList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/Accounts/AccountAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        @*<span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="OpenMaleFemaleForm_onclick(this)" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span>*@
+        <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="FindAccountImportDoc(this);" data-priv="true" id="ItemImportFilter" title="@RHome.DataImport"><img src="~/Images/cloud-computing.svg"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListAccount"></div>
+        </div>
+        @*<div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>*@
+    </div>
+</div>
+
+<div id="CustomAlertAccountDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAccountAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ItemImport" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-header custommodalheader">
+            Account Import Document
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            @using (Ajax.BeginForm("SaveAccountImportDocument", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmAccountDocImport", enctype = "multipart/form-data", autocomplete = "off" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 addrep position-float-right">
+                            <div class="col-md-12">
+                                <div class="col-md-12 downloadtext">
+                                    <span class="downloadicon" id="TemplateDownloadButton" onclick="btn_SampleDownload()" title="Template sample download" data-dl="false"><img style="width:30px ; margin-right:15px " src="/Images/download-icon.png"> Download sample template</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 upload position-float-right">
+                                    <label class="col-md-3 control-label  m_top">
+                                        Select file
+                                    </label>
+                                    <input type="file" id="Path" name="PathAccountInfo" class="notChanged" />
+                                    @*<span style="color: red; display: none;" id="IncorrectionExtension">Incorrect File - only .xls files allowed</span>*@
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="ImportConfirm" type="button" onclick="SaveAccountDoc();" class="exportbtn" disabled="disabled">Yes,Import</button>
+                                </div>
+
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="btnCancel" type="button" onclick="ResetImportModal();" data-dismiss="modal" class="modalok">Go Back</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="CustomAccountClosed" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" onclick="Close()" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <input type="hidden" id="ItemId" />
+                    <input type="hidden" id="PurchaseDetailId" />
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+                            @Html.Label("AccountNumber", new { @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber">@RHome.AcctNumber</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+                            @Html.Label("AccountBalance", new { @id = "AccountBalance", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AccountBalance">@RHome.AccountBalance</span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+                            @Html.TextArea("Remarks", new { @id = "Remarks", data_required = "true", @class = "input__field input__field--yoshiko notChanged observationfield" })
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Remark2">@RHome.Remark2</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateComments();" class="modalok ">@RHome.Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAccountActivation" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" onclick="Close()" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <input type="hidden" id="ItemId" />
+                    <input type="hidden" id="PurchaseDetailId" />
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+                            @Html.Label("AccountNumber", new { @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber">@RHome.AcctNumber</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+                            @Html.Label("AccountTitle", new { @id = "AccountTitle", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+                            @Html.Label("AccountBalance", new { @id = "AccountBalance", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AccountBalance">@RHome.AccountBalance</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+                            @Html.Label("CurrencyName", new { @id = "CurrencyName", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Currency">@RHome.Currency</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-12 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownList("AccountStatustwo", new SelectList(ViewBag.ListActivation, "Value", "Text"), "---Select---", new { @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom ", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom"></span>
+                        </span>
+                    </div>
+                    <div class="col-md-12 position-float-right martop10">
+                        <span class="input input--yoshiko urdu-input input--filled">
+                            @Html.TextArea("Remarks2", new { @id = "Remarks2", data_required = "true", @class = "input__field input__field--yoshiko notChanged observationfield" })
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Remark2">@RHome.Remark2</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateComments();" class="modalok ">@RHome.Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Unit List Template PopUp *@
+
+<script type="text/x-kendo-template" id="AccountListTemplate">
+    # var _statusclass = ''; #
+
+    #  if (AccountStatus.toLowerCase() == "active" || AccountStatus == "فعال" ) {#
+    #_statusclass = "statusactive";#
+    #  } else if (AccountStatus.toLowerCase() == "inactive" || AccountStatus == "غیر فعال") {#
+    #_statusclass = "statusinactive";#
+    #  } else if (AccountStatus.toLowerCase() == "closed" || AccountStatus == "بند") {#
+    #_statusclass = "statusdecline";#
+    #  } #
+
+    <tr class="pointer table" data-id="#:AccountID#">
+        <td align="center" valign="middle" class="#:_statusclass#">
+            @*<input type="checkbox" id="#:AccountID#" class="clsAction">*@
+            <label for="#:AccountID#">#:AccountStatus#</label>
+        </td>
+        <td align="center" valign="middle" data-ItemId="#:AccountID#" title="#:AccountCode#">#:AccountCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:AccountID#" title="#:AccountNumber#">#:AccountNumber#</td>
+        <td align="center" valign="middle" data-ItemId="#:AccountID#" title="#:AccountTitle#">#:AccountTitle#</td>
+        <td align="center" valign="middle" data-ItemId="#:AccountID#" title="#:AccountTypeName#">#:AccountTypeName#</td>
+        <td align="center" valign="middle" data-ItemId="#:AccountID#" title="#:FieldCode_#">#:FieldCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:AccountID#" title="#:NIC_#">#:Nic#</td>
+        <td align="center" valign="middle" data-ItemId="#:AccountID#" title="#:Balance_#">#:Balance#</td>
+        <td align="center" valign="middle" data-ItemId="#:AccountID#" hidden="hidden" title="#:CurrencyName_#">#:CurrencyName#</td>
+
+        <td class="text-rightuser rtl-float" style="padding-right: 10px !important">
+            <span class="messageicon newmsgicon" title="@RHome.View"><img src="../../Images/eye-1.svg" data-ItemId="#:AccountID#" onclick="AccountClickEvent(this)"></span>
+            <span class="messageicon newmsgicon bg-green" title="@RHome.Edit" data-ItemId="#:AccountID#" onclick="AccountClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            @if (ViewBag.RoleID == 1)
+            {
+                <span class="messageicon newmsgicon bg-yellow" title="@RHome.Active/@RHome.InActive"><img src="../../Images/userlocked.svg" data-ItemId="#:AccountID#" onclick="AccountClickEventActivation(this)"></span>
+                <span class="messageicon newmsgicon bg-purple" title="@RHome.Closed"><img src="../../Images/close2.svg" data-ItemId="#:AccountID#" onclick="AccountClickEventClosed(this)"></span>
+                <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:AccountID#" onclick="ConfirmDeleteAccount(this)"><img src="../../Images/close.svg"></span>
+            }
+        </td>
+        <input class="AccountId" type="hidden" value="#:AccountID#" />
+    </tr>
+</script>
+<script>
+
+    var AccountCode = "@RHome.SystemCode";
+    var AccountTitle = "@RHome.AcctTitle";
+    var AccountNumber = "@RHome.AcctNumber";
+    var AccountTypeName = "@RHome.AcctType";
+    var NIC = "@RHome.NIC";
+    var Email = "@RHome.Email";
+    var Mobile = "@RHome.Mobile";
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemDeleteMsg"
+    @*var Atleastone = "@RHome.OneAccount"*@
+    var updateMsg = "@RHome.Empupdate"
+    var AccountDeleteMsg = "@RHome.EmpDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var UserUpdate = "@RHome.UserUpdate";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var AccountStatus = '@RHome.AccountStatus'
+    var OpeningBalance = '@RHome.OpeningBalance'
+    var FieldCode_ = '@RHome.ReferenceCodeNumber'
+    var NIC_ = '@RHome.NIC'
+    var Balance_ = '@RHome.AccountBalance'
+    var Culture = '@Culture';
+    var CurrencyName_ = '@RHome.Currency'
+    var Status = "@RHome.Status";
+</script>
+<script src="~/Scripts/Accounts/AccountList.js"></script>

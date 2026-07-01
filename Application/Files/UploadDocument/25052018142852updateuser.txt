@@ -1,0 +1,15 @@
+ Delete from 
+	   TeacherLanguagesDetail 
+	   where TeacherID =(select tf.TeacherID from TeacherInformation tf where tf.UserID = @UserID)
+	   
+	   Delete TeacherInformation 
+	   where UserID = @UserID
+
+	   Delete from Users 
+	   where UserID = @UserID
+
+
+  UPDATE Users
+		SET
+			isDeleted = 1
+		WHERE UserID = @UserID 

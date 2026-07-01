@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A7B2344C-0073-4F75-AC52-964049A52521}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BusinessObject</RootNamespace>
+    <AssemblyName>BusinessObject</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Application\bin\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CommonObjects.cs" />
+    <Compile Include="Module\Account\Account.cs" />
+    <Compile Include="Module\Account\ChequeBook.cs" />
+    <Compile Include="Module\Account\AccountDocumentViewModel.cs" />
+    <Compile Include="Module\AdmissionInfo\AdmissionInfo.cs" />
+    <Compile Include="Module\AttendanceRecord\AttendanceRecord.cs" />
+    <Compile Include="Module\DisciplineInfo\DisciplineInfo.cs" />
+    <Compile Include="Module\DocumentsInfo\DocumentsInfoRecord.cs" />
+    <Compile Include="Module\EducationInfo\EducationInfo.cs" />
+    <Compile Include="Module\IncomeModuleInfo\CurrencyRateType.cs" />
+    <Compile Include="Module\IncomeModuleInfo\LoanRecordType.cs" />
+    <Compile Include="Module\InstitutionName\ExamGetMarkSubject.cs" />
+    <Compile Include="Module\JournalVoucher\CashDepositAccount.cs" />
+    <Compile Include="Module\JournalVoucher\CashInterAccountTransfer.cs" />
+    <Compile Include="Module\JournalVoucher\CashPaymentAccount.cs" />
+    <Compile Include="Module\JournalVoucher\MonthlySalaryTransfer.cs" />
+    <Compile Include="Module\LedgerAccount\AccountLedgerOpening.cs" />
+    <Compile Include="Module\Account\CashDeposit.cs" />
+    <Compile Include="Module\Account\CashTransfer.cs" />
+    <Compile Include="Module\Account\CashWithdrawal.cs" />
+    <Compile Include="Module\Account\FeeCollection.cs" />
+    <Compile Include="Module\Account\Financial.cs" />
+    <Compile Include="Module\Cash\CashCurrentVault.cs" />
+    <Compile Include="Module\Cash\CashInTill.cs" />
+    <Compile Include="Module\Cash\CashInVault.cs" />
+    <Compile Include="Module\LedgerAccount\AccountLedgerTransfer.cs" />
+    <Compile Include="Module\POS\POS.cs" />
+    <Compile Include="Module\Account\SpecimenSignature.cs" />
+    <Compile Include="Module\Document\DocumentUpload.cs" />
+    <Compile Include="Module\ExpensePaymentType\ExpensePaymentType.cs" />
+    <Compile Include="Module\ItemRequirementOrder\ItemRequirementOrder.cs" />
+    <Compile Include="Module\Items\Item.cs" />
+    <Compile Include="Module\POS\POSCardIssuance.cs" />
+    <Compile Include="Module\POS\POSCardActivation.cs" />
+    <Compile Include="Module\POS\POSPayment.cs" />
+    <Compile Include="Module\PurchaseOrder\PurchaseOrder.cs" />
+    <Compile Include="Module\RegistrationInfo\RegistrationInfo.cs" />
+    <Compile Include="Module\RegistrationInfo\TrusteeShipInfo.cs" />
+    <Compile Include="Module\ReportFilters\SearchFilter.cs" />
+    <Compile Include="Module\ReportFilters\SearchFilterSMS.cs" />
+    <Compile Include="Module\SalaryCreate\EmployeeRecord.cs" />
+    <Compile Include="Module\Settings\Employee.cs" />
+    <Compile Include="Module\Settings\GeneralSetting.cs" />
+    <Compile Include="Module\Settings\IssuanceItem.cs" />
+    <Compile Include="Module\Settings\IssuanceReturn.cs" />
+    <Compile Include="Module\Settings\JobTitle.cs" />
+    <Compile Include="Module\Settings\PaymentLoan.cs" />
+    <Compile Include="Module\StudentInfo\StudentContactMessageInfo.cs" />
+    <Compile Include="Module\StudentInfo\StudentFundDeposit.cs" />
+    <Compile Include="Module\StudentInfo\StudentInfo.cs" />
+    <Compile Include="Module\StudentInfo\StudentLeavesInfo.cs" />
+    <Compile Include="Module\Supplier\Supplier.cs" />
+    <Compile Include="Module\VisitorInfo\CraftsmanInfo.cs" />
+    <Compile Include="Module\VisitorInfo\GuestInfo.cs" />
+    <Compile Include="Module\VisitorInfo\InOutRecordsInfo.cs" />
+    <Compile Include="Module\VisitorInfo\WorkerLeavesInfo.cs" />
+    <Compile Include="Module\WorkersInfo\EmployeeWorkOnDailyBasisInfo.cs" />
+    <Compile Include="Module\WorkersInfo\WorkersInfo.cs" />
+    <Compile Include="Module\TeacherInfo\TeacherInfo.cs" />
+    <Compile Include="Module\User\Form.cs" />
+    <Compile Include="Module\User\Menu.cs" />
+    <Compile Include="Module\User\MenuDetail.cs" />
+    <Compile Include="Module\User\Privilege.cs" />
+    <Compile Include="Module\User\Role.cs" />
+    <Compile Include="Module\User\User.cs" />
+    <Compile Include="Module\User\UserRolePrivileges.cs" />
+    <Compile Include="Module\WorkersInfo\WorkerTeacherDataInfo.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ApplicationInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DataAccess\Entity\Entity.csproj">
+      <Project>{b5490eef-3c33-424c-9386-69764bdcf295}</Project>
+      <Name>Entity</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

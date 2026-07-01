@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+    
+    <style>
+         @font-face {
+font-family: 'Tagesschrift';
+src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+}
+
+body{
+font-family: 'Tagesschrift';
+}
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+    </style>
+</head>
+<body style="direction:rtl">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr>
+            <td width="20%" rowspan="4" valign="top"><img src="http://54.69.16.204:817/Images/logo.png" style="margin:0px 0px 0px 0px" /></td>
+          <td style="text-align: center;"><h1> جامعۃ العروۃ الوثقی</h1></td>
+            <!--<td width="60%">&nbsp;</td>-->
+            <td width="20%" style="text-align: left; direction:ltr"><strong style="border-bottom: 1px solid #ccc; padding-bottom: 0px;">تاریخ  : {Orderdate}</strong></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"><h1> {PendingApprovalHeaderTitile}  </h1></td>
+        </tr>
+        <tr>
+            <td style="text-align: center; direction:ltr">{MergeOrderID} <strong>:آرڈر نمبر </strong> </td>
+        </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="680">
+  <tr>
+    <td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+
+        <tr style="background-color: #ededed;">
+            <td width="10.0%" style="text-align: center;"><h4> درخواست نمبر</h4></td>
+            <td width="18.6%" style="text-align: center;"><h4>تفصیل اشیاء</h4></td>
+            <td width="15.0%" style="text-align: center;"><h4>درخواست شدہ مقدار </h4></td>
+            <td width="15.0%" style="text-align: center;"><h4>منظور شدہ مقدار</h4></td>
+            <td width="15.0%" style="text-align: center;"><h4>پیمانہ</h4></td>
+            <td width="11.6%" style="text-align: center;"><h4>قیمت</h4></td>
+            <td width="18.6%" style="text-align: center;"><h4>اشیاءکی کل قیمت</h4></td>
+        </tr>
+        {td}
+    </table></td>
+  </tr>
+</table>
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="border-bottom: 1px solid #ccc;">
+        <tr>
+            <td width="16%" align="right" style="text-align: right;padding: 10px; direction:rtl"><h4>(کل رقم حروف میں) :</h4></td>
+            <td width="60%" style="text-align: right; font-style:normal; font-size:20px; color: black ;padding: 10px;"><h4>{TotalAmountInWords}  روپے</h4></td>
+            <td width="10%" style="text-align: right;padding: 10px;"><h4>کل قیمت (روپے ):</h4(></td>
+            <td width="35%" style="text-align: right;padding: 10px;"><h4>-/  {TotalAmount}</h4></td>
+        </tr>
+    </table>
+</body>
+</html>

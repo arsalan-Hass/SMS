@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css?family=Oxygen" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Oxygen', sans-serif;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <div class="export-table">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" height="620" style="min-height:620px">
+            <tr>
+                <td valign="top">
+                    <div class="export-table">
+                        <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                            <thead>
+                                <tr style="background-color: #ededed;">
+                                    <td width="8%" style="text-align: center;"><h4>Dept.</h4></td>
+                                    <td width="10%" style="text-align: center;"><h4> Record No</h4></td>
+                                    <td width="15.0%" style="text-align: center;"><h4> Item<br />Name</h4></td>
+                                    <td width="4.0%" style="text-align: center;"><h4> Qty</h4></td>
+                                    <td width="9.0%" style="text-align: center;"><h4>Unit Measure</h4></td>
+                                    <td width="7.0%" style="text-align: center;"><h4>Rate</h4></td>
+                                    <td width="10.0%" style="text-align: center;"><h4>Date/ Time</h4></td>
+                                    <td width="11.0%" style="text-align: center;"><h4>Issued To</h4></td>
+                                    <td width="11.0%" style="text-align: center;"><h4>Issued by</h4></td>
+                                    <td width="9.0%" style="text-align: center;"><h4>Receipt No</h4></td>
+                                    <td width="15.0%" style="text-align: center;"><h4>Data Entry<br /></h4>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>{td}</tbody>
+</table>
+                    </div>
+                </td>
+    
+    </tr>
+    </table>
+
+</body>
+</html>

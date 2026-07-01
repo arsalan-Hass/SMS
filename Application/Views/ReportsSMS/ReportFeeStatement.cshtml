@@ -1,0 +1,105 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilterSMS
+@{
+    ViewBag.Title = @RHome.FeeStatementReport;
+}
+
+@using (Ajax.BeginForm("ExportReportFeeStatement", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmAccountStatement", enctype = "multipart/form-data", autocomplete = "off" }))
+
+{
+    @*@Html.HiddenFor(model => Model.FilterFor)*@
+
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.FeeStatementReport</h2>
+        <div class="col-md-4 textright position-float-left">
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="PrintAccountStatement();" id="IssuranceItemFilter" title=@RHome.Print><img src="~/Images/print-icon.png"></span>
+            @*<a href="#/" id="btnDone" style="display:none" data-status='Approve' onclick="ConfirmUpdateOrderStatus(this);" title="@RHome.Donebtn" disabled="disabled"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>*@
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">                                      
+                <div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.DateStart, new { data_required = "true", @id = "DateStartDuration", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StartDate">@RHome.StartDate</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.DateEnd, new { data_required = "true", @id = "DateEndDuration", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.JamiaCode, new SelectList(ViewBag.ListStudentCode, "Value", "Text"), "All", new { @id = "_JamiaCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.StudentCode"></span>
+                        </span>
+                    </div>                  
+                </div>
+            </div>
+
+            <div class="row">   
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @{var selectList_type = new SelectList(new List<SelectListItem>
+                                {new SelectListItem { Text = RHome.Cash, Value = "Cash" }, new SelectListItem { Text = RHome.POS2, Value = "POS" }, new SelectListItem { Text = RHome.Cheque, Value = "Cheque" }, }, "Value", "Text");}
+                        @Html.DropDownListFor(model => Model.TypeAccount, selectList_type, "All", new { @id = "CashDepositType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.AcctType*"></span>
+                    </span>
+                </div>            
+                <div  id="divLedger" style="display:none" class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.ChequeNumber, new { @id = "ChequeNumber", @class = "input__field input__field--yoshiko notChanged " })
+                        @Html.TextBoxFor(model => Model.CardNumber, new { @id = "CardNumber", @class = "input__field input__field--yoshiko notChanged" })
+                        <span id="LabelNumber" class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom"></span>
+                    </span>
+                </div>               
+            </div>
+        </div>
+    </div>
+
+    <div id="CustomIssuanceReceivedItemAlert" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divAlertMessage"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="btn-margin">
+                            <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+                            }
+
+<script>
+
+    var AccountRecordMsg = "@RHome.AccountRecordMsg";
+    var POItemName = '@RHome.POItemName';
+    var ServicesType = '@RHome.ServicesTypeTittle';
+    var AssetName = '@RHome.AssetName';
+    var ExpenseHeadType = '@RHome.ExpenseHeadTittle';
+    var Culture = '@Culture';
+    var POSCardNumber = "@RHome.POSCardNumber";
+    var Cheque = "@RHome.Cheque";
+</script>
+<script src="~/Scripts/ReportsSMS/ReportFeeStatement.js"></script>

@@ -1,0 +1,204 @@
+﻿@model BusinessObject.Module.InstitutionName.ExamGetMarkSubject
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    ViewBag.Title = RHome.AddExamObtainedMark + " " + RHome.AddEditTitle;
+
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+    }
+
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+        RtlClass = "k-rtl";
+    }
+
+}
+
+@using (Ajax.BeginForm("ExamGetMarkSubjectWiseAddEdit", "InstitutionName", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveInstitutionExamGetMarkSubject", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+
+    @Html.HiddenFor(model => Model.StdObtainedMarksExamMaster.StudentObtainedMarksExamMasterID)
+    <div class="row page-title">
+        <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+        <div class="col-md-8 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveExamGetMarkSubject()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+            <span class="yellowiconfax webprductsiconenroll webprductsicon" onclick="IssuanceDateFilter()" data-priv="true" title="Search"><img src="~/Images/search.svg"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.StdObtainedMarksExamMaster.StudentObtainedMarksExamCode, new { data_required = "true", @id = "ExamGetMarkSubjectsCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="First Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code*">@RHome.Code*</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko position-float-right">
+                        @Html.DropDownListFor(model => Model.StdObtainedMarksExamMaster.StudentObtainedMarksExamExamCenter, new SelectList(ViewBag.ListInstitutionNameCenter, "Value", "Text"), "---Select---", new { @id = "_InstitutionNameCenter", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ExaminationCenter"></span>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko position-float-right">
+                        @Html.DropDownListFor(model => Model.StdObtainedMarksExamMaster.StudentObtainedMarksExamSubjectsLevel, new SelectList(ViewBag.ListExamLevelSubjectsLevel, "Value", "Text"), "---Select---", new { @id = "_ExamLevelSubjectsLevel", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetSubjects(this);" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ExamStatus"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.StdObtainedMarksExamMaster.StudentObtainedMarksSubjects, new SelectList(ViewBag.Subject, "Value", "Text"), "---Select---", new { @id = "_Subject", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Subject"></span>
+                    </span>
+
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.StdObtainedMarksExamMDetail.StudentObtainedMarksExamRollNo, new SelectList(ViewBag.ListRollNumber, "Value", "Text"), "--Select--", new { @id = "StartRollNumber", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.StartRollNumber"></span>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.StdObtainedMarksExamMDetail.StudentObtainedMarksExamRollNo, new SelectList(ViewBag.ListRollNumber, "Value", "Text"), "--Select--", new { @id = "EndRollNumber", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.EndRollNumber"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+
+            </div>
+        </div>
+    </div>
+}
+<div class="row page-title" style="margin-top: 20px;">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">
+        <h2 class="pageheading">@RHome.Detail</h2>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables @RtlClass">
+        <div>
+            <div id="RequirementItemDetailgrid"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+<div id="ProjectConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomInstitutionExamGetMarkAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="RequirementItemDetailTemplate">
+
+    <tr class="pointer table" data-save="true" data-id="#:AdmissionID#">
+        <td align="center" valign="middle" data-ItemId="#:AdmissionID#" title="#:SNo#">#:SNo#</td>
+        <td align="center" valign="middle" data-ItemId="#:AdmissionID#" title="#:RegistrationCode#">#:RegistrationCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:AdmissionID#" title="#:RollNumber#">#:RollNumber#</td>
+        <td align="center" valign="middle" data-ItemId="#:AdmissionID#" title="#:Name#">#:Name#</td>
+        <td align="center" valign="middle" data-ItemId="#:AdmissionID#" title="#:FatherName#">#:FatherName#</td>
+        <td style="padding: 0px;"><div class=""><input type="text" name="ObtainedMark" value="#:ObtainedMarksExam#" maxlength="5" style="width: 90px;"/></div></td>
+        <td style="padding: 0px;"><div class=""><input type="text" name="VerbalMark" value="#:VerbalMarksExam#"  maxlength="5" style="width: 90px;" /></div></td>
+
+
+
+        @*<td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-rate="#:AdmissionID#" data-type="Approve" data-UnitId="#:AdmissionID#" onclick="UpdatePriceItem(this)"><img src="../../images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" data-View="Disbale" title="@RHome.Delete" data-itemid="#:AdmissionID#" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+        </td>*@
+        <input class="PurchaseDetailId" type="hidden" value="#:AdmissionID#" />
+
+    </tr>
+
+</script>
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist';
+    var Culture = '@Culture';
+    var RegistrationNumbers = '@RHome.RegistrationNumbers';
+    var CultureType = '@Session["Lang"]';
+    var Action = '@RHome.Action';
+    var itemDeletemsg = '@RHome.ItemDeleteMsg'
+    var RoleNumber = '@RHome.Role  @RHome.Number'
+    var ServicesType = '@RHome.ServicesTypeTittle'
+    var TotalRate = '@RHome.TotalRate'
+    var NoRecordFound = '@RHome.NoRecordFound';
+    var FatherName = '@RHome.FatherName';
+    var StdName = '@RHome.StuName'
+    var TryAgainMsg = '@RHome.TryAgainMsg'
+    var ObtainedMarks = '@RHome.ObtainedMarks'
+    var VerbalNo = '@RHome.VerbalNumber'
+    var Number = '@RHome.INumber';
+
+</script>
+<script src="~/Scripts/InstitutionName/InstitutionExamGetMarkSubjectAddEdit.js"></script>

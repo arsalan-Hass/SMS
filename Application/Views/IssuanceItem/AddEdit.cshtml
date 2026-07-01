@@ -1,0 +1,344 @@
+﻿@model BusinessObject.Module.Settings.IssuanceItem
+@{
+    ViewBag.Title = RHome.IssuanceItemAddTitle;//ViewBag.Heading;
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    var Display = "";
+    var Query = Request.QueryString["ViewMode"];
+    var Title = "";
+
+    if (Query == "1")
+    {
+        Display = "none";
+        Title = RHome.ItemDetail;
+    }
+    else
+    {
+        Title = RHome.IssuanceItemAddTitle;
+    }
+    //ViewBag.Title = RHome.JobTitle + " " + RHome.AddEditTitle;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+        RtlClass = "k-rtl";
+    }
+
+}
+<div class="row">
+    @using (Ajax.BeginForm("AddEdit", "IssuanceItem", new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmSaveIssuanceItem", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.ItemIssuanceID)
+        @Html.HiddenFor(model => Model.RequestNumber, new { @id = "RequestNo" })
+        <div class="row page-title">
+            <h2 class="col-md-6 pageheading position-float-right" id="lbl_Heading"> @Title </h2>
+            <h2 class="col-md-3 pageheading position-float-right" id="lbl_Heading"></h2>
+            <div class="col-md-3 textright position-float-left" style="display:@Display">
+                <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveIssuanceItem()" id="ItemDetailsSave" data-priv="true" title="@RHome.Save"><img src="~/Images/plus-symbol.svg"></span>
+                <a href="#" style="display:none" onclick="ItemComplete()" id="ItemComplete" title="@RHome.Donebtn"> <span class="closeicon webprductsiconenroll webprductsicon" data-priv="true"><img src="~/Images/tick-symbol.svg"></span></a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 position-float-right">
+                <div class="row">                   
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.ItemIssuanceCode, new { @maxlength = "10", data_required = "true", @id = "ItemIssuanceCode", @class = "input__field input__field--yoshiko notChanged", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.IssuanceCountNo">@RHome.IssuanceCountNo</span>
+                            </label>
+                        </span>
+                    </div>
+                 
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.DepartmentID, new SelectList(ViewBag.ListDepartment, "Value", "Text"), "---Select---", new { @id = "Department", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetEmployee(this);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.DeptTitle*"></span>
+                        </span>
+
+                    </div>                    
+                </div>
+                <div class="row">                  
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.ItemID, new SelectList(ViewBag.ListItem, "Value", "Text"), "---Select---", new { @id = "ddItem", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetItemQuantity(this);" })
+                            @* @Html.TextBoxFor(model => Model.ItemID, new { @maxlength = "10", data_required = "true", @id = "ddItem", @class = "input__field input__field--yoshiko notChanged kendo-dropdown-custom DDRequired" })*@
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ItemName*"></span>
+                        </span>
+
+                    </div>
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.UnitMeasures, new SelectList(ViewBag.ListUnitMeasure, "Value", "Text"), "---Select---", new { @id = "UnitMeasures", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @readonly = true })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.UnitMeasures*"></span>
+                        </span>
+
+                    </div>
+                   
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 position-float-right">                        
+                            <span class="input input--yoshiko input--filled">
+                                @Html.TextBoxFor(model => Model.ItemInStock, new { @maxlength = "10", @id = "Stock", @class = "input__field input__field--yoshiko notChanged", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemInStock">@RHome.ItemInStock</span>
+                                </label>
+                            </span>
+                       
+                    </div>
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.IssuanceStockDate, new { @maxlength = "10", data_required = "true", @id = "IssuanceStockDate", @class = "input__field input__field--yoshiko notChanged datepicker"})
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.IssuanceStockDate*">@RHome.IssuanceStockDate*</span>
+                            </label>
+                        </span>
+                    </div>                
+                  
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.Quantity, new { @maxlength = "10", data_required = "true", @id = "Quantity", @class = "input__field input__field--yoshiko alpha-only notChanged", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POQuantity">@RHome.POQuantity</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.DiscountRate, new SelectList(ViewBag.ListDiscount, "Value", "Text"), "---Select---", new { @id = "Discounts", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "return GetDiscountsRate(this);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.IssuanceDiscount*"></span>
+                        </span>
+                    </div>                     
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.TotalAmount, new { @maxlength = "10", data_Total = 0, @id = "TotalAmount", @class = "input__field input__field--yoshiko notChanged", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POTotal">@RHome.POTotal</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.IssuanceProcess, new SelectList(ViewBag.ListCurrency, "Value", "Text"), "---Select---", new { @id = "IssuanceProcess", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @onchange = "return GetAmountReceived(this);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ItemIssuanceProcess*"></span>
+                        </span>
+                    </div>  
+                               
+
+                </div>
+
+                <div class="row">   
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko urdu-input">
+                            @Html.TextBoxFor(model => Model.IssuanceAmountReceived, new { @maxlength = "10", @id = "AmountReceived", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off"})
+                            <label class="input__label input__label--yoshiko" for="Last Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.IssuanceAmountReceived*">@RHome.IssuanceAmountReceived*</span>
+                            </label>
+                        </span>
+                    </div>  
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko urdu-input">
+                            @Html.TextBoxFor(model => Model.IssuanceReceiptNo, new { data_required = "true", @id = "IssuanceReceiptNo", @maxlength = "50", @class = "input__field input__field--yoshiko alpha-only notChanged", autocomplete = "off" })<label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.IssuanceReceiptNo">@RHome.IssuanceReceiptNo</span>
+                            </label>
+                        </span>
+                    </div>                    
+                               
+                    
+                   
+                                                         
+                </div>
+                <div class="row">  
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.ApprovedBy, new SelectList(ViewBag.ListEmployeeIssuer, "Value", "Text"), "---Select---", new { @id = "ApprovedBy", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ItemProvider*"></span>
+                        </span>
+
+                    </div>      
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.IssuedTo, new SelectList(ViewBag.ListEmployee, "Value", "Text"), "---Select---", new { @id = "RequestBy", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.IssuanceReceived*"></span>
+                        </span>
+
+                    </div>   
+                           
+                    
+                </div>
+                <div class="row">
+                    <div class="col-md-6 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextAreaFor(model => Model.Explanation, new { @id = "Explanation", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Explanation">@RHome.Explanation</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+           
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 addrep position-float-right">
+
+
+
+            </div>
+        </div>
+
+    }
+    <div style="display:@Display">
+        <div class="row page-title" style="margin-top: 20px;">
+            <div class="position-float-right col-md-6  col-lg-6 col-sm-12">
+                <h2 class="pageheading">@RHome.POItemTitle</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 tableprntdiv data-tables @RtlClass">
+                <div>
+                    <div id="IssuanceItemgrid"></div>
+                </div>
+                <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="ItemConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="CustomItemAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="IssuanceItemTemplate">
+
+    <tr class="pointer table" data-id="#:ItemIssuanceID #">
+
+        @*<td align="center" valign="middle" class="withoutstatus">
+                <input type="checkbox" id="#:EmployeeId #" name="radio-group" class="clsAction">
+                <label for="#:EmployeeId #"></label>
+            </td>*@
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:ItemName#">#:ItemName#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:Quantity#">#:Quantity#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:TotalAmount#">#:TotalAmount#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:UserLoginID#">#:UserLoginID#</td>
+        @*<td align="center" valign="middle" data-ItemId="#:PurchaseOrderMasterID #" onclick="EmployeeClickEvent(this)" title="#:CreatedDate#">#:CreatedDate#</td>*@
+        @*<td align="center" valign="middle" data-ItemId="#:PurchaseOrderMasterID #" onclick="EmployeeClickEvent(this)" title="#:UserLoginID#">#:UserLoginID#</td>*@
+        @*<td valign="middle" onclick="DivisionClickEvent(this)" data-ItemId="#:PurchaseOrderMasterID #" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "MM/dd/yyyy")#</td>*@
+
+        @*<td class="text-rightuser">
+                <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:PurchaseOrderDetailId #" onclick="EmployeeClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+                <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:PurchaseOrderDetailId #" onclick="ConfirmDeleteEmployee(this)"><img src="../../Images/close.svg"></span>
+
+            </td>*@
+        <input class="PurchaseDetailId" type="hidden" value="#:ItemIssuanceID #" />
+
+    </tr>
+
+</script>
+
+<script>
+    @*// var userid__ = '@Model.UserID';*@
+
+    var Employee = '@Html.Raw(Json.Encode(ViewBag.ListEmployee))';
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    console.log(UnsaveChangesMsg);
+    var Itemtype = "@RHome.ItemTypeLable";
+    var ItemSubtype = "@RHome.ItemSubTypeLable";
+    var ItemName = "@RHome.ItemName";
+    var Qunatity = "@RHome.POQuantity";
+    var Unit = "@RHome.UnitLable";
+    var Division = "@RHome.BranchTitle";
+    var Depart = "@RHome.DeptTitle";
+    var job = "@RHome.JobTitle";
+    var Msg1 = "@RHome.IssuanceItemQuantityMsg1";
+    var Msg2 = "@RHome.IssuanceItemQuantityMsg2";
+    var IssuanceItemAddTitle = "@RHome.IssuanceItemAddTitle";
+    var Quanity = "@RHome.Quanity";
+    var Issueby = "@RHome.Issueby";
+    var IssuedItemMsg = '@RHome.IssueItemMsg'
+    var TotalAmount = '@RHome.TotalAmount'
+    var Approval = '@RHome.Approval'
+    var ItemStockMsg = '@RHome.ItemStockMsg'
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var Culture = '@Culture';
+    var OrderDate = '@ViewBag.OrderDate';
+    var Borrowed = '@RHome.Borrowed'
+
+</script>
+<script src="~/Scripts/IssuanceItem/IssuanceItemAddEdit.js"></script>

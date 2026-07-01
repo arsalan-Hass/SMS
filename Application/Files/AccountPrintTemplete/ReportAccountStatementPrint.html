@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction: ltr;font-family: 'Tagesschrift';">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px ;    direction: rtl; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr class="row">
+            <td width="10%" rowspan="4" valign="top">
+                <img src="http://54.69.16.204:817/Images/logo.png" style="margin:0px 0px 0px 0px" /><br>
+                <br>
+                <br>
+            </td>
+            <td width="20%" rowspan="4" valign="top" style="text-align: end;direction: ltr;">
+
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;"> Statement Date :  {Issuedate}</strong>
+                <br>
+                <br>
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">  From Date :  {Startdate}</strong>
+                <br>
+                <br>
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">  To Date  :  {Enddate}</strong>
+                <br>
+                <br>
+            </td>
+            <td width="30%" height="41" style="text-align:center;padding-right:80px;">
+                <h1>Jamia Urwa Tul Wusqa</h1>
+                <h1>  {Statement} </h1>
+                <br>
+                <br>
+            </td>
+
+            <td width="30%" rowspan="4" valign="top" style="text-align: left;direction: ltr; align-content:flex-start">
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;padding-left:5px;"> Account Title :  {AccountTitle}</strong>
+                <br>
+                <br>
+                <strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;padding-left:5px;"> Account Number :  {AccountNumber}</strong>
+                <br>
+                <br>
+                <br>
+                <br>
+            </td>
+        </tr>
+    </table>
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="8%" style="text-align: center;"><h4> SrNo<br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4> TranDate<br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4>Outref</h4></td>
+                                <td width="8%" style="text-align: center;"><h4>DescriptionRefrence</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> Withdrawals</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> Deposits</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> Balance</h4></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {td}
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <br />
+    <table width='600' border='0' align='right' cellpadding='0' cellspacing='0' style='font-family:Tagesschrift'>
+
+        <tr>
+            <td align='left' style='text-align: left;padding: 10px; direction:ltr'>
+                <div style='padding-left:12px; position: absolute; bottom:-5px; left:17px'>Report No :{ReportNo}</div>
+            </td>
+        </tr>
+        <tr>
+            <td align='left' style='text-align: left;padding: 10px; direction:ltr'>
+                <div style='padding-left:12px; position: absolute; bottom:-5px; left:17px'>Report No :{ReportNo}</div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

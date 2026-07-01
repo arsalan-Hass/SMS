@@ -1,0 +1,280 @@
+﻿@model BusinessObject.Module.Account.CashWithdrawal
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.AddCashWithdrawal2;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("CashWithdrawalAddEdit", "Account", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveCashWithdrawal", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.CashWithdrawals.CashWithDrawalID)
+        @Html.HiddenFor(model => Model.CashWithdrawals.Acc_Trans_ID)
+
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left rtl-float">
+                    <a href="#/" onclick="CustomSignatures()" data-priv="true" title="@RHome.Signature">                                         <span class="Signatureicon webprductsiconenroll webprductsicon"><img src="~/Images/signature.png"></span></a>
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveCashWithdrawal()" data-priv="true" id="CashWithdrawalDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel">                                               <span class="closeicon                                    webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashWithdrawals.CashWithDrawalCode, new { data_required = "false", @id = "CashWithdrawalCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                                </label>
+                            </span>
+                        </div>
+
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @if (Model.CashWithdrawals != null && Model.CashWithdrawals.CashWithDrawal_DateTime != null)
+                                {
+                                    @Html.TextBoxFor(model => Model.CashWithdrawals.CashWithDrawal_DateTime, new { @id = "FeeCollect_Date", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(model => Model.CashWithdrawals.CashWithDrawal_DateTime, new { data_required = "true", @id = "CashWithdrawalNumber", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                                } <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{var selectList_type = new SelectList(new List<SelectListItem>
+                    {new SelectListItem { Text = RHome.GeneralLedgerAccount, Value = "GLAccount" },                                              new SelectListItem { Text = RHome.CUAccount, Value = "CUAccount" }, }, "Value", "Text");}
+                                @Html.DropDownListFor(model => Model.CashWithdrawals.CashWithdrawalType, selectList_type, "--Select--", new { data_required = "true", @id = "CashWithdrawalType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate                                    kendo-dropdown-label-custom" data-content="@RHome.Type*"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashWithdrawals.AccountNumber, new { data_required = "true", @id = "AccountNumber", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10, onkeyup = "FetchAccountNumber(this.value);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber*">@RHome.AcctNumber*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashWithdrawals.AccountTitle, new { data_required = "true", @id = "AccountTitle", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 15, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4  position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashWithdrawals.Amount, new { data_required = "true", @id = "Amount", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount*">@RHome.Amount*</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div id="div_CompanyType" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{
+                                    var selectList2 = new SelectList(
+                                        new List<SelectListItem>
+                                        {
+                                    new SelectListItem {Text = @RHome.Cheque, Value = "Cheque"},
+                                        new SelectListItem {Text = @RHome.Slip, Value = "Slip"},
+                                        new SelectListItem {Text = @RHome.PaymentVoucher, Value = "PaymentVoucher"},
+
+                                        }, "Value", "Text");
+                                }
+                                @Html.DropDownListFor(model => Model.CashWithdrawals.WithdrawalInstrument_Type, selectList2, "--Select--", new { data_required = "true", @id = "WithdrawalInstrument_Type", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate                                    kendo-dropdown-label-custom" style="margin-top: -7px;" data-content="@RHome.withdrawalInstru*"></span>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashWithdrawals.Cheque_SlipNo, new { data_required = "true", @id = "CashWithdrawal_Slip", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 20 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Cheque/@RHome.Slip/@RHome.Voucher  @RHome.Number*">@RHome.Cheque/@RHome.Slip/@RHome.Voucher @RHome.Number*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @if (Model.CashWithdrawals != null && Model.CashWithdrawals.CheckSlip_Date != null)
+                                {
+                                    @Html.TextBoxFor(model => Model.CashWithdrawals.CheckSlip_Date, new { data_required = "true", @id = "CheckSlip_Date", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(model => Model.CashWithdrawals.CheckSlip_Date, new { data_required = "true", @id = "CheckSlip_Date", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                                } <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Cheque / @RHome.Slip / @RHome.Voucher @RHome.ki @RHome.Date">@RHome.Cheque / @RHome.Slip / @RHome.Voucher @RHome.ki  @RHome.Date</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashWithdrawals.Narration, new { @id = "Narration", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 30 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Narration">@RHome.Narration</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.CashWithdrawals.Reason_Purpose, new { @id = "Reason_Purpose", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 30 })
+
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Purpose">@RHome.Purpose</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.AccountBalance, new { @id = "AccountBalance", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 30, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AccountBalance">@RHome.AccountBalance</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.CashWithdrawals.CurrencyID, new SelectList(Model.Currency, "CurrencyID", "CurrencyCode", 231), "--Select--", new { @id = "CurrencyID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom pointernone", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate                                    kendo-dropdown-label-custom" data-content="@RHome.Currency"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                                    }
+</div>
+
+<div id="CustomCashWithdrawalAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok                                             ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="CustomSignatures" class="modal fade" role="dialog">
+    <div class="modal-dialog2">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="divAlertMessage"></div>
+                        <div class="row" id="divAlertSignature">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-1" class="signature-pad" width=100 height=100></canvas>
+                                        <div id="divsignature-pad-1" class="signature-pad" width="100" height="100" style="display:none"><img src="" /></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-2" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-2" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-3" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-3" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div style="background:#f5f5f5;">
+                                        <canvas id="signature-pad-4" class="signature-pad" width=400 height=200></canvas>
+                                        <div id="divsignature-pad-4" class="signature-pad" width="400" height="200" style="display:none"><img src="" /></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok                                             ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var CashWithdrawalID = ""; var CashWithdrawalType = "";}
+@if (Model.CashWithdrawals != null) { CashWithdrawalID = Model.CashWithdrawals.CashWithDrawalID.ToString(); CashWithdrawalType = Model.CashWithdrawals.CashWithDrawalID.ToString(); }
+
+<script>
+    var CashWithdrawalID_ = '@CashWithdrawalID';
+    var CashWithdrawalCode_ = '@CashWithdrawalType';
+    var Culture = '@Culture';
+
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var MsgAccountExitsNot_ = '@RHome.MsgRightAccount'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var TryAgainMsg_ = '@RHome.TryAgainMsg';
+    var PageType_ = '@ViewBag.Page';
+</script>
+
+<script src="~/Scripts/Accounts/CashWithdrawalAddEditForeign.js"></script>
+<script src="~/Content/AdminPortalTheme/assets/js/signature_pad.min.js"></script>

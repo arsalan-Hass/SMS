@@ -1,0 +1,100 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.MilkSaleList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.MilkSaleList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/MilkSaleConsumption/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+       </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListMilkSale"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+<div id="CustomAlertProjectDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="MilkSaleListTemplate">
+
+    <tr class="pointer table" data-id="#:MilkSaleConsumptionID#">
+       
+        <td align="center" valign="middle" data-ItemId="#:MilkSaleConsumptionID#" onclick="ClickEvent(this)" title="#:MilkSaleConsumptionCode#">#:MilkSaleConsumptionCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:MilkSaleConsumptionID#" onclick="ClickEvent(this)" title="#:MilkSaleConsumptionTime#">#:MilkSaleConsumptionTime#</td>
+        <td align="center" valign="middle" data-ItemId="#:MilkSaleConsumptionID#" onclick="ClickEvent(this)" title="#:MilkSaleConsumptionDateTime#">#:kendo.toString(kendo.parseDate(MilkSaleConsumptionDateTime), "MM/dd/yyyy")#</td>
+        <td align="center" valign="middle" data-ItemId="#:MilkSaleConsumptionID#" onclick="ClickEvent(this)" title="#:MilkSaleConsumptionQty#">#:MilkSaleConsumptionQty#</td>
+        <td align="center" valign="middle" data-ItemId="#:MilkSaleConsumptionID#" onclick="ClickEvent(this)" title="#:MilkSaleConsumptionUser#">#:MilkSaleConsumptionUser#</td>
+        <td align="center" valign="middle" data-ItemId="#:MilkSaleConsumptionID#" onclick="ClickEvent(this)" title="#:MilkSaleConsumptionStaffName#">#:MilkSaleConsumptionStaffName#</td>
+        
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:MilkSaleConsumptionID#" onclick="ClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:MilkSaleConsumptionID#" onclick="ConfirmDeleteMilkSale(this)"><img src="../../Images/close.svg"></span>
+        </td>
+        <input class="clsItemID" type="hidden" value="#:MilkSaleConsumptionID#" />
+
+    </tr>
+
+</script>
+
+<script>
+    var MilkCode = "@RHome.MilkCode";
+    var Time = "@RHome.Time";
+    var Buyer = "@RHome.PoItemReceiveEmployee"
+    var Dates = "@RHome.Date";
+    var POQty = "@RHome.POQty";
+    var SelectRole = "@RHome.SelectRole";
+    var DeleteMsg = "@RHome.PODeleteOrder"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var NoRecordFound = '@RHome.NoRecordFound';
+
+</script>
+<script src="~/Scripts/MilkSaleConsumption/MilkSaleConsumptionList.js"></script>
+

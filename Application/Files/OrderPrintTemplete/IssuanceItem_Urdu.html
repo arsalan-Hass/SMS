@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+  
+    <style>
+           @font-face {
+font-family: 'Tagesschrift';
+src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+}
+
+body{
+font-family: 'Tagesschrift';
+}
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+         h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        } h4, h1 {
+            margin: 10px 0px;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+           h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction: rtl;font-family: 'Tagesschrift';">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr>
+            <td width="30%" rowspan="4" valign="top"><img src="http://54.69.16.204:817/Images/logo.png" style="margin:0px 0px 0px 0px" /></td>
+          <td style="text-align: center;"><h1> جامعۃ العروۃ الوثقی</h1></td>
+            <!--<td width="60%">&nbsp;</td>-->
+            <td width="30%" style="text-align: left;direction: ltr;"><strong style="border-bottom: 1px solid #ccc; padding-bottom: 5px;"> تاریخ رپورٹ :  {IssuedCurrentdate}</strong></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"><h1>اشیاء کی گزشتہ فراہمی </h1></td>
+        </tr>
+    </table>
+   
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+                <td valign="top">
+                    <div class="export-table">
+                        <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                            <thead>
+                                <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                    <td width="6%" style="text-align: center;"><h4> نمبر شمار</h4></td>
+                                    <td width="10%" style="text-align: center;"><h4> فراہمی نمبر</h4></td>
+                                    <td width="10%" style="text-align: center;"><h4> تاریخ فراہمی</h4></td>
+                                    <td width="15.0%" style="text-align: center;"><h4> تفصیل اشیاء</h4></td>
+                                    <td width="7.0%" style="text-align: center;"><h4> مقدار</h4></td>
+                                    <td width="7.0%" style="text-align: center;"><h4>پیمانہ</h4></td>
+                                    <td width="8.0%" style="text-align: center;"><h4>قیمت</h4></td>
+                                    <td width="9.0%" style="text-align: center;"><h4>اشیاءکی کل قیمت</h4></td>
+                                    <td width="8.0%" style="text-align: center;"><h4> رسید نمبر</h4></td>
+                                    <td width="10.0%" style="text-align: center;"><h4> وصول کنندہ</h4></td>
+                                    <td width="7.0%" style="text-align: center;"><h4>محکمہ</h4></td>
+                                    <td width="10.0%" style="text-align: center;"><h4> فراہم کنندہ</h4></td>
+                                    <td width="11.0%" style="text-align: center;"><h4>ڈیٹا انٹری آپریٹر</h4></td>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {td}
+                                <tr colspan="13">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="border-bottom: 1px solid #ccc;">
+                                        <tr>
+                                            <td width="16%" align="right" style="text-align: right;padding: 10px; direction:rtl"><h4>(کل رقم حروف میں) :</h4></td>
+                                            <td width="60%" style="text-align: right; font-style:normal; font-size:20px; color: black ;padding: 10px;"><h4>{TotalAmountInWords}  روپے</h4></td>
+                                            <td width="10%" style="text-align: right;padding: 10px;"><h4>کل قیمت (روپے ):</h4(></td>
+                                            <td width="35%" style="text-align: right;padding: 10px;"><h4>-/  {TotalAmount}</h4></td>
+                                        </tr>
+                                    </table>
+                                </tr>
+                            </tbody>
+
+                        </table>                        
+                    </div>
+                </td>
+            </tr>
+        </table>
+  
+
+        <!--<table width="100%" border="0" cellspacing="0" cellpadding="0" style="border-bottom: 1px solid #ccc;">
+           
+        </table>-->
+        <br />
+
+</body>
+</html>

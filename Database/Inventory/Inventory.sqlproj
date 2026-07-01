@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>Inventory</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{6116fb63-9e61-4038-9564-6dfe63466990}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>Inventory</RootNamespace>
+    <AssemblyName>Inventory</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo" />
+    <Folder Include="dbo\Functions" />
+    <Folder Include="dbo\Stored Procedures" />
+    <Folder Include="dbo\Tables" />
+    <Folder Include="dbo\User Defined Types" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Functions\GetLookupText.sql" />
+    <Build Include="dbo\Functions\ProductPriceCalculate.sql" />
+    <Build Include="dbo\Functions\ProductPriceCalculatetest.sql" />
+    <Build Include="dbo\Functions\PromoCode_Check_Unique.sql" />
+    <Build Include="dbo\Functions\SplitString.sql" />
+    <Build Include="dbo\Stored Procedures\Export_GetUsers.sql" />
+    <Build Include="dbo\Stored Procedures\ExportAlerts.sql" />
+    <Build Include="dbo\Stored Procedures\Get_FilterData.sql" />
+    <Build Include="dbo\Stored Procedures\Get_LookupValueId_Text.sql" />
+    <Build Include="dbo\Stored Procedures\Get_SavedSearchByEntityAndUser.sql" />
+    <Build Include="dbo\Stored Procedures\GetActivities.sql" />
+    <Build Include="dbo\Stored Procedures\GetAlerts.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllUsers.sql" />
+    <Build Include="dbo\Stored Procedures\GetApiSettings.sql" />
+    <Build Include="dbo\Stored Procedures\GetEmailTemplates.sql" />
+    <Build Include="dbo\Stored Procedures\GetFilterDataActivity.sql" />
+    <Build Include="dbo\Stored Procedures\GetGeneralSetting.sql" />
+    <Build Include="dbo\Stored Procedures\GetMenuByPrivilages.sql" />
+    <Build Include="dbo\Stored Procedures\GetRecentAlerts.sql" />
+    <Build Include="dbo\Stored Procedures\GetUtilities.sql" />
+    <Build Include="dbo\Stored Procedures\LookupTypeCheck.sql" />
+    <Build Include="dbo\Stored Procedures\Save_UserPrivledges.sql" />
+    <Build Include="dbo\Stored Procedures\SaveActivityLog.sql" />
+    <Build Include="dbo\Stored Procedures\SaveGeneralSetting.sql" />
+    <Build Include="dbo\Stored Procedures\SaveSearch.sql" />
+    <Build Include="dbo\Stored Procedures\SearchErcotAddress.sql" />
+    <Build Include="dbo\Stored Procedures\User_Role_Privileges.sql" />
+    <Build Include="dbo\Stored Procedures\UsersAutoFillSearch.sql" />
+    <Build Include="dbo\Tables\ActivityLog.sql" />
+    <Build Include="dbo\Tables\ErrorLog.sql" />
+    <Build Include="dbo\Tables\Forms.sql" />
+    <Build Include="dbo\Tables\LookupType.sql" />
+    <Build Include="dbo\Tables\Menu.sql" />
+    <Build Include="dbo\Tables\MenuDetail.sql" />
+    <Build Include="dbo\Tables\Notification.sql" />
+    <Build Include="dbo\Tables\PastSearch.sql" />
+    <Build Include="dbo\Tables\Privileges.sql" />
+    <Build Include="dbo\Tables\Roles.sql" />
+    <Build Include="dbo\Tables\Users.sql" />
+    <Build Include="dbo\User Defined Types\Add_StudentLanguages.sql" />
+    <Build Include="dbo\User Defined Types\Add_TeacherLanguages.sql" />
+    <Build Include="dbo\User Defined Types\Add_Update_UserRolePrivileges.sql" />
+    <Build Include="dbo\User Defined Types\Course_Documents.sql" />
+    <Build Include="dbo\Tables\Units.sql" />
+    <Build Include="dbo\Tables\Supplier.sql" />
+    <Build Include="dbo\Tables\Section.sql" />
+    <Build Include="dbo\Tables\PurchaseOrderMaster.sql" />
+    <Build Include="dbo\Tables\PurchaseOrderDetail.sql" />
+    <Build Include="dbo\Tables\Project.sql" />
+    <Build Include="dbo\Tables\JobTitle.sql" />
+    <Build Include="dbo\Tables\ItemType.sql" />
+    <Build Include="dbo\Tables\ItemSubType.sql" />
+    <Build Include="dbo\Tables\Items.sql" />
+    <Build Include="dbo\Tables\ItemIssuance.sql" />
+    <Build Include="dbo\Tables\Employee.sql" />
+    <Build Include="dbo\Tables\Documents.sql" />
+    <Build Include="dbo\Tables\Division.sql" />
+    <Build Include="dbo\Tables\Department.sql" />
+    <Build Include="dbo\Stored Procedures\UpdateMasterStatus.sql" />
+    <Build Include="dbo\Stored Procedures\UpdateItemStatus.sql" />
+    <Build Include="dbo\Stored Procedures\SavePurchase_Order.sql" />
+    <Build Include="dbo\Stored Procedures\GetUnitCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetSupplierCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetSectionCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetRefrenceByEmployee.sql" />
+    <Build Include="dbo\Stored Procedures\GetPurchaseOrderCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetProjectCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetOrderDatailForPrint.sql" />
+    <Build Include="dbo\Stored Procedures\GetJobTitleCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetItemTypeCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetItemSubTypeCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetitemCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetEmployeeCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetDivisionCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetDepartmentCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllUnits.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllSections.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllReceivedOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllReceivedDetailOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllPurchaseMasterOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllPurchaseDetailOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllProjects.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllJobTitle.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllItemType.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllItemSubType.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllItems.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllIssuanceItem.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllEmployees.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllDocuments.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllDivision.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllDepartments.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllApproveOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllApproveDetailOrder.sql" />
+    <Build Include="dbo\Tables\ItemIssuanceMaster.sql" />
+    <Build Include="dbo\Stored Procedures\SaveIssuanceItem.sql" />
+    <Build Include="dbo\Stored Procedures\GetItemIssuanceCount.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllPaymentOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllPaymentDetailOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllItemIssuanceMaster.sql" />
+    <Build Include="dbo\Stored Procedures\GetTotalItems.sql" />
+    <Build Include="dbo\Stored Procedures\GetTotalAmountOfItems.sql" />
+    <Build Include="dbo\Stored Procedures\GetTopReceipt.sql" />
+    <Build Include="dbo\Stored Procedures\GetTopIssuance.sql" />
+    <Build Include="dbo\Stored Procedures\GetNoOfItems.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllPendingOrders.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllPendingOrderDetail.sql" />
+    <Build Include="dbo\Stored Procedures\ReportEmployeer.sql" />
+    <Build Include="dbo\Stored Procedures\OrderSummaryReport.sql" />
+    <Build Include="dbo\Stored Procedures\OrderDetailReport.sql" />
+    <Build Include="dbo\Stored Procedures\IssuanceReport.sql" />
+    <Build Include="dbo\Stored Procedures\ExportItems.sql" />
+    <Build Include="dbo\Stored Procedures\GetTopPendingOrders.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllGenerateMasterOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetAllGenerateDetailOrder.sql" />
+    <Build Include="dbo\Stored Procedures\GetIssuanceItemPrint.sql" />
+    <Build Include="dbo\Stored Procedures\MergeApproveOrderSP.sql" />
+    <Build Include="dbo\Stored Procedures\GetPendingPaymentPrintDetail.sql" />
+    <Build Include="dbo\Stored Procedures\GetPaymentPrintDetail.sql" />
+    <Build Include="dbo\Stored Procedures\GetGeneratePrintDetail.sql" />
+    <Build Include="dbo\Stored Procedures\GetApprovedPrintDetail.sql" />
+    <Build Include="dbo\Tables\IssuanceReturn.sql" />
+    <Build Include="dbo\Stored Procedures\AddReturnItems.sql" />
+    <Build Include="dbo\Stored Procedures\UpdateReceivedQuanity.sql" />
+  </ItemGroup>
+</Project>

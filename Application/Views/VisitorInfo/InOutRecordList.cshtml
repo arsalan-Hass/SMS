@@ -1,0 +1,146 @@
+﻿@{
+
+    ViewBag.Title = RHome.InOutRecordsList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-4  col-lg-4 col-sm-8">        <h2 class="pageheading"> @RHome.InOutRecordsList</h2></div>
+    <div class="position-float-left col-md-6 col-lg-8 col-sm-7 textright">
+        <a href="~/VisitorInfo/InOutRecordAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        @*<span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="FindAttendanceRecordInfoImportDoc(this);" data-priv="true" id="ItemImportFilter" title="@RHome.DataImport"><img src="~/Images/cloud-computing.svg"></span>*@
+        @*<span class="cloudicon1 webprductsicon webprductsiconenroll newiconpromo" onclick="btnRegInfosDocExport_onclick();" data-priv="true" id="ActionButtonExport" title="@RHome.DataExport"><img src="/Images/cloud-computing1.png"></span>*@
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListInOutRecordInfo"></div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertInOutRecordInfoDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="InOutRecordInfoAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* Unit List Template PopUp *@
+
+<script type="text/x-kendo-template" id="InOutRecordInfoListTemplate">
+
+
+     # var _statusclass = ''; #
+
+    #  if (InOutRecordStatusType == "Arrival" || InOutRecordStatusType == "آمد") {#
+    #_statusclass = "statusactive";#
+    #  } else {#
+    #_statusclass = "statusinactive";#
+    #  } #
+
+    <tr class="pointer table" data-id="#:InOutRecordID#">
+
+        <td align="center" class="#:_statusclass#" valign="middle" data-ItemId="#:InOutRecordID#" title="#:InOutRecordStatusType#">#:InOutRecordStatusType#</td>
+        <td align="center"  valign="middle" data-ItemId="#:InOutRecordID#" title="#:InOutRecordSystemCode#">#:InOutRecordSystemCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:InOutRecordID#" title="#:InOutRecordCardNumber#">#:InOutRecordCardNumber#</td>
+        <td align="center" valign="middle" data-ItemId="#:InOutRecordID#" title="#:InOutRecordName#">#:InOutRecordName#</td>
+        <td align="center" valign="middle" data-ItemId="#:InOutRecordID#" title="#:InOutRecordDeptName#">#:InOutRecordDeptName#</td>
+        <td align="center" valign="middle" data-ItemId="#:InOutRecordID#" title="#:InOutRecordDataType#">#:InOutRecordDataType#</td>
+        <td align="center" valign="middle" data-ItemId="#:InOutRecordID#" title="#:InOutRecordStatusAffairs#">#:InOutRecordStatusAffairs#</td>
+        <td class="text-rightuser" style="padding-left:3em">
+            <span class="messageicon iconcsschange newmsgicon" title="@RHome.Edit"   data-ItemId="#:InOutRecordID#" onclick="InOutRecordInfoClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon iconcsschange newmsgicon bg-red" title="@RHome.Delete"   data-ItemId="#:InOutRecordID#" onclick="ConfirmDeleteInOutRecordInfo(this)"><img src="../../Images/close.svg"></span>
+        </td>
+        <input class="StudentInfoId" type="hidden" value="#:InOutRecordID#" />
+    </tr>
+</script>
+<script>
+
+    var Code = "@RHome.Code";
+    var DeptTitle = "@RHome.DeptTitle";
+    var StuName = "@RHome.StuName";
+    var Name = "@RHome.Name";
+    var Father2 = "@RHome.FatherName";
+    var Email = "@RHome.Email";
+    var Dates = "@RHome.Date";
+    var itemCreateddate = "@RHome.DOB";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemDeleteMsg"
+    var updateMsg = "@RHome.Empupdate"
+    var StudentInfoDeleteMsg = "@RHome.EmpDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var UserUpdate = "@RHome.UserUpdate";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var GenderMsg = '@RHome.GenderMsg'
+    var JamiaLocation = '@RHome.JamiaLocation'
+    var CardNo = '@RHome.CardNo'
+    var CardNo = '@RHome.CardNo'
+    var WorkersCode = '@RHome.WorkersCode'
+    var Verifier = '@RHome.Verifier'
+    var Status = '@RHome.Status';
+    var Pending = '@RHome.Check';
+    var CardType = '@RHome.Card  @RHome.Type'
+    var PersonalesAffairs = '@RHome.PersonalesAffairs / @RHome.AdministrativosAffairs';
+</script>
+<script src="~/Scripts/VisitorInfo/InOutRecordList.js"></script>

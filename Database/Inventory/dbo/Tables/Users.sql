@@ -1,0 +1,25 @@
+﻿CREATE TABLE [dbo].[Users] (
+    [UserID]            INT            IDENTITY (1, 1) NOT NULL,
+    [FirstName]         NVARCHAR (50)  NOT NULL,
+    [MiddleName]        NVARCHAR (50)  NULL,
+    [LastName]          NVARCHAR (50)  NOT NULL,
+    [Email]             NVARCHAR (50)  NOT NULL,
+    [UserLoginID]       NVARCHAR (MAX) NULL,
+    [Password]          NVARCHAR (50)  NOT NULL,
+    [RoleID]            INT            NOT NULL,
+    [Status]            NVARCHAR (50)  NOT NULL,
+    [CreatedBy]         INT            NULL,
+    [CreatedDate]       DATETIME       NULL,
+    [ModifiedBy]        INT            NULL,
+    [ModifiedDate]      DATETIME       NULL,
+    [isDeleted]         BIT            CONSTRAINT [DF_Users_isDeleted] DEFAULT ((0)) NULL,
+    [LoginAttempts]     INT            NULL,
+    [IsLocked]          BIT            NULL,
+    [PhoneNo]           NVARCHAR (50)  NULL,
+    [LastLogin]         DATETIME       NULL,
+    [ProfilePictureURL] TEXT           NULL,
+    [IsMaster]          BIT            CONSTRAINT [DF_Users_IsMaster] DEFAULT ((0)) NULL,
+    CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED ([UserID] ASC),
+    CONSTRAINT [FK_Users_Roles] FOREIGN KEY ([RoleID]) REFERENCES [dbo].[Roles] ([RoleID])
+);
+

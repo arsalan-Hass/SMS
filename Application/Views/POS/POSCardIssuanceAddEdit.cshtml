@@ -1,0 +1,251 @@
+﻿@model BusinessObject.Module.POS.POSCardIssuance
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.POSCardIssuance;
+    if (ViewBag.Page == "Edit")
+    {
+        //DivShow = "show";
+        //ActionbuttonDiv = "col-lg-6 col-md-6";
+        //TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("POSCardIssuanceAddEdit", "POS", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSavePOSCardIssuance", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.POSCardIssuances.CardIssuancePOSID)
+
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SavePOSCardIssuance()" data-priv="true" id="POSDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.CardIssuancePOSCode, new { data_required = "false", @id = "POSCardIssuanceCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.Code</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.CardNumber, new { data_required = "true", @id = "CardNumber", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10, onfocusout = "FetchCardNumber(this);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CardNo">@RHome.CardNo</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div style="margin-top:25px;display: flex;flex-direction: row;align-items: center;justify-content: center;" class="col-md-4 typechecking position-float-right">
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" style="font-weight: bold;font-size: large;" data-content="@RHome.CreditPermission">@RHome.CreditPermission</span>
+                            </label>
+                            <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.Yes</span>
+                            <label class="switch">
+                                @if (Model.POSCardIssuances.CardIssuancePOSID == 0 || Model.POSCardIssuances.POSCreditType == "YES")
+                                {
+                                    @Html.CheckBox("isChecked", true, new { @class = "notChanged" })
+                                }
+                                else if (Model.POSCardIssuances.POSCreditType == "NO")
+                                {
+                                    @Html.CheckBox("isChecked", false, new { @class = "notChanged" })
+                                }
+                                <span class="slider round"></span>
+                            </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.No</span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.BankAccNo, new { data_required = "true", @id = "AccountNumber", @class = "input__field input__field--yoshiko", @maxlength = 10, @onchange = "return FetchByAccountNumber(this);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.BankAccountNumber*">@RHome.BankAccountNumber*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.UserName, new { data_required = "true", @id = "UserName", @class = "input__field input__field--yoshiko notChanged disablefield", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @{if (Model.POSCardIssuances.UserType != null)
+                                    {
+                                        @Html.DropDownListFor(model => Model.POSCardIssuances.UserType, new SelectList(ViewBag.ListAccountType, "Value", "Text", Model.POSCardIssuances.UserType), "--Select--", new { @id = "UserType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+
+                                    }
+                                    else
+                                    {
+                                        @Html.DropDownListFor(model => Model.POSCardIssuances.UserType, new SelectList(ViewBag.ListAccountType, "Value", "Text"), "--Select--", new { @id = "UserType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+
+                                    }
+
+                                }
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.AcctType"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.UserCode, new { @id = "UserCode", @class = "input__field input__field--yoshiko notChanged", @maxlength = 10, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ReferenceCodeNumber*">@RHome.ReferenceCodeNumber*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.POSNIC, new { @id = "POSNIC", data_required = "false", @maxlength = "15", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @onblur = "return checkNICNO1(this.value, '" + RHome.NIC + "',  'POSNIC');" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.NIC2">@RHome.NIC2</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.POSCreditAmount, new { @id = "POSCreditAmount", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 9 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CreditAmount">@RHome.CreditAmount</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <br />
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.CardIssueDate, new { @maxlength = "10", data_required = "true", @id = "CardIssueDate", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateOfIssued">@RHome.DateOfIssued</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.CardExpiryDate, new { @maxlength = "10", data_required = "true", @id = "CardExpiryDate", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.POSCardIssuances.CardIssuanceCharges, new { data_required = "true", @id = "ChequeBookCharges", @class = "input__field input__field--yoshiko notChanged ", onkeypress = "return DigitsOnly(event)", @maxlength = 10 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ServiceCharges*">@RHome.ServiceCharges*</span>
+                                </label>
+                            </span>
+                        </div>
+                        
+                    </div>
+                    <div class="row">                                                                  
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextAreaFor(model => Model.POSCardIssuances.Remarks, new { @id = "Remarks", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 15 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Remark2">@RHome.Remark2</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                                    }
+</div>
+
+<div id="CustomAlertPOSDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomPOSCardIssuanceAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var POSCardIssuanceID = ""; var POSType = "";}
+@if (Model.POSCardIssuances != null && Model.POSCardIssuances.CardIssuancePOSID != 0) { POSCardIssuanceID = Model.POSCardIssuances.CardIssuancePOSID.ToString(); POSType = Model.POSCardIssuances.UserType.ToString(); }
+
+<script>
+    var POSCardIssuanceID_ = '@POSCardIssuanceID';
+    var POSCode_ = '@POSType';
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var MsgCardNumberAlreadyUsed = "@RHome.MsgCardNumberAlreadyUsed";
+</script>
+
+<script src="~/Scripts/POS/POSCardIssuanceAddEdit.js"></script>

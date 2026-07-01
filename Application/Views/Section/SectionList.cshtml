@@ -1,0 +1,160 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.SecList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.SecList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/Section/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+       @* <span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="@RHome.Delete"><img src="~/Images/close.svg"></span>*@
+        @*<span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="Activate/Deactivate"><img src="~/Images/turn-off.svg" /></span>
+
+            <span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListSection"></div>
+        </div>
+        @*<div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>*@
+    </div>
+
+</div>
+
+
+<div id="CustomAlertSectionDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomSectionAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* Unit List Template PopUp *@
+<script type="text/x-kendo-template" id="SectionListTemplate">
+
+    @*# var _statusclass = ''; #
+
+        #  if (Status.toLowerCase() == "active" ) {#
+        #_statusclass = "statusactive";#
+        #  } else if (Status.toLowerCase() == "inactive") {#
+        #_statusclass = "statusinactive";#
+        #  } #
+
+        # var src_ = ''; #
+        # var lockspan = 'none'; #
+
+        #  if (IsLocked) {#
+        #  src_ = "../../Images/userlocked.svg";#
+        # lockspan = 'inline-block'; #
+        #  } else {#
+        #   src_ = "";#
+        #  } #*@
+
+
+    <tr class="pointer table" data-id="#:SectionId#">
+
+        @*<td align="center" valign="middle" class="withoutstatus">
+            <input type="checkbox" id="#:SectionId#" name="radio-group" class="clsAction">
+            <label for="#:SectionId#"></label>
+        </td>*@
+
+        <td align="center" valign="middle" data-ItemId="#:SectionId#" onclick="SectionClickEvent(this)" title="#:SectionCode#">#:SectionCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:SectionId#" onclick="SectionClickEvent(this)" title="#:DepartName#">#:DepartName#</td>
+        <td align="center" valign="middle" data-ItemId="#:SectionId#" onclick="SectionClickEvent(this)" title="#:Title#">#:Title#</td>
+        <td align="center" valign="middle" data-ItemId="#:SectionId#" onclick="SectionClickEvent(this)" title="#:UserLoginID#">#:UserLoginID#</td>
+        <td valign="middle" onclick="SectionClickEvent(this)" data-ItemId="#:SectionId#" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "MM/dd/yyyy")#</td>
+
+        <td class="text-rightuser" style="text-align: center;">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:SectionId#" onclick="SectionClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:SectionId#" onclick="ConfirmDeleteSection(this)"><img src="../../Images/close.svg"></span>
+
+            @*<span class="circle-small userlock bg-red webprductsicon webprductsiconenroll" title="Locked" onclick="" style="display:#:lockspan#"><img src="#:src_#"></span>*@
+
+        </td>
+        <input class="SectionId" type="hidden" value="#:SectionId#" />
+
+    </tr>
+
+</script>
+<script>
+    @*// var userid__ = '@Model.UserID';*@
+    @*var LanguageParam = "@LanguageValue.ToString()";*@
+    var Seccode = "@RHome.SecCode";
+    var SecName = "@RHome.SecName";
+    var SecDes = "@RHome.Description";
+    var SecDpt = "@RHome.DeptTitle";
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.SecDeleteConfirm"
+    var ConfirmDeleteMsg = "@RHome.SecDeleteConfirm"
+    var Atleastone = "@RHome.OneSection"
+    var updateMsg = "@RHome.SecAddMsg"
+    var UnitDeleteMsg = "@RHome.SecDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var NoRecordFound = '@RHome.NoRecordFound';
+
+
+</script>
+<script src="~/Scripts/Section/SectionListing.js"></script>

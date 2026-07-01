@@ -1,0 +1,164 @@
+﻿
+
+@{
+    ViewBag.Title = RHome.IssuanceItemList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.IssuanceItemList</h2></div>
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12 text-right">
+        <div class="position-float-right calendersearchdiv startdate">@Html.TextBox("StartDate", "", new { @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off", @placeholder=RHome.DateStart })</div>
+    <div class="position-float-right calendersearchdiv">@Html.TextBox("EndDate", "", new { @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off", @placeholder = RHome.DateEnd })</div>
+        <div class="filterbutton">
+            <span class="closeicon webprductsiconenroll webprductsicon position-float-right" onclick="IssuanceDateFilter()" data-priv="true" title="Search"><img src="~/Images/search.svg"></span>
+            <a href="~/IssuanceItem/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        </div>
+    </div>
+    
+
+   
+
+    </div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivIssuanceItemList"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+<div id="CustomAlertItemDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomItemAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* User List Template PopUp *@
+
+<script type="text/x-kendo-template" id="IssuanceMasterTemplete">
+    <div class="@RtlClass">
+        <div class="IssuanceItemgrid inner-grid"></div>
+    </div>
+
+</script>
+<script type="text/x-kendo-template" id="IssuanceItemListTemplate">
+
+
+    <tr class="pointer table" data-id="#:ItemIssuanceID #">
+        <td class="td-urdu-direction" align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:ItemName#">#:ItemName#</td>
+        @*<td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:ItemType#">#:ItemType#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:ItemSubType#">#:ItemSubType#</td>*@
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:UnitMeasures#">#:UnitMeasures#</td>
+        <td align="center" valign="middle" data-ItemId="#:ItemIssuanceID #" title="#:Quantity#">#:Quantity#</td>
+        
+        
+
+           @* <td class="text-rightuser innergrid-action-btn">
+        <span class="messageicon newmsgicon" title="@RHome.Edit" data-type="Approve" data-itemid="#:PurchaseOrderDetailId #" onclick="UpdateItem(this)"><img src="../../images/edit-icon.svg"></span>
+        <span class="newmsgicon approveicon" id="Received" title="@RHome.PORecevied" data-status='Received' data-itemid="#:PurchaseOrderDetailId #" data-IdperItem='#:ItemId #' data-OrderID='#: PurchaseOrderMasterID #' onclick="ConfirmUpdateItem(this)"><img src="../../images/receive-icon.png"></span>
+        <span class="messageicon newmsgicon bg-red reejectiicon" id="Pending" title="@RHome.RoPending" data-status='Pending' data-itemid="#:PurchaseOrderDetailId #" data-IdperItem='#:ItemId #'  data-OrderID='#: PurchaseOrderMasterID #' onclick="ConfirmUpdateItem(this)"><img src="../../images/pending-icon.png"></span>
+
+    </td>*@
+        <input class="ItemIssuanceID" type="hidden" value="#:ItemIssuanceID #" />
+
+    </tr>
+
+</script>
+
+<script>
+    @*// var userid__ = '@Model.UserID';*@
+    @*var LanguageParam = "@LanguageValue.ToString()";*@
+    var IssuedTo = "@RHome.IssuanceIssueTo";
+    var IssuedDate = "@RHome.IssuanceDate";
+    var ItemName = "@RHome.ItemTitle";
+    var Quantity = "@RHome.POQuantity";
+    var Issuedby = "@RHome.ItemProvider";
+    var PORequestNo = "@RHome.IssuanceNo";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var itemUnitMeasures = "@RHome.UnitMeasures"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+
+    var Status = "@RHome.Status";
+    var updateMsg = "@RHome.SupplierUpdateMsg"
+    var ConfirmDeleteMsg = "@RHome.ConfirmSupplierDelete"
+    var ConfirmStatusMsg = "@RHome.ConfirmItemStatus"
+    var AddMsg = "@RHome.SupplierAddMsg"
+    var Atleastone = "@RHome.OneItem"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var ItemStatusMsg = "@RHome.ItemStatusMsg"
+    var PrintTitle = '@RHome.Print'
+    var DeptTitle = '@RHome.DeptTitle'
+
+    var ItemTypeLable = "@RHome.ItemTypeLable"
+    var ItemSubTypeLable = '@RHome.ItemSubTypeLable'
+    var UnitMeasures = '@RHome.UnitMeasures'
+    var Explanation = '@RHome.Explanation'
+
+
+    var IssuanceCountNo = '@RHome.IssuanceCountNo'
+    var IssuanceReceiptNo = '@RHome.IssuanceReceiptNo'
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var RequestNumber = '@RHome.ItemRequirementNo'
+
+</script>
+<script src="~/Scripts/IssuanceItem/IssuanceItemList.js"></script>

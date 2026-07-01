@@ -1,0 +1,370 @@
+﻿@model Entity.InstitutionExamGetMarkSubject 
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    ViewBag.Title = RHome.AddExamObtainedMark + " " + RHome.AddEditTitle;
+    
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+    }
+
+}
+
+ @using (Ajax.BeginForm("ExamGetMarkSubjectWiseAddEdit", "InstitutionName", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveInstitutionExamGetMarkSubject", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+
+        @Html.HiddenFor(model => Model.ExamGetMarkSubjectsID)               
+            <div class="row page-title">
+                <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-8 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveExamGetMarkSubject()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamGetMarkSubjectsCode, new { data_required = "true", @id = "ExamGetMarkSubjectsCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code*">@RHome.Code*</span>
+                                </label>
+                            </span>
+                        </div>
+
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @if (Model.CreatedDate != null)
+                                {
+                                    @Html.TextBoxFor(model => Model.CreatedDate, new { @id = "CreatedDate", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(model => Model.CreatedDate, new { data_required = "true", @id = "CreatedDate", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                                }
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko position-float-right">
+                                @Html.DropDownListFor(model => Model.ExamGetMarkSubjectsRegNo, new SelectList(ViewBag.ListRegistrationNo, "Value", "Text"), "All", new { @id = "ExamGetMarkSubjectsRegNo", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", onchange = "GetAllInfoByRegistrationNo(this.value);" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.RegistrationNumbers"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamGetMarkSubjectsStdName, new { data_required = "true", @id = "ExamGetMarkSubjectsStdName", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StuName*">@RHome.StuName*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-sm-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ExamGetMarkSubjectsInstituionName, new { @id = "ExamGetMarkSubjectsInstituionName", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.InstitutionName">@RHome.InstitutionName</span>
+                                </label>
+                            </span>
+                        </div>
+
+                        <div class="col-sm-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ExamGetMarkSubjectsExamCenter, new { @id = "ExamGetMarkSubjectsExamCenter", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ExaminationCenter">@RHome.ExaminationCenter</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjectsLevel, new { data_required = "true", @id = "ExamLevelSubjectsLevel", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Rank">@RHome.Rank</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects1, new { @id = "ExamLevelSubjects1", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="1 @RHome.Subject ">1 @RHome.Subject </span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject1, new { @id = "ObtainedNumberSubject1", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="1 @RHome.ObtainedMarks ">1 @RHome.ObtainedMarks </span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects2, new { @id = "ExamLevelSubjects2", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="2 @RHome.Subject">2 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject2, new { @id = "ObtainedNumberSubject2", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="2 @RHome.ObtainedMarks">2 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects3, new { @id = "ExamLevelSubjects3", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="3 @RHome.Subject">3 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject3, new { @id = "ObtainedNumberSubject3", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="3 @RHome.ObtainedMarks">3 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects4, new { @id = "ExamLevelSubjects4", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="4 @RHome.Subject">4 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject4, new { @id = "ObtainedNumberSubject4", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="4 @RHome.ObtainedMarks">4 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects5, new { @id = "ExamLevelSubjects5", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="5 @RHome.Subject">5 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject5, new { @id = "ObtainedNumberSubject5", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="5 @RHome.ObtainedMarks">5 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects6, new { @id = "ExamLevelSubjects6", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="6 @RHome.Subject">6 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject6, new { @id = "ObtainedNumberSubject6", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="6 @RHome.ObtainedMarks">6 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects7, new { @id = "ExamLevelSubjects7", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="7 @RHome.Subject">7 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject7, new { @id = "ObtainedNumberSubject7", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="7 @RHome.ObtainedMarks">7 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects8, new { @id = "ExamLevelSubjects8", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="8 @RHome.Subject">8 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject8, new { @id = "ObtainedNumberSubject8", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="8 @RHome.ObtainedMarks">8 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects9, new { @id = "ExamLevelSubjects9", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="9 @RHome.Subject">9 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject9, new { @id = "ObtainedNumberSubject9", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="9 @RHome.ObtainedMarks">9 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects10, new { @id = "ExamLevelSubjects10", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="10 @RHome.Subject">10 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject10, new { @id = "ObtainedNumberSubject10", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="10 @RHome.ObtainedMarks">10 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects11, new { @id = "ExamLevelSubjects11", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="11 @RHome.Subject">11 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject11, new { @id = "ObtainedNumberSubject11", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="11 @RHome.ObtainedMarks">11 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ExamLevelSubjects12, new { @id = "ExamLevelSubjects12", @maxlength = "100", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="12 @RHome.Subject">12 @RHome.Subject</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-1 position-float-right">
+                            <span class="input input--yoshiko urdu-input">
+                                @Html.TextBoxFor(model => Model.ObtainedNumberSubject12, new { @id = "ObtainedNumberSubject12", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", onkeypress = "return DigitsOnly(event)", @maxlength = 5 })
+                                <label class="input__label input__label--yoshiko" for="Last Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="12 @RHome.ObtainedMarks">12 @RHome.ObtainedMarks</span>
+                                </label>
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+                </div>
+                }
+
+
+                <div id="ProjectConfirm" class="modal fade" role="dialog">
+                    <div class="modal-dialog">
+                        <div class="modal-content  ">
+                            <div class="modal-body">
+                                <button type="button" class="close" data-dismiss="modal">
+                                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                                </button>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="popuptext" id="divAlertMessage">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6 ">
+                                        <div class="btn-margin">
+                                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 ">
+                                        <div class="btn-margin">
+                                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="CustomInstitutionExamGetMarkAlert" class="modal fade" role="dialog">
+                    <div class="modal-dialog">
+
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <button type="button" class="close" data-dismiss="modal">
+                                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                                </button>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div id="divAlertMessage"></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="btn-margin">
+                                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+                </script>
+                <script src="~/Scripts/InstitutionName/InstitutionExamGetMarkSubjectAddEdit.js"></script>

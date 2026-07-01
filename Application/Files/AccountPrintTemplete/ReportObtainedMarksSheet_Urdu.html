@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction:rtl">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px; border: 1px solid #000000; padding-bottom: 5px;">
+        <tr>
+            <td rowspan="2" valign="top" style="direction: rtl; width: 150px;"><img src="http://54.69.16.204:817/Images/Logo.jpeg" style="margin:0px 0px 0px 0px;width: 65px; direction:ltr" /></td>
+            <td style="text-align: left; font-size: xx-large;"><h1>مجمع المدارس تعلیم الکتاب والحکمة </h1></td>
+            <td style="text-align: center; direction: ltr; font-size: large;"><h1>(سالانہ امتحانات جون 2026) </h1></td>
+
+        </tr>
+
+    </table>
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 0px; border: 1px solid #000000; padding-bottom: 0px;">
+        <tr>
+
+            <td width="20%" style="text-align: right; direction: ltr; font-size: large; padding-right: 15px;"><strong style=""> : مضمون  </strong><hr style="width: 150px;position: relative;right: 0px;bottom:0px;"></td>
+            <td style="text-align: center; direction: ltr; font-size: x-large;"><h1>فہرست برائے حاصل کردہ نمبر ریکارڈ  </h1></td>
+            <td width="20%" style="text-align: left; direction: ltr; font-size: large;"><strong style="border-bottom: 1px solid #000000; padding-bottom: 0px;">امتحانی مرکز  : {InstitutionName}</strong></td>
+
+
+        </tr>
+
+    </table>    
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="620" style="min-height:620px">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="4%" style="text-align: center; font-size: 20px;"><h4>نمبر شمار<br /></h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4> رول نمبر<br /></h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>رجسٹریشن نمبر </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>درجہ </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>کل  نمبر </h4></td>
+                                <td width="8%" style="text-align: center; font-size: 20px;"><h4>حاصل کردہ نمبر  </h4></td>
+                                <td width="12%" style="text-align: center; font-size: 20px;"><h4>ملاحظات </h4></td>
+                            </tr>
+                        </thead>
+
+                        <tbody>{td}</tbody>
+
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

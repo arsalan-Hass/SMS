@@ -1,0 +1,123 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilterSMS
+@{
+    ViewBag.Title = @RHome.StudentReport;
+}
+
+@using (Ajax.BeginForm("ExportReportStudentInfo", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmStudentInfoReport", enctype = "multipart/form-data", autocomplete = "off" }))
+
+{
+
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.StudentReport</h2>
+        <div class="col-md-4 textright position-float-left">
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="PrintStudentInfo();" id="IssuranceItemFilter" title=@RHome.Print><img src="~/Images/print-icon.png"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right ">
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.JamiaCode, new SelectList(ViewBag.ListStudentCode, "Value", "Text"), "All", new { @id = "_JamiaCode", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off"})
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.StudentCode"></span>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.StdName, new SelectList(ViewBag.ListStudentName, "Value", "Text"), "All", new { @id = "_JamiaStdName", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.StuName"></span>
+                    </span>
+                </div>
+              
+            </div>
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Class, new SelectList(ViewBag.ListStudentClass, "Value", "Text"), "All", new { @id = "_Class", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Class"></span>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.City, new SelectList(ViewBag.ListStdCity, "Value", "Text"), "All", new { @id = "_City", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.City"></span>
+                    </span>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.Province, new SelectList(ViewBag.ListStudentProvince, "Value", "Text"), "All", new { @id = "_Province", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Province"></span>
+                    </span>
+                </div>    
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @{
+                            var selectList2 = new SelectList(
+                                new List<SelectListItem>
+                                {
+                                             new SelectListItem {Text = @RHome.StudyingUniversity, Value = "StudyingUniversity"},
+                                             new SelectListItem {Text = @RHome.LeftUniversity, Value = "LeftUniversity"},
+                                             new SelectListItem {Text = @RHome.RunAwayUniversity, Value = "RunAwayUniversity"},
+                                             new SelectListItem {Text = @RHome.LeaveIllness, Value = "LeaveIllness"},
+                                             new SelectListItem {Text = @RHome.Abandon, Value = "AbandonEducation"},
+                                             new SelectListItem {Text = @RHome.Exclusion, Value = "Exclusion"},
+
+                                }, "Value", "Text");
+                        }
+                        <input type="hidden" />
+                        @Html.DropDownListFor(model => Model.StudentStatus, new SelectList(selectList2, "Value", "Text"), "---Select---", new { @id = "_StudentStatus", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired" })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.CurrentStatus"></span>
+                    </span>
+                </div>          
+            </div>  
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.DateStart, new { @id = "AdmissionDate", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AdmissionDate">@RHome.AdmissionDate</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="CustomStudentInfoAlert" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divAlertMessage"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="btn-margin">
+                            <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+
+    var IssuanceReceivedItemMasg = "@RHome.NoRecordFound";
+    var POItemName = '@RHome.POItemName';
+    var ServicesType = '@RHome.ServicesTypeTittle';
+    var AssetName = '@RHome.AssetName';
+    var ExpenseHeadType = '@RHome.ExpenseHeadTittle';
+    var Culture = '@Culture';
+</script>
+<script src="~/Scripts/ReportsSMS/StudentInfoFilter.js"></script>

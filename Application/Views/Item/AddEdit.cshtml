@@ -1,0 +1,287 @@
+﻿@model Entity.Item
+@{
+    var RequiredRemovecls_UR = "";
+    var RequiredRemovecls_eng = "";
+    ViewBag.Title = RHome.ItemTitle + " " + RHome.AddEditTitle;
+    Entity.User user_ = (Entity.User)Session[REPPortal.Properties.Resources.AdminSessionUsers];
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RequiredRemovecls_UR = "true";
+        RequiredRemovecls_eng = "false";
+    }
+    else
+    {
+        RequiredRemovecls_eng = "true";
+        RequiredRemovecls_UR = "false";
+    }
+}
+<input type="hidden" id="ItemIdUrl" value="@ViewBag.UrlItemId">
+@using (Ajax.BeginForm("AddEdit", "Item", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveItem", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+    @Html.HiddenFor(model => Model.ID)
+    <div class="row page-title">
+        <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+        <div class="col-md-8 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveItem()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+        </div>
+    </div>
+    <div class="row martop20">
+        <div class="col-md-2 typechecking position-float-right">
+            <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.Active</span>
+            <label class="switch">
+
+                @if (Model.ID == 0 || Model.Status == "Active")
+                {
+                    @Html.CheckBox("isChecked", true, new { @class = "notChanged" })
+                }
+                else if (Model.Status == "InActive")
+                {
+                    @Html.CheckBox("isChecked", false, new { @class = "notChanged" })
+                }
+
+
+                <span class="slider round"></span>
+            </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.InActive</span>
+        </div>
+
+        <div class="col-md-2 typechecking position-float-right">
+            <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.ItemMainStore</span>
+            <label class="switch">
+
+                @if (Model.ID == 0 || Model.ItemInStoreType == "Main Store")
+                {
+                    @Html.CheckBox("isItemStoreTypeChecked", true, new { @class = "notChanged" })
+                }
+                else if (Model.ItemInStoreType == "Sub Store")
+                {
+                    @Html.CheckBox("isItemStoreTypeChecked", false, new { @class = "notChanged" })
+                }
+
+
+                <span class="slider round"></span>
+            </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.ItemSubStore</span>
+        </div>
+
+        <div class="col-md-4  position-float-right">
+            <div class="col-md-4  position-float-right">
+                <span class="input__label-content input__label-content--yoshiko">@RHome.ItemFastMovingLbl</span>
+            </div>
+            <div class="col-md-6 position-float-right">
+                <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.No</span>
+                <label class="switch">
+
+                    @if (Model.ID == 0 || Model.IsFastMovingItem == "No")
+                    {
+                        @Html.CheckBox("isCheckedFastMovingItem", true, new { @class = "notChanged" })
+                    }
+                    else if (Model.IsFastMovingItem == "Yes")
+                    {
+                        @Html.CheckBox("isCheckedFastMovingItem", false, new { @class = "notChanged" })
+                    }
+
+
+                    <span class="slider round"></span>
+
+                </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.Yes</span>
+            </div>
+        </div>
+
+        <div class="col-md-4 typechecking position-float-right">
+            <span class="checktype1 activecheck">@REPPortal.Content.Texts.RHome.Consumable</span>
+            <label class="switch">
+
+                @if (Model.ID == 0 || Model.ItemInConsumable == "Consumable")
+                {
+                    @Html.CheckBox("isItemConsumableChecked", true, new { @class = "notChanged" })
+                }
+                else if (Model.ItemInConsumable == "Non-Consumable")
+                {
+                    @Html.CheckBox("isItemConsumableChecked", false, new { @class = "notChanged" })
+                }
+                <span class="slider round"></span>
+            </label><span class="checktype1 inactivecheck">@REPPortal.Content.Texts.RHome.NonConsumable</span>
+        </div>
+
+
+    </div>
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right">
+
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.ItemCode, new { @maxlength = "10", data_required = "true", @id = "ItemCode", @class = "input__field input__field--yoshiko notChanged", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemCode">@RHome.ItemCode</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-4">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.ItemName_ur, new { @id = "ItemName_ur", data_required = @RequiredRemovecls_UR, @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @onblur = "return checkItemNameUr(this);", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Last Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemUrdu*">@RHome.ItemUrdu*</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko urdu-input">
+                        @Html.TextBoxFor(model => Model.ItemName_en, new { @id = "ItemName_en", data_required = @RequiredRemovecls_eng, @maxlength = "50", @class = "input__field input__field--yoshiko alpha-only notChanged", autocomplete = "off", @readonly = true })<label class="input__label input__label--yoshiko" for="First Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemEnglish*">@RHome.ItemEnglish*</span>
+                        </label>
+                    </span>
+                </div>
+
+            </div>
+            <div class="row">
+
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.UnitMeasures, (IEnumerable<SelectListItem>)ViewBag.ListItem, "---Select---", new { @id = "UnitMeasures", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", @readonly = true })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@REPPortal.Content.Texts.RHome.UnitMeasures*"></span>
+                    </span>
+                </div>
+
+                <div class="col-md-4">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.Price, new { @maxlength = "10", data_required = "true", @id = "Price", @class = "input__field input__field--yoshiko notChanged", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemSellingPrice">@RHome.ItemSellingPrice</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-4">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.UnitQuantity, new { @maxlength = "10", @id = "UnitQuantity", @class = "input__field input__field--yoshiko notChanged", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemPacking">@RHome.ItemPacking</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    @if (user_.UserLoginID == "admin")//user_.UserLoginID == "mazhar2"
+                    {
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.ItemInStock, new { @maxlength = "10", data_required = "true", @id = "Stock", @class = "input__field input__field--yoshiko notChanged", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemInStock">@RHome.ItemInStock</span>
+                            </label>
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="input input--yoshiko input--filled">
+                            @Html.TextBoxFor(model => Model.ItemInStock, new { @maxlength = "10", data_required = "true", @id = "Stock", @class = "input__field input__field--yoshiko notChanged", @readonly = "readonly" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemInStock">@RHome.ItemInStock</span>
+                            </label>
+                        </span>
+                    }
+                </div>
+                <div class="col-md-4">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.PointOfPurchase, new { @maxlength = "10", data_required = "true", @id = "PointOfPurchase", @class = "input__field input__field--yoshiko notChanged", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemPointPurchase">@RHome.ItemPointPurchase</span>
+                        </label>
+                    </span>
+                </div>
+
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko input--filled">
+                        @Html.TextBoxFor(model => Model.LastUpdateUnitPrice, new { @maxlength = "10", @id = "UnitQuantity", @class = "input__field input__field--yoshiko notChanged", @readonly = "readonly" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemLastUpdatePrice">@RHome.ItemLastUpdatePrice</span>
+                        </label>
+                    </span>
+                </div>  `
+            </div>
+            <div class="row">
+                <div class="col-md-4 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.DropDownListFor(model => Model.DepartmentID, new SelectList(ViewBag.ListDepartment, "Value", "Text",Model.DepartmentID), new { @id = "DepartmentID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @readonly = true })
+                        <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@REPPortal.Content.Texts.RHome.DeptTitle*"></span>
+                    </span>
+                </div>
+                <div class="col-md-8 position-float-right">
+                    <span class="input input--yoshiko" style="font-size: x-large;">
+                        @Html.TextBoxFor(model => Model.ItemBarCode, new { @id = "ItemBarCode", @class = "input__field input__field--yoshiko notChanged " })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ItemBarCode">@RHome.ItemBarCode</span>
+                        </label>
+                    </span>
+                </div>
+            </div>                          
+        </div>
+    </div>
+}
+
+
+<div id="ItemConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="CustomItemAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NoRecordFound = '@RHome.NoRecordFound'
+
+</script>
+<script src="~/Scripts/Items/ItemAddEidt.js"></script>

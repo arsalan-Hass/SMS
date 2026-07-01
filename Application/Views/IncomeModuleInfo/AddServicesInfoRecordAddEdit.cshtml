@@ -1,0 +1,192 @@
+﻿@model Entity.ServicesRecordsInfo
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    ViewBag.Title = RHome.AddServicesType + " " + RHome.AddEditTitle;
+
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+    }
+
+}
+
+@using (Ajax.BeginForm("AddServicesInfoRecordAddEdit", "IncomeModuleInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveServicesInfoRecord", enctype = "multipart/form-data", autocomplete = "off" }))
+{
+
+    @Html.HiddenFor(model => Model.ServicesRecordID)
+    <div class="row page-title">
+        <h2 class="col-md-4 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+        <div class="col-md-8 textright position-float-left">
+            <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveServicesInfoRecord()" data-priv="true" id="ItemDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+            <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.ServicesRecordCode, new { data_required = "true", @id = "ServicesRecordCode", @maxlength = "50", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off", @readonly = true })
+                <label class="input__label input__label--yoshiko" for="First Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Code*">@RHome.Code*</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @if (Model.CreatedAt != null)
+                {
+                    @Html.TextBoxFor(model => Model.CreatedAt, new { @id = "CreatedAt", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                }
+                else
+                {
+                    @Html.TextBoxFor(model => Model.CreatedAt, new { data_required = "true", @id = "CreatedAt", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                }
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.DropDownListFor(model => Model.ServicesMasterID, new SelectList(ViewBag.ListServicesInfo, "Value", "Text"), "---Select---", new { @id = "_ServicesInfoMasterID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off", onchange = "GetAllServicesByName(this.value);" })
+                @* @Html.TextBoxFor(model => Model.ItemID, new { @maxlength = "10", data_required = "true", @id = "ddItem", @class = "input__field input__field--yoshiko notChanged kendo-dropdown-custom DDRequired" })*@
+                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.ServicesTypeTittle*"></span>
+            </span>
+
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-md-12 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.TextBox("ServicesDescription", "", new { @maxlength = "500", @class = "input__field input__field--yoshiko notChanged disablefield", @readonly = true })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DescriptionOfServices*">@RHome.DescriptionOfServices</span>
+                </label>
+            </span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.VolunteerName, new { @id = "VolunteerName", data_required = "true", @maxlength = "10", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.VolunteerName">@RHome.VolunteerName</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.MobileNumber, new { @id = "MobileNumber", @maxlength = "15", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Mobile / @RHome.WhatsAppNumber">@RHome.Mobile / @RHome.WhatsAppNumber</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.PeriodOfService, new { @id = "Transferor", @maxlength = "10", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.PeriodOfService">@RHome.PeriodOfService</span>
+                </label>
+            </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko urdu-input">
+                @Html.TextBoxFor(model => Model.Compensation, new { @id = "Compensation", @maxlength = "10", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                <label class="input__label input__label--yoshiko" for="Last Name">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Compensation">@RHome.Compensation</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.TextBoxFor(model => Model.StartDate, new { @maxlength = "20", @id = "StartDate", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.StartDate">@RHome.StartDate</span>
+                </label>
+            </span>
+        </div>
+        <div class="col-md-4 position-float-right">
+            <span class="input input--yoshiko">
+                @Html.TextBoxFor(model => Model.EndDate, new { @maxlength = "20", @id = "ReceiveDate", @class = "input__field input__field--yoshiko notChanged datepicker" })
+                <label class="input__label input__label--yoshiko" for="Phone Number">
+                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                </label>
+            </span>
+        </div>
+    </div>
+}
+
+<div id="ProjectConfirm" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomLoanRecordTypeAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+</script>
+<script src="~/Scripts/IncomeModuleInfo/AddServicesInfoRecordAddEdit.js"></script>

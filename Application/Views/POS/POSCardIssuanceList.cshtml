@@ -1,0 +1,212 @@
+﻿@{
+    ViewBag.Title = RHome.POSCardIssueList;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.POSCardIssueList</h2></div>
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/POS/POSCardIssuanceAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        <span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="@RHome.ActiveInactive"><img src="~/Images/turn-off.svg" /></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListPOSCardIssuanceLists"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+</div>
+<div id="CustomAlertPOSCardIssuanceListDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="POSCardIssuanceListImport" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-header custommodalheader">
+            POSCardIssuanceList Import Document
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            @using (Ajax.BeginForm("SavePOSCardIssuanceListImportDocument", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmPOSCardIssuanceListDocImport", enctype = "multipart/form-data", autocomplete = "off" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 addrep position-float-right">
+
+                            <div class="col-md-12">
+                                <div class="col-md-12 downloadtext">
+                                    <span class="downloadicon" id="TemplateDownloadButton" onclick="btn_SampleDownload()" title="Template sample download" data-dl="false"><img style="width:30px ; margin-right:15px " src="/Images/download-icon.png"> Download sample template</span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-12 upload position-float-right">
+                                    <label class="col-md-3 control-label  m_top">
+                                        Select file
+                                    </label>
+                                    <input type="file" id="Path" name="PathPOSCardIssuanceList" class="notChanged" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="ImportConfirm" type="button" onclick="SavePOSCardIssuanceListDoc();" class="exportbtn" disabled="disabled">Yes,Import</button>
+                                </div>
+
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="btnCancel" type="button" onclick="ResetImportModal();" data-dismiss="modal" class="modalok">Go Back</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="POSCardIssuanceListExport" class="modal fade" role="dialog">
+    <div class="modal-dialog customermodalmain">
+        <div class="modal-header custommodalheader">
+            Export POSCardIssuanceList Documents
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="ExAll" class=""><input type="radio" id="exportall" name="radio-group" class="clsRadio"><label for="exportall">Export All POSCardIssuanceLists</label></div>
+                        <div id="ExOnly" class="mar-top10" style="display: none;"><input type="radio" id="exportonly" name="radio-group" class="clsRadio"><label for="exportonly">Only Selected Department</label></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnYes" type="button" data-dismiss="modal" class="exportbtn" onclick="btnPOSCardIssuanceListDocExport_Callback();">Yes, Export</button></div>
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok">Go Back</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomPOSCardIssuanceListAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* User List Template PopUp *@
+
+<script type="text/x-kendo-template" id="POSCardIssuanceListTemplate">
+
+    # var _statusclass = ''; #
+
+    #  if (Status.toLowerCase() == "active" || Status == "فعال" ) {#
+    #_statusclass = "statusactive";#
+    #  } else if (Status.toLowerCase() == "inactive" || Status == "غیر فعال") {#
+    #_statusclass = "statusinactive";#
+    #  } #
+
+    <tr class="pointer table" data-id="#:CardIssuancePOSID#">
+
+        <td align="center" valign="middle" class="#:_statusclass#">
+            <input type="checkbox" id="#:CardIssuancePOSID#" class="clsAction">
+            <label for="#:CardIssuancePOSID#">#:Status#</label>
+        </td>
+        <td align="center" valign="middle" data-POSCardIssuanceListId="#:CardIssuancePOSID#" onclick="POSCardIssuanceListClickEvent(this)" title="#:CardIssuancePOSCode#">#:CardIssuancePOSCode#</td>
+        <td align="center" valign="middle" data-POSCardIssuanceListId="#:CardIssuancePOSID#" onclick="POSCardIssuanceListClickEvent(this)" title="#:CardNo#">#:CardNumber#</td>
+        <td align="center" valign="middle" data-POSCardIssuanceListId="#:CardIssuancePOSID#" onclick="POSCardIssuanceListClickEvent(this)" title="#:BankAccountNumber#">#:BankAccNo#</td>
+        <td align="center" valign="middle" data-POSCardIssuanceListId="#:CardIssuancePOSID#" onclick="POSCardIssuanceListClickEvent(this)" title="#:UserName#">#:UserName#</td>
+        <td align="center" valign="middle" data-POSCardIssuanceListId="#:CardIssuancePOSID#" onclick="POSCardIssuanceListClickEvent(this)" title="#:UserCode#">#:UserCode#</td>
+        <td valign="middle" onclick="POSCardIssuanceListClickEvent(this)" data-POSCardIssuanceListId="#:CardIssuancePOSID#" title="#:POSCardIssuanceListCreateddate#">#:kendo.toString(kendo.parseDate(CreatedAt), "dd/MM/yyyy")#</td>
+        <td valign="middle" onclick="POSCardIssuanceListClickEvent(this)" data-POSCardIssuanceListId="#:CardIssuancePOSID#" title="#:POSCardIssuanceListExpirydate#">#:kendo.toString(kendo.parseDate(CardExpiryDate), "dd/MM/yyyy")#</td>
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.View"><img src="../../Images/eye-1.svg" data-POSCardIssuanceListId="#:CardIssuancePOSID#" onclick="POSCardIssuanceListClickEvent(this)"></span>
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-POSCardIssuanceListId="#:CardIssuancePOSID#" onclick="POSCardIssuanceListClickEventEdit(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-POSCardIssuanceListId="#:CardIssuancePOSID#" onclick="ConfirmDeletePOSCardIssuanceList(this)"><img src="../../Images/close.svg"></span>
+        </td>
+        <input class="clsPOSCardIssuanceListID" type="hidden" value="#:CardIssuancePOSID#" />
+    </tr>
+</script>
+
+<script>
+    var CardIssuancePOSCode = "@RHome.SystemCode";
+    var UserType = "@RHome.UserType";
+    var UserCode = "@RHome.ReferenceCodeNumber";
+    var UserName = "@RHome.AcctTitle";
+    var BankAccountNumber = "@RHome.BankAccountNumber";
+    var POSCardIssuanceListCreateddate = "@RHome.DateOfIssued";
+    var POSCardIssuanceListExpirydate = "@RHome.ExpiryDate";
+    var POSCardIssuanceListCreatedby = "@RHome.Createdby";
+    var POSCardIssuanceListModifieddate = "@RHome.ModifiedDate";
+    var POSCardIssuanceListModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var POSCardIssuanceListUnitMeasures = "@RHome.UnitMeasures"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var Status = "@RHome.Status";
+    var updateMsg = "@RHome.SupplierUpdateMsg"
+    var ConfirmDeleteMsg = "@RHome.ConfirmSupplierDelete"
+    var ConfirmStatusMsg = "@RHome.ConfirmItemStatus"
+    var AddMsg = "@RHome.SupplierAddMsg"
+    var Atleastone = "@RHome.OneItem"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var POSCardIssuanceListStatusMsg = "@RHome.ItemStatusMsg"
+    var LocationInStore = "@RHome.ItemLocationStore"
+    var CardNo = "@RHome.CardNo"
+    var NoRecordFound = '@RHome.NoRecordFound'
+</script>
+<script src="~/Scripts/POS/POSCardIssuanceList.js"></script>

@@ -1,0 +1,79 @@
+﻿@model BusinessObject.Module.ReportFilters.SearchFilterSMS
+@{
+    ViewBag.Title = @RHome.MilkSaleMonthlyReport;
+}
+
+@using (Ajax.BeginForm("ExportMilkSaleConsumptionMonthlyReport", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmMilkSaleConsumption", enctype = "multipart/form-data", autocomplete = "off" }))
+
+{
+
+    <div class="row page-title">
+        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading">@RHome.MilkSaleMonthlyReport</h2>
+        <div class="col-md-4 textright position-float-left">
+            <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="PrintMilkSaleMonthlyReport();" id="IssuranceItemFilter" title=@RHome.Print><img src="~/Images/print-icon.png"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 addrep position-float-right ">
+
+            <div class="row">
+               
+                <div>
+                    <div class="col-md-4 position-float-right">
+
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.DateStart, new { data_required = "true", @id = "DateStart", @class = "input__field input__field--yoshiko notChanged datepicker ", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateStart">@RHome.DateStart</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.DateEnd, new { data_required = "true", @id = "DateEnd", @class = "input__field input__field--yoshiko notChanged datepicker", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DateEnd">@RHome.DateEnd</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="CustomIssuanceReceivedItemAlert" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divAlertMessage"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="btn-margin">
+                            <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+                            }
+
+<script>
+
+    var IssuanceReceivedItemMasg = "@RHome.IssuanceReceivedItemMasg";
+    var POItemName = '@RHome.POItemName';
+    var ServicesType = '@RHome.ServicesTypeTittle';
+    var AssetName = '@RHome.AssetName';
+    var ExpenseHeadType = '@RHome.ExpenseHeadTittle';
+    var Culture = '@Culture';
+</script>
+<script src="~/Scripts/Reports/MilkSaleConsumptionMonthlyReport.js"></script>

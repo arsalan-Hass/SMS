@@ -1,0 +1,193 @@
+﻿@{
+    ///TeacherList
+    ViewBag.Title = RHome.WorkersList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.WorkersList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/WorkersInfo/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        <span class="ReportExporticon webprductsicon tickicon webprductsiconenroll" onclick="FindWorkersInfoImportDoc(this);" data-priv="true" id="ItemImportFilter" title="@RHome.DataImport"><img src="~/Images/cloud-computing.svg"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListWorkersInfo"></div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertWorkersInfoDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomWorkersInfoAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ItemImport" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-header custommodalheader">
+            WorkersInfo Import Document
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            @using (Ajax.BeginForm("SaveWorkersInfoImportDocument", this.ViewContext.RouteData.Values["controller"].ToString(), new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmWorkersInfoDocImport", enctype = "multipart/form-data", autocomplete = "off" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 addrep position-float-right">
+                            <div class="col-md-12">
+                                <div class="col-md-12 downloadtext">
+                                    <span class="downloadicon" id="TemplateDownloadButton" onclick="btn_SampleDownload()" title="Template sample download" data-dl="false"><img style="width:30px ; margin-right:15px " src="/Images/download-icon.png"> Download sample template</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 upload position-float-right">
+                                    <label class="col-md-3 control-label  m_top">
+                                        Select file
+                                    </label>
+                                    <input type="file" id="Path" name="PathWorkersInfo" class="notChanged" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="ImportConfirm" type="button" onclick="SaveWorkersInfoDoc();" class="exportbtn" disabled="disabled">Yes,Import</button>
+                                </div>
+
+                                <div class="col-sm-4 col-sm-push-2">
+                                    <button id="btnCancel" type="button" onclick="ResetImportModal();" data-dismiss="modal" class="modalok">Go Back</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="ItemExport" class="modal fade" role="dialog">
+    <div class="modal-dialog customermodalmain">
+        <div class="modal-header custommodalheader">
+            Export WorkersInfo Documents
+            <button type="button" class="close" data-dismiss="modal">
+                <span aria-hidden="true">×</span><span class="sr-only">Close</span>
+            </button>
+        </div>
+        <div class="modal-content customermodalcontent">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="ExAll" class=""><input type="radio" id="exportall" name="radio-group" class="clsRadio"><label for="exportall">Export All WorkersInfo</label></div>
+                        <div id="ExOnly" class="mar-top10" style="display: none;"><input type="radio" id="exportonly" name="radio-group" class="clsRadio"><label for="exportonly">Only Selected Department</label></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnYes" type="button" data-dismiss="modal" class="exportbtn" onclick="btnWorkersInfoDocExport_Callback();">Yes, Export</button></div>
+                    <div class="col-sm-4 col-sm-push-2"><button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok">Go Back</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Unit List Template PopUp *@
+
+<script type="text/x-kendo-template" id="WorkersInfoListTemplate">
+
+    <tr class="pointer table" data-id="#:WorkersID#">
+        <td align="center" valign="middle" data-ItemId="#:WorkersID#" onclick="WorkersInfoClickEvent(this)" title="#:WorkerCode#">#:WorkerCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:WorkersID#" onclick="WorkersInfoClickEvent(this)" title="#:JamiaCode#">#:JamiaCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:WorkersID#" onclick="WorkersInfoClickEvent(this)" title="#:WorkerName#">#:WorkerName#</td>
+        <td align="center" valign="middle" data-ItemId="#:WorkersID#" onclick="WorkersInfoClickEvent(this)" title="#:WorkerFatherName#">#:WorkerFatherName#</td>
+        <td align="center" style="direction:initial" valign="middle" data-ItemId="#:WorkersID#" onclick="WorkersInfoClickEvent(this)" title="#:WorkerMobileNo#">#:WorkerMobileNo#</td>
+        <td align="center" valign="middle" data-ItemId="#:WorkersID#" onclick="WorkersInfoClickEvent(this)" title="#:WorkerFatherName#"></td>
+        <td class="text-rightuser" style="padding-left:3em">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:WorkersID#" onclick="WorkersInfoClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:WorkersID#" onclick="ConfirmDeleteWorkersInfo(this)"><img src="../../Images/close.svg"></span>
+        </td>
+        <input class="WorkersInfoId" type="hidden" value="#:WorkersID#" />
+    </tr>
+</script>
+<script>
+    var WorkerCode = "@RHome.SystemCode";
+    var JamiaCode = "@RHome.JamiaCode";
+    var WorkerName = "@RHome.Name";
+    var FatherName = "@RHome.Father";
+    var DepartName = "@RHome.ForDepartment";
+    var WorkerNIC = "@RHome.NIC";
+    var Email = "@RHome.Email";
+    var WorkerMobileNo = "@RHome.Mobile";
+    var itemCreateddate = "@RHome.DOB";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemDeleteMsg"
+    var updateMsg = "@RHome.Empupdate"
+    var WorkersInfoDeleteMsg = "@RHome.EmpDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var UserUpdate = "@RHome.UserUpdate";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var NoRecordFound = '@RHome.NoRecordFound'
+</script>
+<script src="~/Scripts/WorkersInfo/WorkersList.js"></script>

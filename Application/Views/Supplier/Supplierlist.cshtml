@@ -1,0 +1,168 @@
+﻿
+@{
+    ViewBag.Title = RHome.SupplierList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.SupplierList</h2></div>
+
+    <div class="position-float-left col-md-3 col-lg-6 col-sm-12 textright">
+        <a href="~/Supplier/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        @*<span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="@RHome.Delete"><img src="~/Images/close.svg"></span>*@
+        <span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="@RHome.ActiveInactive"><img src="~/Images/turn-off.svg" /></span>
+            
+            @*<span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListSupplier"></div>
+        </div>
+        @*<div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>*@
+    </div>
+
+</div>
+
+
+<div id="CustomAlertSupplierDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomSupplierAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* User List Template PopUp *@
+<script type="text/x-kendo-template" id="SupplierListTemplate">
+
+        # var _statusclass = ''; #
+
+    #  if (Status.toLowerCase() == "active" || Status == "ایکٹو" ) {#
+    #_statusclass = "statusactive";#
+    #  } else if (Status.toLowerCase() == "inactive" || Status == "ان ایکٹو") {#
+    #_statusclass = "statusinactive";#
+    #  } #
+
+       @* # var src_ = ''; #
+    # var lockspan = 'none'; #
+
+    #  if (IsLocked) {#
+    #  src_ = "../../Images/userlocked.svg";#
+    # lockspan = 'inline-block'; #
+    #  } else {#
+    #   src_ = "";#
+    #  } #*@
+
+
+    <tr class="pointer table" data-id="#:ID#">
+
+        <td align="center" valign="middle" class="#:_statusclass#">
+            <input type="checkbox" id="#:ID#" class="clsAction">
+            <label for="#:ID#">#:Status#</label>
+        </td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:CompanyName#">#:CompanyName#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ContactPerson#">#:ContactPerson#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ContactNumber1#">#:ContactNumber1#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ContactNumber2#">#:ContactNumber2#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:Address#">#:Address#</td>
+        <td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:SupplierCode#">#:SupplierCode#</td>
+        <td valign="middle" onclick="ItemClickEvent(this)" data-ItemId="#:ID#" title="#:CreatedDate#">#:kendo.toString(kendo.parseDate(CreatedDate), "MM/dd/yyyy")#</td>
+        @*<td align="center" valign="middle" data-ItemId="#:ID#" onclick="ItemClickEvent(this)" title="#:ModifiedDate#">
+
+            #:kendo.toString(kendo.parseDate(ModifiedDate), "MM/dd/yyyy")#
+        </td>*@
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:ID#" onclick="ItemClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:ID#" onclick="ConfirmDeleteItem(this)"><img src="../../Images/close.svg"></span>
+
+            @*<span class="circle-small userlock bg-red webprductsicon webprductsiconenroll" title="Locked" onclick="" style="display:#:lockspan#"><img src="#:src_#"></span>*@
+
+        </td>
+        <input class="clsSupplierID" type="hidden" value="#:ID#" />
+
+    </tr>
+
+</script>
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    @*var LanguageParam = "@LanguageValue.ToString()";*@
+    var CompanyName = "@RHome.CompanyName";
+    var ContactPerson = "@RHome.ContactPerson";
+    var ContactNo1 = "@RHome.ContactNo1";
+    var ContactNo2 = "@RHome.ContactNo2";
+    var Status = "@RHome.Status";
+    var Address = "@RHome.Address";
+    var CreatedDate = "@RHome.CreatedDate";
+    var ContactName = "@RHome.ContactName";
+    var ModifiedDate = "@RHome.ModifiedDate";
+    var SupplierCode = "@RHome.SupplierCode";
+
+    var DeleteMsg = "@RHome.SupplierDeleteMsg"
+    var updateMsg = "@RHome.SupplierUpdateMsg"
+    var ConfirmDeleteMsg = "@RHome.ConfirmSupplierDelete"
+    var ConfirmStatusMsg = "@RHome.ConfirmSupplierStatus"
+    var AddMsg = "@RHome.SupplierAddMsg"
+    var Atleastone = "@RHome.oneSupplier"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var SupplierStausMsg = "@RHome.SupplierStausMsg"
+    var NoRecordFound = '@RHome.NoRecordFound';
+
+</script>
+<script src="~/Scripts/Supplier/SupplierList.js"></script>

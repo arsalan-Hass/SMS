@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+    </style>
+</head>
+<body style="direction:rtl">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr>
+            <td width="20%" rowspan="4" valign="top"><img src="http://54.69.16.204:817/Images/logo.png" style="margin:0px 0px 0px 0px" /></td>
+            <td style="text-align: center;"><h1>پی او ایس ادائیگی رپورٹ </h1></td>
+            <!--<td width="60%">&nbsp;</td>-->
+            <td width="20%" style="text-align: left; direction:ltr"><strong style="border-bottom: 1px solid #ccc; padding-bottom: 0px;">تاریخ اجراء  : {Issuedate}</strong></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"><h1>{DepartmentTittle1}</h1></td>
+        </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="580">
+        <tr>
+            <td height="38" valign="top">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+                    <tr>
+                        <td width="33%" align="right"><span style="text-align: center; direction:ltr"> <strong> تاریخ شروع :</strong>{Startdate}</span></td>
+                        <td width="34%" align="left"><span style="text-align: center; direction:ltr"><strong>تاریخ اختتام :</strong>{Enddate}</span></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+
+                    <tr style="background-color: #ededed;page-break-inside: avoid;">
+                        <td width="8%" style="text-align: center;"><h4>نمبر شمار<br /></h4></td>
+                        <td width="8%" style="text-align: center;"><h4> تاریخ<br /></h4></td>
+                        <td width="8%" style="text-align: center;"><h4>ٹرانزیکشن سیریل نمبر</h4></td>
+                        <td width="8%" style="text-align: center;"><h4>کارڈ نمبر</h4></td>
+                        <td width="8%" style="text-align: center;"><h4>یوزرکا نام</h4></td>
+                        <td width="8%" style="text-align: center;"><h4>مبلع ادائیگی </h4></td>
+                    </tr>
+
+                    {td}
+                </table>
+            </td>
+        </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="border-bottom: 1px solid #ccc;">
+        <tr>
+            <td width="16%" align="right" style="text-align: right;padding: 10px; direction:rtl"><h4>(کل رقم حروف میں) :</h4></td>
+            <td width="60%" style="text-align: right; font-style:normal; font-size:20px; color: black ;padding: 10px;"><h4>{TotalAmountInWords}  روپے</h4></td>
+            <td width="10%" style="text-align: right;padding: 10px;"><h4>کل رقم (روپے ) :</h4></td>
+            <td width="35%" style="text-align: right;padding: 10px;"><h4>-/  {TotalAmount}</h4></td>
+        </tr>
+    </table>
+    <br />
+    <br />
+    <br />
+    <table>
+        <tr>
+            <td style="text-align: right; vertical-align: middle; padding :10px"><span style="border-top: 1px solid #ccc; padding:10px 40px;"> <strong> دستخط مسؤل :</strong> </span><br /></td>
+        </tr>
+    </table>
+</body>
+</html>

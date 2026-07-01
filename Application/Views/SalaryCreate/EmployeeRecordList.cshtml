@@ -1,0 +1,107 @@
+﻿
+@{
+
+    ViewBag.Title = RHome.EmployeeRecordList;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@RHome.EmployeeRecordList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/SalaryCreate/EmployeeRecordAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+        @*<span class="turnoff webprductsicon webprductsiconenroll" onclick="ActionButtons('Change Status')" data-priv="true" title="Activate/Deactivate"><img src="~/Images/turn-off.svg" /></span>
+            <span class="closeicon webprductsiconenroll webprductsicon" onclick="ActionButtons('Delete')" data-priv="true" title="Delete"><img src="~/Images/close.svg"></span>
+            <span class="cloudicon1 webprductsicon webprductsiconenroll" onclick="btnExport_onclick();" title="Export"><img src="~/Images/cloud-computing.svg"></span>*@
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListEmployeeRecord"></div>
+        </div>
+        <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+    </div>
+
+</div>
+
+
+<div id="CustomAlertEmployeeRecordDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/x-kendo-template" id="EmployeeRecordListTemplate">
+
+    <tr class="pointer table" data-id="#:EmployeeSalRecId#">
+
+        <td align="center" valign="middle" data-ItemId="#:EmployeeSalRecId#" onclick="ClickEvent(this)" title="#:EmployeeJamiaCode#">#:EmployeeJamiaCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:EmployeeSalRecId#" onclick="ClickEvent(this)" title="#:AccountTypeName_ur#">#:AccountTypeName_ur#</td>
+        <td align="center" valign="middle" data-ItemId="#:EmployeeSalRecId#" onclick="ClickEvent(this)" title="#:EmployeeName#">#:EmployeeName#</td>
+        <td align="center" valign="middle" data-ItemId="#:EmployeeSalRecId#" onclick="ClickEvent(this)" title="#:DepartmentName#">#:DepartmentName#</td>
+        <td align="center" valign="middle" data-ItemId="#:EmployeeSalRecId#" onclick="ClickEvent(this)" title="#:EmployeeDesignation#">#:EmployeeDesignation#</td>
+        <td align="center" valign="middle" data-ItemId="#:EmployeeSalRecId#" onclick="ClickEvent(this)" title="#:EmployeeMobileNo#">#:EmployeeMobileNo#</td>
+        <td align="center" valign="middle" data-ItemId="#:EmployeeSalRecId#" onclick="ClickEvent(this)" title="#:Address#">#:Address#</td>
+
+
+        <td class="text-rightuser">
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemId="#:EmployeeSalRecId#" onclick="ClickEvent(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:EmployeeSalRecId#" onclick="ConfirmDeleteIEmployeeRecord(this)"><img src="../../Images/close.svg"></span>
+
+
+        </td>
+        <input class="clsItemID" type="hidden" value="#:EmployeeSalRecId#" />
+
+    </tr>
+
+</script>
+<script>
+    var ReferenceCodeNumber = "@RHome.ReferenceCodeNumber";
+    var Type = "@RHome.Type";
+
+    var Name = "@RHome.Name";
+    var DesignationResponsibility = "@RHome.DesignationResponsibility";
+    var Mobile = "@RHome.Mobile";
+    var Address = "@RHome.Address";
+    var DepartmentName = "@RHome.DeptTitle";
+    var DeleteMsg = "@RHome.ProDeleteConfirm"
+
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var NoRecordFound = '@RHome.NoRecordFound';
+
+</script>
+<script src="~/Scripts/SalaryCreate/EmployeeRecordList.js"></script>

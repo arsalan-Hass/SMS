@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+        .remarks {
+            position: relative;
+            top: 6px;
+            margin-right: 2em;
+        }
+        .urdu {
+            position: relative;
+            right: 8.5em;
+        }
+
+        .pagefooter {
+            position: relative;
+            top: 100px;
+        }
+
+        hr.name {
+            width: 400px;
+            position: relative;
+            top: 5px;
+            border-bottom: 2px solid black;
+            left: 10px;
+        }
+
+        hr.fname {
+            width: 400px;
+            position: relative;
+            top: 10px;
+            border-bottom: 2px solid black;
+            right: 30px;
+        }
+
+        hr.rollno {
+            width: 400px;
+            position: relative;
+            top: 10px;
+            border-bottom: 2px solid black;
+            right: 30px;
+        }
+
+        hr.iname {
+            width: 960px;
+            position: relative;
+            top: 10px;
+            border-bottom: 2px solid black;
+            right: 45px;
+        }
+
+        hr.level {
+            width: 450px;
+            position: relative;
+            top: 10px;
+            border-bottom: 2px solid black;
+            right: 10px;
+        }
+
+        hr.subremarks {
+            width: 100px;
+            position: relative;
+            border-bottom: 2px solid black;
+            right: 50px;
+        }
+
+        hr.percentage {
+            width: 150px;
+            position: relative;
+            border-bottom: 2px solid black;
+            right: 40px;
+        }
+
+        hr.date {
+            width: 300px;
+            position: relative;
+            border-bottom: 2px solid black;
+            left: 19.5em;
+        }
+
+        hr.exam {
+            width: 300px;
+            position: relative;
+            border-bottom: 2px solid black;
+            right: 130px;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+       
+    </style>
+</head>
+<body style="direction:rtl">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 0px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+        <tr>
+            <td width="100%" valign="top" style="direction:initial; text-align:center"><img src="http://54.69.16.204:817/Images/HeaderLogo.png" style="margin: 0px 0px 0px 0px; width: 1800px; height: 600px;position:relative;left:80px;" /></td>
+
+        </tr>
+        <tr>
+            <td style="text-align: center; font-size: 45px; direction: ltr; position: relative; left: 80px;"><strong>سالانہ امتحانات </strong>2023</td>
+        </tr>
+        <tr>
+
+            <td></td>
+
+            <td>
+            </td>
+        </tr>
+    </table>
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="10" height="0">
+        <tr>
+            <td height="0" valign="top">
+                <table width="100%" border="0" cellspacing="5" cellpadding="10">
+                    <tr>
+                        <td width="14%" align="right"><h3 class="name"></h3><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 30px; position:relative;top:12px;"><strong> نام :</strong> {Name}</span><hr class="name" /></td>
+                        <td width="14%" align="center"><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 30px; position: relative; left: 200px; top:20px;"> <strong> والد/سرپرست   :</strong> {FatherName}</span><hr class="fname" /></td>
+                        <td width="14%" align="right"><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 30px; position: relative; top: 20px;"><strong>رول نمبر :</strong> {RollNumber}</span><hr class="rollno" /></td>
+
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="10" height="0">
+        <tr>
+            <td height="0" valign="top">
+                <table width="100%" border="0" cellspacing="5" cellpadding="10">
+                    <tr>
+                        <td width="60%" align="right"><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 30px; position: relative; top: 20px;"><strong> ادارہ :</strong> {ExamGetMarkSubjectsInstituionName}</span>><hr class="iname" /></td>
+                        <td width="60%" align="right" style="padding-right: 65px;"><span style="text-align: center; direction: ltr; font-weight: bold; font-size: 30px; position: relative; top: 20px;"><strong> درجہ  :</strong> {ExamLevelSubjectsLevel}</span><hr class="level" /></td>
+
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <br />
+    <br />
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="0" style="min-height:0px">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="8%" style="text-align: center; font-weight:bold; font-size: x-large;padding:20px; "><h4>نمبر شمار</h4></td>
+                                <td width="18%" style="text-align: center; font-weight: bold; font-size: x-large; "><h4>موضوع </h4></td>
+                                <td width="11%" style="text-align: center; font-weight: bold; font-size: x-large; "><h4>حاصل کردہ نمبر</h4></td>
+                                <td width="11%" style="text-align: center; font-weight: bold; font-size: x-large; "><h4>کل نمبر</h4></td>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>{td}</tbody>
+
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" height="30">
+        <tr>
+            <td height="38" valign="top">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" height="0" style="min-height:0px">
+                    <tr>
+                        <td valign="top">
+
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                                <thead>
+                                    <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                        <td width="54%" style="text-align: left; font-size:x-large;padding:20px"><strong> المیزان</strong></td>
+                                        <td width="23%" style="text-align: center; font-size: x-large"><strong></strong>{TotalObtainedMark}</td>
+                                        <td width="25%" style="text-align: center;font-size: x-large"> <strong></strong>{TotalMark}</td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="urdu">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" height="0" style="margin-right: 0px;">
+            <tr>
+                <td style=" text-align: center; position: relative; right: 7em;">
+                    <span style="position: relative; top: 10px; font-size: xx-large; font-weight: bold;"><strong> آپ %</strong> {PerNumber}</span><hr class="percentage" />
+                </td>
+                <td style="text-align:right">
+                    <span class="remarks" style="position: relative; top: 10px; font-size: xx-large; font-weight: bold;">فیصد نمبر حاصل کر کے </span><hr class="subremarks" />
+                </td>
+                <td style="text-align:center">
+                    <span style="position: relative; font-size: xx-large; font-weight: bold;left:11em;">حیثیت سے کامیاب ہوئے/ہوئی ہیں۔ </span>
+                </td>
+            </tr>
+
+        </table>
+    </div>
+    <br />
+    <br />
+    <br />
+    <div class="pagefooter">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" height="0" style="margin-right: 0px;">
+            <tr>
+                <td style="width: 1000px;">
+
+                    <span style="font-size: x-large">تاریخ  :</span><hr class="date" />
+                </td>
+                <td>
+                    <span style="font-size: x-large;position:relative;right:140px;"> دستخط ناظم امتحانات  :</span><hr class="exam" />
+                </td>
+
+            </tr>
+
+        </table>
+    </div>
+</body>
+</html>

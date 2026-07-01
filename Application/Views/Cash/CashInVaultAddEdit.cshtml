@@ -1,0 +1,307 @@
+﻿@model BusinessObject.Module.Cash.CashInVault
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.CashManagement;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+<div class="row">
+    @using (Ajax.BeginForm("CashVaultAddEdit", "Account", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveCashVault", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.CashVaults.CashVault_ID)
+        @Html.HiddenFor(model => Model.CashVaults.Gen_Led_Trans_ID)
+
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveCashVault()" data-priv="true" id="CashVaultDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div id="dynamicDiv2">
+                        <div class="row">
+                            <div class="col-md-3 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.CashVaults.CashVault_Code, new { data_required = "false", @id = "CashVaultCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                                    <label class="input__label input__label--yoshiko" for="First Name">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                                    </label>
+                                </span>
+                            </div>
+
+                            <div class="col-md-3 position-float-right">
+                                <span class="input input--yoshiko">
+                                    @if (Model.CashVaults != null && Model.CashVaults.CreatedAt != null)
+                                    {
+                                        @Html.TextBoxFor(model => Model.CashVaults.CreatedAt, new { @id = "FeeCollect_Date", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                                    }
+                                    else
+                                    {
+                                        @Html.TextBoxFor(model => Model.CashVaults.CreatedAt, new { data_required = "true", @id = "CashVaultNumber", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                                    }
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                                    </label>
+                                </span>
+                            </div>
+                            <div class="col-md-3  position-float-right">
+                                <span class="input input--yoshiko">
+                                    @Html.TextBoxFor(model => Model.CashVaults.Amount, new { data_required = "true", @id = "AmountD", @class = "input__field input__field--yoshiko notChanged getAmount", @maxlength = 10, onkeypress = "return DigitsOnly(event)", onkeyup = "AmountCopy(this.value);" })
+                                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount*">@RHome.Amount*</span>
+                                    </label>
+                                </span>
+                            </div>
+                            <div class="col-md-3 position-float-right">
+
+                                <span class="input input--yoshiko">
+                                    @Html.DropDownListFor(model => Model.CashVaults.CurrencyID, new SelectList(Model.Currency, "CurrencyID", "CurrencyCode"), "--Select--", new { @id = "CurrencyID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                                    <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Currency"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dynamicDiv" style="display:none">
+                        <div class="row">
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-2  position-float-right" style="width: 60px;margin-top: 10px;">
+
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        @RHome.Amount
+                                    </label>
+                                </div>
+                                <div class="col-md-9  position-float-right" style="width: 496px;">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.TotalAmount, new { data_required = "false", @id = "Amount", @class = "input__field input__field--yoshiko notChanged getAmount", @maxlength = 10, @readonly = false })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        1
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note1, new { title = "1", data_required = "false", @id = "Note1", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        2
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note2, new { title = "2", data_required = "false", @id = "Note2", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        5
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note5, new { title = "5", data_required = "false", @id = "Note5", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        10
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note10, new { title = "10", data_required = "false", @id = "Note10", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        20
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note20, new { title = "20", data_required = "false", @id = "Note20", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        50
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note50, new { title = "50", data_required = "false", @id = "Note50", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        100
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note100, new { title = "100", data_required = "false", @id = "Note100", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        200
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note200, new { title = "200", data_required = "false", @id = "Note200", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        500
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note500, new { title = "500", data_required = "false", @id = "Note500", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        1000
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note1000, new { title = "1000", data_required = "false", @id = "Note1000", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-1  position-float-right" style="margin-top: 15px;">
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        5000
+                                    </label>
+                                </div>
+                                <div class="col-md-5  position-float-right">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.CurrencyNoteTransations.Note5000, new { title = "5000", data_required = "false", @id = "Note5000", @class = "input__field input__field--yoshiko notChanged getAmount ", @maxlength = 10, onkeypress = "return DigitsOnly(event)" })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-2  position-float-right" style="width: 50px;margin-top: 10px;">
+
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        @RHome.POTotal
+                                    </label>
+                                </div>
+                                <div class="col-md-9  position-float-right" style="width: 496px;">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.TotalAmount, new { data_required = "false", @id = "total", @class = "input__field input__field--yoshiko notChanged totalAmount", @maxlength = 10, @readonly = false })
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-6  position-float-right">
+                                <div class="col-md-2  position-float-right" style="width: 74px;margin-top: 14px;padding-left: 0px;">
+
+                                    <label class="input__label input__label--yoshiko2" for="Phone Number">
+                                        @RHome.Difference
+                                    </label>
+                                </div>
+                                <div class="col-md-4  position-float-right" style="width: 496px;">
+                                    <span class="input input--yoshiko">
+                                        @Html.TextBoxFor(model => Model.Difference, new { data_required = "false", @id = "Diff", @class = "input__field input__field--yoshiko notChanged differentAmount", @maxlength = 10, @readonly = false, disabled = "disabled" })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="CustomCashVaultAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="false">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var CashVaultID = ""; var CashVaultType = "";}
+@if (Model.CashVaults != null) { CashVaultID = Model.CashVaults.CashVault_ID.ToString(); CashVaultType = Model.CashVaults.CashVault_ID.ToString(); }
+
+<script>
+    var CashVaultID_ = '@CashVaultID';
+    var CashVaultCode_ = '@CashVaultType';
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var TryAgainMsg_ = '@RHome.TryAgainMsg';
+    var MsgDiff_ = '@RHome.MsgDiff';
+    var Page_ = '@ViewBag.Page';
+</script>
+<script src="~/Scripts/Cash/CashInVaultAddEdit.js"></script>

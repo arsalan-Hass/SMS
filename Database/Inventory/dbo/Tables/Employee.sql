@@ -1,0 +1,26 @@
+﻿CREATE TABLE [dbo].[Employee] (
+    [EmployeeId]   INT            IDENTITY (1, 1) NOT NULL,
+    [EmployeeCode] NVARCHAR (50)  NOT NULL,
+    [FirstName]    NVARCHAR (150) NOT NULL,
+    [LastName]     NVARCHAR (150) NOT NULL,
+    [Email]        NVARCHAR (150) NULL,
+    [NIC]          NVARCHAR (50)  NOT NULL,
+    [Phone]        NVARCHAR (50)  NOT NULL,
+    [Mobile]       NVARCHAR (50)  NOT NULL,
+    [Address]      NVARCHAR (500) NOT NULL,
+    [UnitId]       INT            NOT NULL,
+    [DivisionId]   INT            NOT NULL,
+    [DepartmentId] INT            NOT NULL,
+    [CreatedBy]    INT            NOT NULL,
+    [CreatedDate]  DATETIME       NOT NULL,
+    [ModifiedBy]   INT            NULL,
+    [ModifiedDate] DATETIME       NULL,
+    [IsDeleted]    BIT            NOT NULL,
+    [JobTitleId]   INT            NULL,
+    CONSTRAINT [PK_Employee] PRIMARY KEY CLUSTERED ([EmployeeId] ASC),
+    CONSTRAINT [FK_Employee_Department] FOREIGN KEY ([DepartmentId]) REFERENCES [dbo].[Department] ([DepartmentId]),
+    CONSTRAINT [FK_Employee_Division] FOREIGN KEY ([DivisionId]) REFERENCES [dbo].[Division] ([DivisionId]),
+    CONSTRAINT [FK_Employee_JobTitle] FOREIGN KEY ([JobTitleId]) REFERENCES [dbo].[JobTitle] ([JobTitleId]),
+    CONSTRAINT [FK_Employee_Units] FOREIGN KEY ([UnitId]) REFERENCES [dbo].[Units] ([UnitId])
+);
+

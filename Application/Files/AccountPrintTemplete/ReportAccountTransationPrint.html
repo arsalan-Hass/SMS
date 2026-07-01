@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+
+    <style>
+        @font-face {
+            font-family: 'Tagesschrift';
+            src: url('http://54.69.16.204:817/fonts/Jameel_Noori_Nastaleeq.ttf');
+        }
+
+        body {
+            font-family: 'Tagesschrift';
+        }
+
+        .export-table {
+            overflow: visible !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        #itemRow td {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+        }
+
+        #itemRow {
+            border-collapse: collapse;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        h4, h1 {
+            margin: 10px 0px;
+        }
+    </style>
+    <style type="text/css" media="print">
+        .export-table {
+            overflow: visible !important;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body style="direction: ltr;font-family: 'Tagesschrift';">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td valign="top">
+                <div class="export-table">
+                    <table width="99%" border="0" cellspacing="0" cellpadding="0" id="itemRow">
+                        <thead>
+                            <tr style="background-color: #ededed;page-break-inside: avoid;">
+                                <td width="8%" style="text-align: center;"><h4>SrNo<br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4>Transation Date<br /></h4></td>
+                                <td width="8%" style="text-align: center;"><h4>Transation ID</h4></td>
+                                <td width="8%" style="text-align: center;"><h4>Account No</h4></td>
+                                <td width="8%" style="text-align: center;"><h4>Check No</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> Description</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> Deposit</h4></td>
+                                <td width="8%" style="text-align: center;"><h4> Credit</h4></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {td}
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <br />
+    <table width='600' border='0' align='right' cellpadding='0' cellspacing='0' style='font-family:Tagesschrift'>
+
+        <tr>
+            <td align='left' style='text-align: left;padding: 10px; direction:ltr'>&nbsp;</td>
+            <td style='text-align: left;padding-left: 110px; ' width='100'>
+                <strong> Total Credit</strong>
+            </td>
+            <td style='text-align: left;padding: 10px;' width="10">&nbsp;</td>
+            <td style='text-align: left;padding-left: 23px;' width='100'>
+                <strong>Total Debit</strong>
+            </td>
+        </tr>
+
+        <tr>
+            <td align='left' style='text-align: left;padding: 10px; direction:ltr'>&nbsp;</td>
+            <td style='text-align: left;padding-left: 110px; ' width='100'>
+                <br>
+                <strong> {totCredit}</strong>
+                <br>
+                <br>
+            </td>
+            <td style='text-align: left;padding: 10px;' width="10">&nbsp;</td>
+            <td style='text-align: left;padding-left: 23px;' width='100'>
+                <br>
+                <strong>{totDebit}</strong>
+                <br>
+                <br>
+            </td>
+        </tr>
+        <tr>
+            <td align='left' style='text-align: left;padding: 10px; direction:ltr'>
+                <div style='padding-left:12px; position: absolute; bottom:-5px; left:17px'>Report No :{ReportNo}</div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

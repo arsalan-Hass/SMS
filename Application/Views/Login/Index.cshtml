@@ -1,0 +1,285 @@
+﻿@model BusinessObject.Module.User.User 
+
+@{
+    ViewBag.Title = RHome.Login;
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="//fonts.googleapis.com/css?family=Lato" rel="stylesheet" />
+    <link href="//fonts.googleapis.com/css?family=Titillium+Web:200,200i,300,300i,400,400i,600,600i,700,700i" rel="stylesheet">
+    @Styles.Render("~/Content/SiteLogincss")
+    @{
+        if (Session["Lang"] != null)
+        {
+            if (Session["Lang"].ToString() == "ur-PK")
+            {
+                <link href="~/Content/urdu.css" rel="stylesheet" />
+            }
+        }
+
+    }
+    <style type="text/css">
+        .loader {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 999999;
+            background: url('../../../../Images/loader.gif') 50% 50% no-repeat rgb(249,249,249);
+            /*background: url('Images/482.gif') 50% 50% no-repeat transparent;*/
+            opacity: .5;
+        }
+    </style>
+
+</head>
+
+<body>
+   
+    <div class="">
+
+        <div class="topheader ">
+            <div class="container">
+                <div class="col-sm-3 logopading loginpagelogo position-float-right"><img class="logo" src="~/Images/logo.png"></div>
+                <div class="col-sm-2 position-float-left pull-right language-selector login-lang">
+                   @{
+                       var _selectedLanguage = Session["Lang"];
+                       if (_selectedLanguage == null)
+                       {
+                           _selectedLanguage = "en-US";
+                       }
+                }
+
+
+                @Html.DropDownList("LangDD", new List<SelectListItem>
+                    {
+                                            new SelectListItem() {Text = "اردو", Value="ur-PK", Selected = _selectedLanguage.ToString() == "ur-PK" ?  true :  false },
+                                            new SelectListItem() {Text = "English", Value="en-US", Selected = _selectedLanguage.ToString() == "en-US" ?  true :  false },
+                    }, new { @class = "form-control pull-right login-lang", @onchange = "return Lang(this) " })
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="row contentdiv loginpagebody">
+
+            <div class="container loginmaindiv">
+                <div class="loginboxparent" id="divLogin">
+                    @using (Ajax.BeginForm("Index", "Login", new AjaxOptions { HttpMethod = "POST" }, new { id = "Login" }))
+                    {
+                        <div class="loginbox">
+                            <div class="adminlogo"><img src="~/Images/logo.png"></div>
+                            <div class="row">
+                                <div class="col-sm-8 col-sm-push-2">
+                                    <span class="input input--yoshiko">
+                                       @Html.TextBoxFor(model=>model.UserLoginID ,new {@class= "input__field input__field--yoshiko"})   @*<input class="input__field input__field--yoshiko " id="UserLoginID" type="text">*@
+                                        <label class="input__label input__label--yoshiko" for="LoginID">
+                                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.UserName*">@REPPortal.Content.Texts.RHome.UserName*</span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-8 col-sm-push-2">
+                                    <span class="input input--yoshiko">
+                                      @Html.TextBoxFor(model => model.Password, new { @class = "input__field input__field--yoshiko",@type= "Password" })     @*<input class="input__field input__field--yoshiko " id="Password" type="password" >*@
+                                        <label class="input__label input__label--yoshiko" for="Password">
+                                            <span class="input__label-content input__label-content--yoshiko" data-content="@REPPortal.Content.Texts.RHome.Password*"> @REPPortal.Content.Texts.RHome.Password* </span>
+                                        </label>
+                                    </span>
+                                </div>
+
+                            </div>
+                            <div class="row ">
+                                <div class="col-sm-8 col-sm-push-2 forgetpassdiv">
+                                    <div class="col-sm-6 pad0 position-float-right" style="cursor:pointer" onclick="btnForgetPass();">@REPPortal.Content.Texts.RHome.ForgetPassword</div>
+                                    <div class="col-sm-6 textright pad0"> @*<a href="http://medtractions.com/contact/"> Not registered? </a>*@</div>
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div class="col-sm-6  col-sm-push-3 ">
+                                    <a class="hvr-outline-in signinbtn" style="cursor:pointer" onclick="SubmitForm();">@REPPortal.Content.Texts.RHome.Signinbtn</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+                <div class="loginboxparent" id="div_ChangePass" style="display:none">
+                    @using (Ajax.BeginForm("Index", "Login", new AjaxOptions { HttpMethod = "POST" }, new { id = "ChangePass" }))
+                    {
+                        <div class="loginbox">
+                            <div class="adminlogo"><img src="~/Images/logo.png"></div>
+                            <div class="row">
+                                <div class="col-sm-10 col-sm-push-1 fontsize14">
+                                    <span>
+                                        <center> <b>@RHome.RecoverEmail</b> </center>
+                                        <br />
+                                        @RHome.ForgetDescription
+                                    </span>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-8 col-sm-push-2 martop10">
+                                    <span class="input input--yoshiko">
+                                     
+                                        <input id="txtEmail" class="input__field input__field--yoshiko" type="email" data-email = "true" />
+                                        <label class="input__label input__label--yoshiko" for="Email">
+                                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Email*">@RHome.Email*</span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="row ">
+                                <div class="col-sm-4 col-sm-push-2 ">
+                                    <a class="hvr-outline-in exportbtn bcklogin" onclick="SendPass2();">@RHome.Back</a>
+                                </div>
+                                <div class="col-sm-4 col-sm-push-2 ">
+                                    <a class="hvr-outline-in signinbtn" id="btnSend" >@RHome.SendPassword</a>
+                                </div>
+                              
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+   
+
+
+    <div id="CustomAlert" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                    </button>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divAlertMessage"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="btn-margin">
+                            <button id="btnOk" label="button" data-dismiss="modal" class="modalok ">Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="divLoader" class="loader" style="display:none"></div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/Loginjs")
+   
+    <script type="text/javascript" src="//cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <script>
+        var notmatch__=  '@ViewBag.NotMatched';
+
+    </script>
+
+    <script src="~/Scripts/Login/Login.js"></script>
+
+
+    <div class="row footertxt">
+        <div class="container footerdiv">
+            Privacy Policy | Terms and Conditions | &copy; <span id="spyear"></span> Copyrights ITConcepts. All rights reserved | Visit site
+        </div>
+
+    </div>
+
+    <script>
+       
+
+
+        function ShowPreLoader() {
+            $(".loader").show();
+        }
+
+        function HidePreLoader() {
+            $(".loader").fadeOut("slow");
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            
+            if (localStorage.getItem('ddlLanguage') != null)
+                setInterval(function () {
+                    $('#LangDD :selected').text(localStorage.getItem('ddlLanguage'));
+                }, 3000)
+ 
+        })
+        
+        
+        function Lang(Value) {
+            
+            localStorage.setItem('ddlLanguage', $('#LangDD :selected').text())
+            var Url = "@Url.Action("ChangeLanguage", "Base")"
+            //location.reload();
+            $.ajax({
+                type: 'GET',
+                url: Url,
+                data: { lang: $('#LangDD').val() },
+                success: function (data) {
+                    
+                    if (data)
+                        location.reload();
+
+                    if (localStorage.getItem('ddlLanguage') != null) {
+                        setInterval(function () {
+                            $('#LangDD :selected').text(localStorage.getItem('ddlLanguage'));
+                        }, 3000)
+
+                    }
+                }
+
+            })
+        }
+
+        setInterval(
+            function () {
+                $('#adminlogo').trigger('keypress');
+            }, 1000);
+        var date=new Date();
+        var year = date.getFullYear();
+        $('#spyear').html(year);
+    </script>
+
+</body>
+
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

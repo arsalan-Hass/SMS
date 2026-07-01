@@ -1,0 +1,268 @@
+﻿@model  BusinessObject.Module.User.User
+
+@{
+
+    ViewBag.Title = RHome.EditProfile;
+    
+}
+<div class="container">
+@using (Ajax.BeginForm("Save", "User", new AjaxOptions { HttpMethod = "POST" }, new { @id = "frmSaveUser", enctype = "multipart/form-data" }))
+{
+ 
+    @Html.HiddenFor(m => m.UserID)
+    @Html.HiddenFor(m => m.Password)
+    //@Html.HiddenFor(m => m.PictureSrc)
+    <div class="row  page-title">
+        <div class="col-md-12"><h2 class="pageheading">@RHome.MyProfile</h2></div>
+    </div>
+    <div class="row martop20">
+        <div class="col-md-6 position-float-right">
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <h4 class="avgpriceheadingprdt">@RHome.PersonalInformation</h4>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 position-float-right">
+                    <span class="input input--yoshiko position-float-right">
+                        @Html.TextBoxFor(model => model.FirstName, new { @class = "input__field input__field--yoshiko require notChanged", data_required = "true" })
+                        <label class="input__label input__label--yoshiko" for="FirstName">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.FirstName*">@RHome.FirstName*</span>
+                        </label>
+                    </span>
+                </div>
+                     <div class="col-sm-6 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => model.LastName, new { @class = "input__field input__field--yoshiko require notChanged", data_required = "true" })
+                        <label class="input__label input__label--yoshiko" for="LastName">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LastName*">@RHome.LastName*</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-sm-12 ">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => model.UserLoginID, new { @class = "input__field input__field--yoshiko notChanged", @disabled = "disabled" })   
+                        <label class="input__label input__label--yoshiko" for="UserLoginID">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.UserName*">@RHome.UserName*</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 ">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => model.Email, new { @class = "input__field input__field--yoshiko require notChanged", @type = "email" , data_required = "true" , data_email = "true" })  
+
+
+                        <label class="input__label input__label--yoshiko" for="Email">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Emailaddress*">@RHome.Emailaddress*</span>
+                        </label>
+                    </span>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-sm-6 position-float-right">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => model.PhoneNo, new { @class = "input__field input__field--yoshiko notChanged", @minlength = "13", @masklength = "3" })  
+                        <label class="input__label input__label--yoshiko" for="PhoneNo">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.PhoneNumber">@RHome.PhoneNumber</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-sm-6 position-float-right">
+                    @*<span class="input input--yoshiko inputselect">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="Role" style="visibility: hidden;"></span>
+                     
+                    </span>*@
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => model.UserRole, new { @class = "input__field input__field--yoshiko notChanged", @disabled = "disabled" })
+                        <label class="input__label input__label--yoshiko" for="UserRole">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.UserRole">@RHome.UserRole</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="row martop15">
+                <div class="col-md-12">
+                    <h4 class="avgpriceheadingprdt">@RHome.Security</h4>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <span class="input input--yoshiko input--filled">
+                        @Html.TextBoxFor(model => model.Password, new {@id= "OldPassword", @class = "input__field input__field--yoshiko notChanged", @type = "password", @disabled = "disabled" })
+                      
+                        <label class="input__label input__label--yoshiko" for="Portalname">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Password*">@RHome.Password*</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-sm-12">
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => model.passwordn, new { @class = "input__field input__field--yoshiko notChanged", @maxlength = "20", @type = "password" })
+                        <span class="input__span_eye" style="position :absolute;right: 0;border-left: 1px solid #c5c5c5;height :100%;"><i class="fa fa-eye showPass" style="padding: 10px 8px;cursor: pointer;"></i></span>
+                        <label class="input__label input__label--yoshiko" for="Portalname">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Newpassord">@RHome.Newpassord</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-sm-12">
+                    <span class="input input--yoshiko">
+                        <input class="input__field input__field--yoshiko " id="tbNewPass2" type="password">
+                        <span class="input__span_eye" style="position :absolute;right: 0;border-left: 1px solid #c5c5c5;height :100%;"><i class="fa fa-eye showPass" style="padding: 10px 8px;cursor: pointer;"></i></span>
+                        <label class="input__label input__label--yoshiko" for="Portalname">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ConfirmNewPassword">@RHome.ConfirmNewPassword</span>
+                        </label>
+                    </span>
+                </div>
+                <div class="col-sm-12 passwordstrength">
+                    <div id="password-strength">
+
+                        <!-- Strength Boxes: Box1 -->
+                        <div class="boxes box1">
+                            <div class="bar-text"></div>
+                            <div class="bar"></div>
+                        </div>
+
+                        <!-- Strength Boxes: Box2 -->
+                        <div class="boxes box2">
+                            <div class="bar"></div>
+                        </div>
+
+                        <!-- Strength Boxes: Box3 -->
+                        <div class="boxes box3">
+                            <div class="bar"></div>
+                        </div>
+
+                        <!-- Strength Boxes: Box4 -->
+                        <div class="boxes box4">
+                            <div class="bar"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+        </div>
+        <div class="col-md-6 ">
+            <div class="row">
+                <div class="col-md-12">       <h2 class="pageheading">@RHome.ProfilePhoto</h2></div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-12 position-float-right">
+                    <h4 class="avgpriceheadingprdt">@RHome.Dropyourimageintothespacebelow</h4>
+                </div>
+            </div>
+            <input type="file" id="file-input" name="file-input" onchange="encodeImagetoBase64(this)" style="display:none" />
+            <div class="row">
+                <div class="col-md-6 position-float-right">
+                    <div id="container" class="imgcontainer" onmouseover="imageDelete('check')" onmouseout="imageDelete('hide')">
+                        <div class="box">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="v-align">
+                            <!--<svg>
+                              <path d="M25,75a50,50 0 1,0 100,0a50,50 0 1,0 -100,0"></path>
+                            </svg>-->
+                            <div class="arrow"></div>
+                        </div>
+                        <img id="image-holder" class="image-holder notChanged" src="@ViewBag.ImageData">
+                        @Html.HiddenFor(model => Model.PictureSrc, new { @class = "notChanged" })
+                    </div>
+                    <div class="delpic" onmouseover="imageDelete('check')" onmouseout="imageDelete('hide')"  onclick="$('#PictureDeleteModal').modal('show')"></div>
+                    <div class="removeprofileimg"><span><img src="~/Images/close2.svg"></span></div>
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+    <div class="row martop20">
+        <div class="col-md-6 position-float-right">
+            <div class="row">
+                <div class="col-md-6">
+                    <a class="hvr-outline-in clearbtn" onclick="UnsaveChanges();" title="@RHome.Cancel">@RHome.Cancel</a>
+                </div>
+                <div class="col-md-6">
+                    <a class="hvr-outline-in addbtn" style="cursor:pointer" id="btnSaveUser" title="@RHome.Update">@RHome.Update</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+</div>
+
+<div id="PictureDeleteModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                            @RHome.ProfileConfirm
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 col-sm-push-2">
+                        <div class="btn-margin newmodal">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="exportbtn newmodal" onclick="ProfilePictureDelete()">@RHome.ProfileDltBtn</button>
+
+                        </div>
+                    </div><div class="col-sm-4 col-sm-push-2">
+                        <div class="btn-margin">
+                            <button id="btnCancel" type="button" onclick="return true;" data-dismiss="modal" class="modalok">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="ProfilePictureDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="ResponseMessage" class="popuptext"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <span id="btnOk" type="button" class="modalok" onclick="LocationReload();">Ok</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var picturesSource = '@ViewBag.ImageData';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProfileDeleteMsg = '@RHome.ProfileDeleteMsg';
+    var TryAgainMsg = '@RHome.TryAgainMsg';
+   
+</script>
+<script src="~/Scripts/Users/UsersEdit.js"></script>
+

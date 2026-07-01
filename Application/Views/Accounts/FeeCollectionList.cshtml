@@ -1,0 +1,131 @@
+﻿@{
+    ///FeeCollectionList
+    ViewBag.Title = RHome.FeeCollectionList;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.FeeCollectionList</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/Accounts/FeeCollectionAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListFeeCollection"></div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertFeeCollectionDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomFeeCollectionAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="FeeCollectionListTemplate">
+
+    # var _statusclass = ''; #
+    #  if (CollectType != 'کیش' ) {#
+    #_statusclass = "display:none";#
+    #  }#
+
+
+    <tr class="pointer table" data-id="#:FeeCollectID#">
+        <td align="center" valign="middle" data-ItemId="#:FeeCollectID#" title="#:FeeCollect_Code#">#:FeeCollect_Code#</td>
+        <td align="center" valign="middle" data-ItemId="#:FeeCollectID#" title="#:StudCode#">#:StudCode#</td>
+        <td align="center" valign="middle" data-ItemId="#:FeeCollectID#" title="#:StudName#">#:StudName#</td>
+        <td align="center" valign="middle" data-ItemId="#:FeeCollectID#" title="#:CollectType#">#:CollectType#</td>
+        <td align="center" valign="middle" data-ItemId="#:FeeCollectID#" title="#:Fee#">#:FeeType#</td>
+        <td align="center" valign="middle" data-ItemId="#:FeeCollectID#" title="#:Amount#">#:Amount#</td>
+
+        <td class="text-rightuser rtl-float">
+            <span class="messageicon newmsgicon" title="@RHome.View"><img src="../../Images/eye-1.svg" data-ItemId="#:FeeCollectID#" onclick="FeeCollectionClickEvent(this)"></span>
+            <span class="messageicon iconcsschange newmsgicon" title="@RHome.Edit" data-ItemId="#:FeeCollectID#" onclick="FeeCollectionClickEventEdit(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon iconcsschange newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:FeeCollectID#" onclick="ConfirmDeleteFeeCollection(this)"><img src="../../Images/close.svg"></span>
+           <span class="messageicon newmsgicon bg-gray" style=#:_statusclass#  title="@RHome.Print" data-code="#:FeeCollect_Code#" onclick="PrintFeeSlip(this)"><img src="../../images/print-icon.png"></span>
+    </td>
+        <input class="FeeCollectID" type="hidden" value="#:FeeCollectID#" />
+    </tr>
+</script>
+<script>
+    var FeeCollect_Code = "@RHome.SystemCode";
+    var StudName = "@RHome.StuName";
+    var CollectType = "@RHome.PaymentInstrument";
+    var StudCode = "@RHome.StudentCode";
+    var Fee = "@RHome.FeeType";
+
+    var NIC = "@RHome.NIC";
+    var Email = "@RHome.Email";
+    var Mobile = "@RHome.Mobile";
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemDeleteMsg"
+    var updateMsg = "@RHome.Empupdate"
+    var FeeCollectionDeleteMsg = "@RHome.EmpDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var UserUpdate = "@RHome.UserUpdate";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var NoRecordFound = '@RHome.NoRecordFound'
+    var Amount = '@RHome.Amount'
+</script>
+<script src="~/Scripts/Accounts/FeeCollectionList.js"></script>

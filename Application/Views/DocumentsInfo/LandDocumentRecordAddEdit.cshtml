@@ -1,0 +1,339 @@
+﻿@model BusinessObject.Module.DocumentsInfo.DocumentsInfoRecord
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.AddLandDocumentRecord;
+    if (ViewBag.Page == "Edit")
+    {
+        //DivShow = "show";
+        //ActionbuttonDiv = "col-lg-6 col-md-6";
+        //TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("LandDocumentRecordSaveAddEdit", "DocumentsInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveLandDocumentRecord", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.LandDocumentRecords.LandDocumentRecordID)
+
+
+        <div class="row page-title">
+            <h2 class="col-md-8 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+            <div class="col-md-4 col-sm-6 textright position-float-left">
+                <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveLandDocumentRecord()" data-priv="true" id="POSDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 addrep position-float-right">
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordCode, new { data_required = "false", @id = "LandDocumentRecordCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+                            <label class="input__label input__label--yoshiko" for="First Name">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.Code</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordFileNo, new { data_required = "true", @id = "LandDocumentRecordFileNo", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.FileNo">@RHome.FileNo</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordDocumentsDate, new { @maxlength = "10", data_required = "true", @id = "LandDocumentRecordDocumentsDate", @class = "input__field input__field--yoshiko notChanged datepicker2" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DocumentsDate">@RHome.DocumentsDate</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordLegalStatus, new { @id = "LandDocumentRecordLegalStatus", @class = "input__field input__field--yoshiko" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.LegalStatus">@RHome.LegalStatus</span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @{var selectList_type = new SelectList(new List<SelectListItem>
+                                                                                                                                                {new SelectListItem { Text = RHome.Original, Value = "Original" }, new SelectListItem { Text = RHome.Copy, Value = "Copy" }, }, "Value", "Text");}
+                            @Html.DropDownListFor(model => Model.LandDocumentRecords.LandDocumentRecordType, selectList_type, "--Select--", new { data_required = "true", @id = "LandDocumentRecordType", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom DDRequired", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Type"></span>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordNature, new { @id = "LandDocumentRecordNature", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Nature">@RHome.Nature</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordDocumentNo, new { @id = "LandDocumentRecordDocumentNo", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DocumentNo">@RHome.DocumentNo</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordKhatuniNo, new { @id = "LandDocumentRecordKhatuniNo", data_required = "false", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.KhatuniNo">@RHome.KhatuniNo</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordDeathNo, new { @id = "LandDocumentRecordDeathNo", @class = "input__field input__field--yoshiko notChanged " })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.DeathNo">@RHome.DeathNo</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordDetail, new { @id = "LandDocumentRecordDetail", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Detail">@RHome.Detail</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordArea, new { @id = "LandDocumentRecordArea", data_required = "false", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Area">@RHome.Area</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-2  position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.LandDocumentRecords.ProvinceID, new SelectList((System.Collections.IEnumerable)ViewData["ddlProvince"], "ProvinceID", "ProvinceName_Ur"), "---Select---", new { @id = "_Province", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off", @onchange = "return GetAllCity(this);" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Province"></span>
+                        </span>
+                    </div>
+                    <div class="col-md-2  position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.DropDownListFor(model => Model.LandDocumentRecords.CityID, new SelectList(ViewBag.ListCity, "Value", "Text"), "---Select---", new { @id = "_City", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom", autocomplete = "off" })
+                            <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.City"></span>
+
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordCourtesyOf, new { @id = "LandDocumentRecordCourtesyOf", @class = "input__field input__field--yoshiko notChanged" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CourtesyOf">@RHome.CourtesyOf</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecords.LandDocumentRecordReally, new { @id = "LandDocumentRecordReally", data_required = "false", @maxlength = "15", @class = "input__field input__field--yoshiko notChanged", autocomplete = "off" })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Really">@RHome.Really</span>
+                            </label>
+                        </span>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="row page-title">
+                <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.DetailsLandDocumentRecordList</h2>
+                <div class="col-md-2 position-float-left">
+                    <a class="btn btn-primary pull-right rtl-float add-LandDocumentRecordItemDeatils  webprductsicon" data-priv="true" data-added="0"> <i class="glyphicon glyphicon-plus pull-right rtl-float"></i></a>
+
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl_posts_LandDocumentRecordItemDeatils">
+                <thead>
+                    <tr>
+                        <th class="text-align-ur">#</th>
+                        <th class="text-align-ur">@RHome.ItemTitle</th>
+                        <th class="text-align-ur">@RHome.ItemWiseDetail</th>
+                        <th class="text-align-ur">@RHome.WhereSafe</th>
+                        <th class="text-align-ur">@RHome.Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl_posts_body_LandDocumentRecordItemDeatils">
+                    @if (Model.LandDocumentRecordItemDeatils != null)
+                    {
+                        for (int i = 0; i < Model.LandDocumentRecordItemDeatils.Count; i++)
+                        {
+                            @Html.HiddenFor(model => Model.LandDocumentRecordItemDeatils[i].LandDocumentRecordItemDetailID)
+                            <tr id="recGI2-@(i + 1)">
+                                <td><span class="sn2">@(i + 1)</span>.</td>
+                                <td class="col-md-5">
+                                    @Html.TextBoxFor(model => Model.LandDocumentRecordItemDeatils[i].LandDocumentRecordItemName, new { data_required = "false", @id = "LandDocumentRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                                </td>
+                                <td class="col-md-5">
+                                    @Html.TextBoxFor(model => Model.LandDocumentRecordItemDeatils[i].LandDocumentRecordItemDetail, new { data_required = "false", @id = "LandDocumentRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                                </td>
+                                @if (@ViewBag.Page == "Add")
+                                {
+                                    <td>
+                                        @Html.TextBoxFor(model => model.LandDocumentRecordItemDeatils[i].WhereToSafeURL, new { type = "file", @id = "LandDocumentRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                    </td>
+                                }
+                                else
+                                {
+                            <td>
+                                <a href="@Model.LandDocumentRecordItemDeatils[i].LandDocumentRecordWherSafeURL" target="_blank">link</a>
+                            </td>
+                                }
+                                <!--<td>
+                                <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                                @*@Html.CheckBoxFor(model => Model.LandDocumentRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                                <!--</td>-->
+
+
+                                <td><a class="btn btn-xs delete-LandDocumentRecordItemDeatils webprductsicon " data-priv="true" id="@Model.LandDocumentRecordItemDeatils[i].LandDocumentRecordItemDetailID" data-id="@(i + 1)"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr id="recGI2-1">
+                            <td><span class="sn2">1</span>.</td>
+                            <td class="col-md-5">
+                                @Html.TextBoxFor(model => Model.LandDocumentRecordItemDeatils[0].LandDocumentRecordItemName, new { data_required = "false", @id = "LandDocumentRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                            </td>
+                            <td class="col-md-5">
+                                @Html.TextBoxFor(model => Model.LandDocumentRecordItemDeatils[0].LandDocumentRecordItemDetail, new { data_required = "false", @id = "LandDocumentRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                            </td>
+                            @if (@ViewBag.Page == "Add")
+                            {
+                                <td>
+                                    @Html.TextBoxFor(model => model.LandDocumentRecordItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "LandDocumentRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <a href="@Model.LandDocumentRecordItemDeatils[0].LandDocumentRecordWherSafeURL" target="_blank">link</a>
+                                </td>
+                            }
+                            <!--<td>
+                            <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                            @*@Html.CheckBoxFor(model => Model.LandDocumentRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                            <!--</td>-->
+
+                            <td><a class="btn btn-xs delete-LandDocumentRecordItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div style="display:none;">
+                <table id="sample_table_LandDocumentRecordItemDeatils">
+                    <tr id="">
+                        <td><span class="sn2"></span>.</td>
+                        <td class="col-md-5">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecordItemDeatils[0].LandDocumentRecordItemName, new { data_required = "false", @id = "LandDocumentRecordItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 100 })
+                        </td>
+                        <td class="col-md-5">
+                            @Html.TextBoxFor(model => Model.LandDocumentRecordItemDeatils[0].LandDocumentRecordItemDetail, new { data_required = "false", @id = "LandDocumentRecordItemDetail", @class = "input__field input__field--yoshiko notChanged", @maxlength = 400 })
+                        </td>
+                        @if (@ViewBag.Page == "Add")
+                        {
+                    <td>
+                        @Html.TextBoxFor(model => model.LandDocumentRecordItemDeatils[0].WhereToSafeURL, new { type = "file", @id = "LandDocumentRecordWherSafeURL", @class = "notChanged", style = "direction: ltr;" })
+                    </td>
+                        }
+                        else
+                        {
+                            <td>
+                                <a href="@Model.LandDocumentRecordItemDeatils[0].LandDocumentRecordWherSafeURL" target="_blank">link</a>
+                            </td>
+                        }
+                        <!--<td>
+                        <input type="file" id="Path" name="PathStudentInfo" class="notChanged" style="direction: ltr;"/>-->
+                        @*@Html.CheckBoxFor(model => Model.LandDocumentRecordItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })*@
+                        <!--</td>-->
+
+                        <td><a class="btn btn-xs delete-LandDocumentRecordItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="CustomLandDocumentRecordAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var LandDocumentRecordID = "";}
+@if (Model.LandDocumentRecords != null && Model.LandDocumentRecords.LandDocumentRecordID != 0) { LandDocumentRecordID = Model.LandDocumentRecords.LandDocumentRecordID.ToString(); }
+
+<script>
+    var LandDocumentRecordID_ = '@LandDocumentRecordID';
+    var Culture = '@Culture';
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg';
+    var DocTitle = '@RHome.UnitTitle';
+    var DocDate = '@RHome.UploadedDate';
+    var createdby = '@RHome.UploadedBy';
+    var DocMsg = '@RHome.DocumentUploadMsg';
+    var DocConfirmMsg = '@RHome.DocConfirmMsg';
+    var Action = '@RHome.Action';
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var NicValidMsg = '@RHome.NicValidMsg';
+    var MsgCardNumberAlreadyUsed = "@RHome.MsgCardNumberAlreadyUsed";
+    var ItemDeleteMsg = '@RHome.ItemDeleteMsg';
+    var AddMsg = '@RHome.FormAddMsg';
+    var UpdateMsg = '@RHome.FormUpdateMsg';
+</script>
+
+<script src="~/Scripts/DocumentsInfo/LandDocumentRecordAddEdit.js"></script>

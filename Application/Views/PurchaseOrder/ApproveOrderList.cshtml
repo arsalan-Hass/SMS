@@ -1,0 +1,390 @@
+﻿
+@{
+    var Title = "";
+    var RtlClass = "";
+    var Culture = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+        RtlClass = "k-rtl";
+    }
+
+    var Display = "";
+    var Query = TempData["ViewMode"] == null ? "" :TempData["ViewMode"].ToString();
+
+    if (Query == "1")
+    {
+        Display = "none";
+        Title = ViewBag.Title;
+    }
+    else
+    {
+        Display = "inline-block";
+        Title = RHome.POApprovedList;
+    }
+    ViewBag.Title = Title;
+}
+
+@*<h2>@RHome.POPendingListTitle</h2>*@
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading">@Title</h2></div>
+    @*<a href="~/ItemsReceiveOrder/AddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.ReceiveItems"><img src="~/Images/plus-symbol.svg"></span></a>*@
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12" style="display:@Display">     <span class="mergeandapp" onclick="ItemsReceiveOrderClick()" data-priv="true" title="@RHome.ReceiveItems">@RHome.ReceiveItems</span></div>
+</div>
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="ApproveOrdergrid"></div>
+        </div>
+       
+        @*<div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>*@
+    </div>
+
+</div>
+
+<div id="ConfirmAlertOrder" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomOrderAlert" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertOrderDelete" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Update Quantity Modal *@
+<div id="UpdateQuantity" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row updatequantity">
+                    <div class="col-sm-12">
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right"><label>@RHome.POQuantityReceived</label></div>
+                            <div class="col-md-8 position-float-right"><input type="hidden" id="ItemId" />
+<input type="text" id="UpateQuanity" class="form-controll" />
+<input type="hidden" id="Update_type" /></div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right "><label>@RHome.UnitPrice</label></div>
+                            <div class="col-md-8 position-float-right"><input type="text" id="UnitPrice" class="form-controll" />
+<input type="hidden" id="UnitID" />
+<input type="hidden" id="ItemType" />
+</div>
+                        </div>
+                       
+                    
+                       
+                     
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateOrder();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Update Service Quantity Modal *@
+<div id="UpdateServiceQuantity" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row updatequantity">
+                    <div class="col-sm-12">
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right"><label>@RHome.POQuantityReceived</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="hidden" id="ItemIdService" />
+                                <input type="text" id="UpateQuanityService" class="form-controll" />
+                                <input type="hidden" id="Update_typeService" />
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right "><label>@RHome.UnitPrice</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" id="UnitPriceService" class="form-controll" />
+                                <input type="hidden" id="UnitIDService" />
+                                <input type="hidden" id="ItemTypeService" />
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateServiceOrder();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Update Asset Quantity Modal *@
+<div id="UpdateAssetQuantity" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row updatequantity">
+                    <div class="col-sm-12">
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right"><label>@RHome.POQuantityReceived</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="hidden" id="ItemIdAsset" />
+                                <input type="text" id="UpateQuanityAsset" class="form-controll" />
+                                <input type="hidden" id="Update_typeAsset" />
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-4 position-float-right "><label>@RHome.UnitPrice</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" id="UnitPriceAsset" class="form-controll" />
+                                <input type="hidden" id="UnitIDAsset" />
+                                <input type="hidden" id="ItemTypeAsset" />
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="UpdateAssetOrder();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Update Charges Modal *@
+<div id="UpdateCharges" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close with-close-btn" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row updatequantity">
+                    <div class="col-sm-10">
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right"><label>@RHome.POFare</label></div>
+                            <div class="col-md-8 position-float-right">                                
+                                <input type="text" maxlength="10" id="FarePrice" class="form-controll" />                              
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right "><label>@RHome.POLabor</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" maxlength="10" id="LaborPrice" class="form-controll" />                               
+                                
+                            </div>
+                        </div>
+
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right "><label>@RHome.POCommission</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" maxlength="10" id="CommissionPrice" class="form-controll" />
+
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right "><label>@RHome.POMiscellaneous</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" maxlength="10" id="MiscellaneousPrice" class="form-controll" />
+
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-2 position-float-right "><label>@RHome.IssuanceDiscount</label></div>
+                            <div class="col-md-8 position-float-right">
+                                <input type="text" maxlength="10" id="Discount" class="form-controll" />
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="updateChargesagainstPONum();" class="modalok ">@RHome.Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/x-kendo-template" id="ApproveTemplete">
+    <div class="@RtlClass">
+        <div class="ApproveItemgrid inner-grid"></div>
+    </div>
+
+</script>
+<script type="text/x-kendo-template" id="ApproveOrderTemplate">
+    # var ItemType = '';#
+    # if (ItemTypes == 'Services'){#
+    #ItemType = "UpdateServices(this)";#
+    #}else if (ItemTypes == 'Goods') {#
+    #ItemType = "UpdateItem(this)";#
+    #}else if (ItemTypes == 'Repair') {#
+    #ItemType = "UpdateAsset(this)";#
+    #} #
+    <tr class="pointer table" data-id="#:PurchaseOrderDetailId #" >
+        <td class="td-urdu-direction" align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:Name#">#:Name#</td>
+        <td class="td-urdu-direction" align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:ItemWiseComment#">#:ItemWiseComment#</td>
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:ApprovedQuantity#">#:ApprovedQuantity#</td>
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:ReceivedQuantity#">#:ReceivedQuantity#</td>
+     
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:Rate#">#:Rate#</td>
+        <td align="center" valign="middle" data-ItemId="#:PurchaseOrderDetailId #" title="#:NewRate#">#:NewRate#</td>
+        @*<td align="center" valign="middle" title="#:ItemTypes#">#:ItemTypes#</td>*@
+        <td class="text-rightuser innergrid-action-btn" style="display:@Display">
+           
+            <span class="messageicon newmsgicon" title="@RHome.Edit" data-rate="#:Rate#" data-type="Approve" data-UnitId="#:ItemId#" onclick=#:ItemType#><img src="../../images/edit-icon.svg"></span>
+            @*<span class="newmsgicon approveicon" id="Received" title="@RHome.PORecevied" data-status='Received' data-itemid="#:PurchaseOrderDetailId #" data-IdperItem='#:ItemId #' data-OrderID='#: PurchaseOrderMasterID #' onclick="ConfirmUpdateItem(this)"><img src="../../images/receive-icon.png"></span>
+            <span class="messageicon newmsgicon bg-red reejectiicon" id="Pending" title="@RHome.RoPending" data-status='Pending' data-itemid="#:PurchaseOrderDetailId #" data-IdperItem='#:ItemId #'  data-OrderID='#: PurchaseOrderMasterID #' onclick="ConfirmUpdateItem(this)"><img src="../../images/pending-icon.png"></span>*@
+            <span class="messageicon newmsgicon bg-red" title="@RHome.Delete" data-itemid="#:PurchaseOrderDetailId #" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+        </td>
+        <input class="PurchaseDetailId" type="hidden" />
+     
+
+    </tr>
+
+</script>
+
+<script>
+
+    var POQuantiyOrder = '@RHome.POQuantiyOrder';
+    var POTotal = '@RHome.POTotal';
+    var POOldRate = '@RHome.POOldRate';
+    var PONewRate = '@RHome.PONewRate';
+    var PORequestNo = '@RHome.PORequestNo';
+    var POItem = '@RHome.POItemTitle';
+    var POOrderDate = '@RHome.POOrderDate';
+    var Action = '@RHome.Action';
+    var POItemName = '@RHome.POItemName';
+    var PORecevied = '@RHome.PORecevied';
+    var POReject = '@RHome.POReject'
+    var POStatusConfirmMsg = '@RHome.POStatusConfirmMsg'
+    var POOrderConfirmMsg = '@RHome.POOrderConfirmMsg'
+    var PORequestedBy = '@RHome.PORequestedBy'
+    var POApprovedBy = '@RHome.POApprovedBy'
+    var POApproveQuantity = '@RHome.POApproveQuantity'
+    var POReceiveQuantity = '@RHome.POQuantityReceived'
+    var POReceivedOrderMsg = '@RHome.POReceivedOrderMsg'
+    var POReceivedOrderItemMsg = '@RHome.POReceivedOrderItemMsg'
+    var POOrderItemPendingMsg = '@RHome.POOrderItemPendingMsg'
+    var PrintTitle = '@RHome.Print'
+    var Edit = '@RHome.Edit'
+    var POOrderNo = '@RHome.POOrderNo'
+    var ViewMode = '@Display';
+    var NoRecordFound = '@RHome.NoRecordFound';
+    var itemDeletemsg = '@RHome.ItemDeleteMsg'
+    var Culture = '@Culture';
+    var ItemWiseDetail = '@RHome.ItemWiseDetail';
+    var Fare = '@RHome.POFare';
+    var Labor = '@RHome.POLabor';
+    var Commission = '@RHome.POCommission';
+    var Misc = '@RHome.POMiscellaneous'
+    var OrderTotal = '@RHome.POOrderTotal'
+    var TotalDiscount = '@RHome.IssuanceDiscount'
+    var SupplierTitle = '@RHome.SupplierTitle'
+    var RequestPurchaseNo = '@RHome.RequestPurchaseNo'
+</script>
+<script src="~/Scripts/PuchaseOrder/ApproveOrderList.js"></script>
+
+

@@ -1,0 +1,249 @@
+﻿@model BusinessObject.Module.LedgerAccount.AccountLedgerTransfer
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    ViewBag.Title = RHome.LedgerAccTransfer;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "show";
+        ActionbuttonDiv = "col-lg-6 col-md-6";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-6";
+    }
+}
+
+<div class="row">
+    @using (Ajax.BeginForm("GLAccTransferAddEdit", "Account", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveGLAccountTransfer", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(model => Model.GLAccountTransfer.GLAcc_Transfer_ID)
+        @Html.HiddenFor(model => Model.GLAccountTransfer.GLAcc_Transfer_ID)
+
+        <div class="@ActionbuttonDiv col-sm-12">
+            <div class="row page-title">
+                <h2 class="col-md-5 col-sm-6 pageheading position-float-right" id="lbl_Heading">@RHome.Debit</h2>
+                <h2 class="col-md-3 col-sm-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+                <div class="col-md-4 col-sm-6 textright position-float-left">
+                    <span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveGLAccTransfer()" data-priv="true" id="CashTransferDetailsSave" title="@RHome.Save"><img src="~/Images/tick-symbol.svg"></span>
+                    <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 addrep position-float-right">
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAcc_Transfer_Code, new { data_required = "false", @id = "GLAccTransferCode", @class = "input__field input__field--yoshiko notChanged alpha-only", autocomplete = "off", @readonly = true })
+
+                                <label class="input__label input__label--yoshiko" for="First Name">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @if (Model.GLAccountTransfer != null && Model.GLAccountTransfer.GLAcc_Transfer_DateTime != null)
+                                {
+                                    @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAcc_Transfer_DateTime, new { @id = "GLAccTransferDateTime", @class = "input__field input__field--yoshiko notChanged ", @readonly = true })
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAcc_Transfer_DateTime, new { @id = "GLAccTransferDateTime", @class = "input__field input__field--yoshiko notChanged ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                                } <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                                </label>
+                            </span>
+                        </div>
+
+                        <div id="div_NIC1" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAccountNumberFrom, new { data_required = "true", @id = "GLAccountNumberFrom", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 10, onkeyup = "FetchAccountNumber(this.value);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber*">@RHome.AcctNumber*</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAccountTitleFrom, new { data_required = "true", @id = "GLAccountTitleFrom", @class = "input__field input__field--yoshiko notChanged  no-numbers", @maxlength = 50, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4  position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAmount, new { data_required = "true", @id = "GLAmount", @class = "input__field input__field--yoshiko notChanged no-letters", onkeyup = "AmountCopy(this.value);", @maxlength = 10 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount*">@RHome.Amount*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.GLAccountTransfer.GLCurrencyID, new SelectList(Model.Currency, "CurrencyID", "CurrencyCode"), "--Select--", new { @id = "CurrencyID", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom pointernone", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Currency"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountBalance, new { @id = "GLAccountBalance", @class = "input__field input__field--yoshiko notChanged disablefield", @maxlength = 15, @readonly = true })
+
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AccountBalance">@RHome.AccountBalance</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLPurpose, new { @id = "GLPurpose", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Reason">@RHome.Reason</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row page-title" style="height:50px;">
+                        <h2 class="col-md-8 pageheading position-float-right" id="lbl_Heading" style="margin-top:7px;">@RHome.Credit</h2>
+                    </div>
+                    <div class="row">
+                        <div id="div_NIC1" class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAccountNumberTo, new { data_required = "true", @id = "GLAccountNumberTo", @class = "input__field input__field--yoshiko notChanged", @maxlength = 10, onkeyup = "FetchAccountNumber2(this.value);" })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctNumber*">@RHome.AcctNumber*</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAccountTitleTo, new { data_required = "true", @id = "GLAccountTitleTo", @class = "input__field input__field--yoshiko notChanged  no-letters", @maxlength = 15, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.AcctTitle">@RHome.AcctTitle</span>
+                                </label>
+                            </span>
+                        </div>
+                        <div class="col-md-4  position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLAmount, new { @id = "Amount2", @class = "input__field input__field--yoshiko no-letters ", @maxlength = 10, @readonly = true })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Amount">@RHome.Amount</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.DropDownListFor(model => Model.GLAccountTransfer.GLCurrencyID, new SelectList(Model.Currency, "CurrencyID", "CurrencyCode"), "--Select--", new { @id = "CurrencyID2", @class = "input__field input__field--yoshiko selectuser3 addselect notChanged kendo-dropdown-custom pointernone", autocomplete = "off" })
+                                <span class="input__label-content input__label-content--yoshiko selectlbldate kendo-dropdown-label-custom" data-content="@RHome.Currency"></span>
+                            </span>
+                        </div>
+                        <div class="col-md-4 position-float-right">
+                            <span class="input input--yoshiko">
+                                @Html.TextBoxFor(model => Model.GLAccountTransfer.GLPurpose_Credit, new { @id = "GLPurpose_Credit", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                                <label class="input__label input__label--yoshiko" for="Phone Number">
+                                    <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Reason">@RHome.Reason</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="CustomAlertCashTransferDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomCashTransferAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{var CashTransferID = ""; var CashTransferType = ""; var PageType = "";}
+@if (Model.GLAccountTransfer != null)
+{
+    CashTransferID = Model.GLAccountTransfer.GLAcc_Transfer_ID.ToString();
+    CashTransferType = Model.GLAccountTransfer.GLAcc_Transfer_ID.ToString();
+    PageType = Model.type;
+}
+
+<script>
+    var CashTransferID_ = '@CashTransferID';
+    var CashTransferCode_ = '@CashTransferType';
+    var Culture = '@Culture';
+
+    var Required = '@RHome.Required';
+    var EmailFormatmsg = '@RHome.EmailFormatMsg'
+    var DocTitle = '@RHome.UnitTitle'
+    var DocDate = '@RHome.UploadedDate'
+    var createdby = '@RHome.UploadedBy'
+    var DocMsg = '@RHome.DocumentUploadMsg'
+    var DocConfirmMsg = '@RHome.DocConfirmMsg'
+    var Action = '@RHome.Action'
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg'
+    var NicValidMsg = '@RHome.NicValidMsg'
+    var PageType_ = '@PageType';
+</script>
+
+<script src="~/Scripts/LedgerAccount/GLAccTransferAddEdit.js"></script>

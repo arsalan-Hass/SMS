@@ -1,0 +1,130 @@
+﻿@{
+    ///CashTransferList
+    ViewBag.Title = RHome.CashTransfer;
+    //var LanguageValue = Request.Cookies["LangForMultiLanguageDemo"].Value;
+    var RtlClass = "";
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        RtlClass = "k-rtl";
+    }
+}
+
+<div class="row page-title">
+    <div class="position-float-right col-md-6  col-lg-6 col-sm-12">        <h2 class="pageheading"> @RHome.CashTransfer</h2></div>
+
+    <div class="position-float-left col-md-6 col-lg-6 col-sm-7 textright">
+        <a href="~/Accounts/CashTransferAddEdit"> <span class="addicon webprductsicon tickicon webprductsiconenroll" data-priv="true" title="@RHome.Add"><img src="~/Images/plus-symbol.svg"></span></a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 tableprntdiv data-tables">
+        <div class="@RtlClass">
+            <div id="DivListCashTransfer"></div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomAlertCashTransferDelete" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomCashTransferAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="CashTransferListTemplate">
+
+    <tr class="pointer table" data-id="#:Acc_Transfer_ID#">
+        <td align="center" valign="middle" data-ItemId="#:Acc_Transfer_ID#" onclick="CashTransferClickEvent(this)" title="#:Acc_Transfer_Code#">#:Acc_Transfer_Code#</td>
+        <td align="center" valign="middle" data-ItemId="#:Acc_Transfer_ID#" onclick="CashTransferClickEvent(this)" title="#:AccountNumberFrom#">#:AccountNumberFrom#</td>
+        <td align="center" valign="middle" data-ItemId="#:Acc_Transfer_ID#" onclick="CashTransferClickEvent(this)" title="#:AccountTitleFrom#">#:AccountTitleFrom#</td>
+        <td align="center" valign="middle" data-ItemId="#:Acc_Transfer_ID#" onclick="CashTransferClickEvent(this)" title="#:AccountNumberTo#">#:AccountNumberTo#</td>
+        <td align="center" valign="middle" data-ItemId="#:Acc_Transfer_ID#" onclick="CashTransferClickEvent(this)" title="#:AccountTitleTo#">#:AccountTitleTo#</td>
+        <td align="center" valign="middle" data-ItemId="#:Acc_Transfer_ID#" onclick="CashTransferClickEvent(this)" title="#:Currency#">#:CurrencyCode#</td>
+
+        <td align="center" valign="middle" data-ItemId="#:Acc_Transfer_ID#" onclick="CashTransferClickEvent(this)" title="#:Amount#">#:Amount#</td>
+
+        <td class="text-rightuser rtl-float" style="padding-left:1em">
+            <span class="messageicon newmsgicon" title="@RHome.View"><img src="../../Images/eye-1.svg" data-ItemId="#:Acc_Transfer_ID#" onclick="CashTransferClickEvent(this)"></span>
+            <span class="messageicon iconcsschange newmsgicon" title="@RHome.Edit" data-ItemId="#:Acc_Transfer_ID#" onclick="CashWithDrawalClickEventEdit(this)"><img src="../../Images/edit-icon.svg"></span>
+            <span class="messageicon iconcsschange newmsgicon bg-red" title="@RHome.Delete" data-ItemId="#:Acc_Transfer_ID#" onclick="ConfirmDeleteCashTransfer(this)"><img src="../../Images/close.svg"></span>
+        </td>
+        <input class="Acc_Transfer_ID" type="hidden" value="#:Acc_Transfer_ID#" />
+    </tr>
+</script>
+<script>
+
+    var Acc_Transfer_Code = "@RHome.SystemCode";
+    var AccountTitleFrom = "@RHome.DebitTitle";
+    var AccountNumberFrom = "@RHome.DebitAccount";
+    var AccountTitleTo = "@RHome.CreditTittle";
+    var AccountNumberTo = "@RHome.CreditAccount";
+    var Currency = "@RHome.Currency";
+    var Amount = "@RHome.Amount";
+
+    var NIC = "@RHome.NIC";
+    var Email = "@RHome.Email";
+    var Mobile = "@RHome.Mobile";
+    var itemCreateddate = "@RHome.CreatedDate";
+    var itemCreatedby = "@RHome.Createdby";
+    var itemModifieddate = "@RHome.ModifiedDate";
+    var itemModifiedby = "@RHome.Modifiedby";
+    var DeleteMsg = "@RHome.ItemDeleteMsg"
+    var ConfirmDeleteMsg = "@RHome.ItemDeleteMsg"
+    @*var Atleastone = "@RHome.OneCashTransfer"*@
+    var updateMsg = "@RHome.Empupdate"
+    var CashTransferDeleteMsg = "@RHome.EmpDelete"
+    var Action = "@RHome.Action"
+    var Select = "@RHome.Select"
+    var AlreadyMsg = '@RHome.AlreadyMsg'
+    var UserUpdate = "@RHome.UserUpdate";
+    var UserAddMsg = "@RHome.UserAddMsg";
+    var NoRecordFound = '@RHome.NoRecordFound'
+</script>
+<script src="~/Scripts/Accounts/CashTransferList.js"></script>

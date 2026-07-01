@@ -1,0 +1,527 @@
+﻿@model BusinessObject.Module.VisitorInfo.CraftsmanInfo
+
+@{
+    var DivShow = "";
+    var ActionbuttonDiv = "";
+    var TxtDiv = "";
+    var Culture = "";
+    var RtlClass = "";
+    ViewBag.Title = RHome.AddCraftsmanInfoTitle;
+    Entity.User user_ = (Entity.User)Session[REPPortal.Properties.Resources.AdminSessionUsers];
+    var UserID = user_.UserID;
+    if (ViewBag.Page == "Edit")
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-12";
+    }
+    else
+    {
+        DivShow = "none";
+        ActionbuttonDiv = "col-lg-12 col-md-12";
+        TxtDiv = "col-md-12";
+    }
+    if (Session["Lang"].ToString() == "ur-PK")
+    {
+        Culture = "Urdu";
+        RtlClass = "k-rtl";
+    }
+
+}
+<div class="row">
+    @using (Ajax.BeginForm("CraftsmanInfoAddEdit", "VisitorInfo", new AjaxOptions { HttpMethod = "GET" }, new { @id = "frmSaveCraftsmanInfo", enctype = "multipart/form-data", autocomplete = "off" }))
+    {
+
+        @Html.HiddenFor(model => Model.CraftsmanInfoMaster.CraftsmanInfoID)
+        <div class="row page-title">
+            <h2 class="col-md-6 pageheading position-float-right" id="lbl_Heading">@ViewBag.Heading</h2>
+            <div class="col-md-6 position-float-left">
+                <a href="#/" onclick="UnsaveChanges()" data-priv="true" title="@RHome.Cancel"> <span class="closeicon webprductsiconenroll webprductsicon"><img src="~/Images/close2.svg"></span></a>
+                <a href="#/" id="btnDone" data-status='Approve' onclick="SaveCraftsmanInfo();" title="@RHome.Save" data-View="Disbale"> <span class="addicon webprductsiconenroll webprductsicon"><img src="~/Images/tick-symbol.svg"></span></a>
+                @*<span class="addicon webprductsicon tickicon webprductsiconenroll" onclick="SaveCraftsmanInfo();" title="@RHome.Save" data-View="Disbale"><img src="~/Images/plus-symbol.svg"></span>*@
+            </div>
+        </div>
+
+        <div class="row">
+            <input type="file" id="file-input" name="file-input" onchange="encodeImagetoBase64(this)" style="display:none" />
+            <div class="col-md-4 position-float-right displayflex">
+                <h2>@RHome.ProfilePhoto</h2>
+                <div id="container" class="imgcontainer widthheight150" onmouseover="imageDelete('check')" onmouseout="imageDelete('hide')">
+                    <div class="box">
+                        <div class="progress"></div>
+                    </div>
+                    <div class="v-align">
+                        <div class="arrow"></div>
+                    </div>
+                    <img id="image-holder" class="image-holder notChanged" src="@ViewBag.ImageData">
+                    @Html.HiddenFor(model => Model.PictureSrc, new { @class = "notChanged" })
+                </div>
+                <div class="delpic" onmouseover="imageDelete('check')" onmouseout="imageDelete('hide')" onclick="$('#PictureDeleteModal').modal('show')"></div>
+                <div class="removeprofileimg"><span><img src="~/Images/close2.svg"></span></div>
+            </div>
+            <div class="col-md-4">
+                <div>
+                    <span class="input input--yoshiko">
+                        @if (Model.CraftsmanInfoMaster != null && Model.CraftsmanInfoMaster.CreatedAt != null)
+                        {
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanDate, new { @id = "CraftsmanDate", @class = "input__field input__field--yoshiko disablefield ", @readonly = true })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanDate, new { data_required = "true", @id = "_CraftsmanDate", @class = "input__field input__field--yoshiko disablefield ", @Value = @DateTime.Now.ToString("dd/MM/yyyy  h:mm tt"), @readonly = true })
+                        }
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Date">@RHome.Date</span>
+                        </label>
+                    </span>
+                </div>
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanNIC, new { data_required = "true", @id = "CraftsmanNIC", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 14, onkeyup = "FetchCraftsmanNIC(this.value);" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.NIC">@RHome.NIC</span>
+                        </label>
+                    </span>
+                </div>
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanFatherName, new { @id = "CraftsmanFatherName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Father*">@RHome.Father*</span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanCode, new { data_required = "false", @id = "CraftsmanCode", @class = "input__field input__field--yoshiko disablefield", autocomplete = "off", @readonly = true })
+                        <label class="input__label input__label--yoshiko" for="First Name">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.SystemCode">@RHome.SystemCode</span>
+                        </label>
+                    </span>
+                </div>
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanPhoneNumber, new { data_required = "true", @id = "CraftsmanPhoneNumber", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 12, onkeyup = "FetchCraftsmanPhoneNumber(this.value);" })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.PhoneNumber">@RHome.PhoneNumber</span>
+                        </label>
+                    </span>
+                </div>
+                <div>
+                    <span class="input input--yoshiko">
+                        @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.ContractorName, new { data_required = "true", @id = "CraftsmanName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                        <label class="input__label input__label--yoshiko" for="Phone Number">
+                            <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ContractorName*">@RHome.ContractorName*</span>
+                        </label>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8  position-float-right" style="margin-top: -25px;">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanAddress, new { data_required = "false", @id = "CraftsmanAddress", @class = "input__field input__field--yoshiko notChanged", @maxlength = 100 })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Address*">@RHome.Address*</span>
+                    </label>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CityName, new { @id = "CityName", data_required = "false", @class = "input__field input__field--yoshiko notChanged" })
+                    <label class="input__label input__label--yoshiko " for="Email">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CityName">@RHome.CityName</span>
+                    </label>
+                </span>
+            </div>
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanArrivalDate, new { @id = "CraftsmanArrivalDate", @class = "input__field input__field--yoshiko notChanged datepicker2", autocomplete = "off" })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ArrivalDate">@RHome.ArrivalDate</span>
+                    </label>
+                </span>
+            </div>
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanReturnDate, new { @id = "CraftsmanReturnDates", @class = "input__field input__field--yoshiko notChanged datepicker2", autocomplete = "off" })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.ReturnDate">@RHome.ReturnDate</span>
+                    </label>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.HostName, new { @id = "HostName", data_required = "false", @class = "input__field input__field--yoshiko notChanged" })
+                    <label class="input__label input__label--yoshiko " for="Email">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Host">@RHome.Host</span>
+                    </label>
+                </span>
+            </div>
+            <div class="col-md-8  position-float-right">
+                <span class="input input--yoshiko">
+                    @Html.TextBoxFor(model => Model.CraftsmanInfoMaster.CraftsmanGoodTrust, new { @id = "CraftsmanGoodTrust", data_required = "false", @maxlength = "12", @class = "input__field input__field--yoshiko notChanged" })
+                    <label class="input__label input__label--yoshiko" for="Phone Number">
+                        <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.POObservation">@RHome.POObservation</span>
+                    </label>
+                </span>
+            </div>
+            
+        </div>
+
+        <div class="row" id="div_ForOfficeUse">
+            <div class="row page-title">
+                <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.AddDetailCraftsmanPerson</h2>
+                <div class="col-md-2 position-float-left">
+                    <a class="btn btn-primary pull-right rtl-float add-CraftsmanInfoDetails  webprductsicon" data-priv="true" data-added="0"> <i class="glyphicon glyphicon-plus pull-right rtl-float"></i></a>
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl_posts_CraftsmanInfoDetails">
+                <thead>
+                    <tr>
+                        <th class="text-align-ur">#</th>
+                        <th class="text-align-ur">@RHome.LabourName</th>
+                        <th class="text-align-ur">@RHome.Father</th>
+                        <th class="text-align-ur">@RHome.PhoneNumber</th>
+                        <th class="text-align-ur">@RHome.CityName</th>
+                        <th class="text-align-ur">@RHome.Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl_posts_body_CraftsmanInfoDetails">
+                    @if (Model.CraftsmanInfoDetails != null)
+                    {
+                        for (int i = 0; i < Model.CraftsmanInfoDetails.Count; i++)
+                        {
+                            @Html.HiddenFor(model => Model.CraftsmanInfoDetails[i].CraftsmanInfoDetailID)
+                    <tr id="rec2-@(i + 1)">
+                        <td><span class="sn2">@(i + 1)</span>.</td>
+
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[i].CraftsmanLabourName, new { data_required = "false", @id = "CraftsmanLabourName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[i].CraftsmanLabourFatherName, new { data_required = "false", @id = "CraftsmanLabourFatherName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[i].CraftsmanLabourPhoneNumber, new { data_required = "false", @id = "CraftsmanLabourPhoneNumber", @class = "input__field input__field--yoshiko notChanged no-numbers" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[i].CraftsmanLabourCityName, new { data_required = "false", @id = "CraftsmanLabourCityName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+
+                        <td><a class="btn btn-xs delete-CraftsmanInfoDetails webprductsicon " data-priv="true" id="@Model.CraftsmanInfoDetails[i].CraftsmanInfoDetailID" data-id="@(i + 1)"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr id="rec2-1">
+                            <td><span class="sn2">1</span>.</td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[0].CraftsmanLabourName, new { data_required = "false", @id = "CraftsmanLabourName", @class = "input__field input__field--yoshiko notChanged" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[0].CraftsmanLabourFatherName, new { data_required = "false", @id = "CraftsmanLabourFatherName", @class = "input__field input__field--yoshiko notChanged" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[0].CraftsmanLabourPhoneNumber, new { data_required = "false", @id = "CraftsmanLabourPhoneNumber", @class = "input__field input__field--yoshiko notChanged" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[0].CraftsmanLabourCityName, new { data_required = "false", @id = "CraftsmanLabourCityName", @class = "input__field input__field--yoshiko notChanged" })
+                            </td>
+
+                            <td><a class="btn btn-xs delete-CraftsmanInfoDetails webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div style="display:none;">
+                <table id="sample_table_CraftsmanInfoDetails">
+                    <tr id="">
+                        <td><span class="sn2"></span>.</td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[0].CraftsmanLabourName, new { data_required = "false", @id = "CraftsmanLabourName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[0].CraftsmanLabourFatherName, new { data_required = "false", @id = "CraftsmanLabourFatherName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[0].CraftsmanLabourPhoneNumber, new { data_required = "false", @id = "CraftsmanLabourPhoneNumber", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetails[0].CraftsmanLabourCityName, new { data_required = "false", @id = "CraftsmanLabourCityName", @class = "input__field input__field--yoshiko notChanged" })
+                        </td>
+                        <td><a class="btn btn-xs delete-CraftsmanInfoDetails webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                </table>
+            </div>
+            @*<div class="row">
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetail.CraftsmanRelationShip, new { data_required = "true", @id = "CraftsmanRelationShip", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.RelationshipCraftsman*">@RHome.RelationshipCraftsman*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-4 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetail.CraftsmanRelationShipName, new { data_required = "true", @id = "CraftsmanRelationShipName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CraftsmanName*">@RHome.CraftsmanName*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-2 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetail.CraftsmanRelationShipFatherName, new { data_required = "true", @id = "CraftsmanRelationShipFatherName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.Father*">@RHome.Father*</span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="col-md-2 position-float-right">
+                        <span class="input input--yoshiko">
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoDetail.CraftsmanRelationShipCityName, new { @id = "CraftsmanRelationShipCityName", @class = "input__field input__field--yoshiko notChanged ", @maxlength = 30 })
+                            <label class="input__label input__label--yoshiko" for="Phone Number">
+                                <span class="input__label-content input__label-content--yoshiko" data-content="@RHome.CityName*">@RHome.CityName*</span>
+                            </label>
+                        </span>
+                    </div>
+                </div>*@
+        </div>
+
+
+        @*<div class="row page-title" style="margin-top: 0px;">
+                <div class="position-float-right col-md-6  col-lg-6 col-sm-12">
+                    <h2 class="pageheading">@RHome.DetailGusetPerson</h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 tableprntdiv data-tables @RtlClass">
+                    <div>
+                        <div id="PurchaseDetailgrid"></div>
+                    </div>
+                    <div id="NoResultonFilter" style="display:none"><h1>No Records Founds</h1></div>
+                </div>
+
+            </div>*@
+
+        <div class="row">
+            <div class="row page-title">
+                <h2 class="col-md-8 pageheading " id="lbl_Heading">@RHome.DetailsLuggageCraftsmanList</h2>
+                <div class="col-md-2 position-float-left">
+                    <a class="btn btn-primary pull-right rtl-float add-CraftsmanInfoItemDeatils  webprductsicon" data-priv="true" data-added="0"> <i class="glyphicon glyphicon-plus pull-right rtl-float"></i></a>
+
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl_posts_CraftsmanInfoItemDeatils">
+                <thead>
+                    <tr>
+                        <th class="text-align-ur">#</th>
+                        <th class="text-align-ur">@RHome.ItemName</th>
+                        <th class="text-align-ur">@RHome.TotalNoofItem</th>
+                        <th class="text-align-ur">@RHome.GoodsTrust</th>
+                        <th class="text-align-ur">@RHome.EquipmentIncluded</th>
+                        <th class="text-align-ur">@RHome.Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tbl_posts_body_CraftsmanInfoItemDeatils">
+                    @if (Model.CraftsmanInfoItemDeatils != null)
+                    {
+                        for (int i = 0; i < Model.CraftsmanInfoItemDeatils.Count; i++)
+                        {
+                            @Html.HiddenFor(model => Model.CraftsmanInfoItemDeatils[i].CraftsmanInfoItemDetailID)
+                    <tr id="recGI2-@(i + 1)">
+                        <td><span class="sn2">@(i + 1)</span>.</td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoItemDeatils[i].CraftsmanInfoItemName, new { data_required = "false", @id = "CraftsmanInfoItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 30 })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoItemDeatils[i].CraftsmanInfoQuantity, new { data_required = "false", @id = "CraftsmanInfoQuantity", @class = "input__field input__field--yoshiko notChanged", @maxlength = 4, @onkeypress = "return DigitsOnly(event)" })
+                        </td>
+                        <td class="col-md-1 position-float-right">
+                            @Html.CheckBoxFor(model => Model.CraftsmanInfoItemDeatils[i].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                        </td>
+                        <td class="col-md-1 position-float-right">
+                            @Html.CheckBoxFor(model => Model.CraftsmanInfoItemDeatils[i].IsEquipmentIncluded, new { data_required = "false", @id = "IsEquipmentIncluded", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                        </td>
+
+                        <td><a class="btn btn-xs delete-CraftsmanInfoItemDeatils webprductsicon " data-priv="true" id="@Model.CraftsmanInfoItemDeatils[i].CraftsmanInfoItemDetailID" data-id="@(i + 1)"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                        }
+                    }
+                    else
+                    {
+                <tr id="recGI2-1">
+                    <td><span class="sn2">1</span>.</td>
+                    <td>
+                        @Html.TextBoxFor(model => Model.CraftsmanInfoItemDeatils[0].CraftsmanInfoItemName, new { data_required = "false", @id = "CraftsmanInfoItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 30 })
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => Model.CraftsmanInfoItemDeatils[0].CraftsmanInfoQuantity, new { data_required = "false", @id = "CraftsmanInfoQuantity", @class = "input__field input__field--yoshiko notChanged", @maxlength = 4, @onkeypress = "return DigitsOnly(event)" })
+                    </td>
+                    <td class="col-md-1 position-float-right">
+                        @Html.CheckBoxFor(model => Model.CraftsmanInfoItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                    </td>
+                    <td class="col-md-1 position-float-right">
+                        @Html.CheckBoxFor(model => Model.CraftsmanInfoItemDeatils[0].IsEquipmentIncluded, new { data_required = "false", @id = "IsEquipmentIncluded", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                    </td>
+                    <td><a class="btn btn-xs delete-CraftsmanInfoItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+
+                </tr>
+                    }
+                </tbody>
+            </table>
+            <div style="display:none;">
+                <table id="sample_table_CraftsmanInfoItemDeatils">
+                    <tr id="">
+                        <td><span class="sn2"></span>.</td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoItemDeatils[0].CraftsmanInfoItemName, new { data_required = "false", @id = "CraftsmanInfoItemName", @class = "input__field input__field--yoshiko notChanged no-numbers", @maxlength = 30 })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => Model.CraftsmanInfoItemDeatils[0].CraftsmanInfoQuantity, new { data_required = "false", @id = "CraftsmanInfoQuantity", @class = "input__field input__field--yoshiko notChanged", @maxlength = 4, @onkeypress = "return DigitsOnly(event)" })
+                        </td>
+                        <td class="col-md-1 position-float-right">
+                            @Html.CheckBoxFor(model => Model.CraftsmanInfoItemDeatils[0].IsGoodTrust, new { data_required = "false", @id = "IsGoodTrust", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                        </td>
+                        <td class="col-md-1 position-float-right">
+                            @Html.CheckBoxFor(model => Model.CraftsmanInfoItemDeatils[0].IsEquipmentIncluded, new { data_required = "false", @id = "IsEquipmentIncluded", style = "display: block;width: 30px;height: 30px;position: relative;right: 20px;" })
+                        </td>
+                        <td><a class="btn btn-xs delete-CraftsmanInfoItemDeatils webprductsicon " data-priv="true" id="0" data-id="1"><i class="fa fa-trash-o" style="font-size:24px"></i></a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+<div id="ConfirmAlertOrder" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content  ">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="popuptext" id="divAlertMessage">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnYes" type="button" data-dismiss="modal" class="modalok" onclick="">@RHome.Yes</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <div class="btn-margin">
+                            <button id="btnNo" type="button" data-dismiss="modal" class="exportbtn">@RHome.No</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CustomCraftsmanInfoAlert" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divAlertMessage"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="btn-margin">
+                        <button id="btnOk" label="button" onclick="RedirectToList();" class="modalok ">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!--<script type="text/x-kendo-template" id="PurchaseDetailTemplate">
+
+
+<tr class="pointer table" data-id="#:CraftsmanInfoDetailID #">
+
+<td align="center" valign="middle" data-ItemId="#:CraftsmanInfoDetailID #" title="#:CraftsmanRelationShip#">#:CraftsmanRelationShip#</td>
+        <td align="center" valign="middle" data-ItemId="#:CraftsmanInfoDetailID #" title="#:CraftsmanRelationShipName#">#:CraftsmanRelationShipName#</td>
+        <td align="center" valign="middle" data-ItemId="#:CraftsmanInfoDetailID #" title="#:CraftsmanRelationShipFatherName#">#:CraftsmanRelationShipFatherName#</td>
+        <td align="center" valign="middle" data-ItemId="#:CraftsmanInfoDetailID #" title="#:CraftsmanRelationShipCityName#">#:CraftsmanRelationShipCityName#</td>
+
+
+       <td class="innergrid-action-btn">-->
+@*<span class="messageicon newmsgicon" title="@RHome.Edit" data-ItemMasterID="#:EmpWorkDailyBasisID #" data-itemid="#:CraftsmanInfoDetailID #" onclick="UpdateApprovalItem(this)"><img src="../../images/edit-icon.svg"></span>*@
+<!--<span class="messageicon newmsgicon bg-red" data-View="Disbale" title="@RHome.Delete" data-itemid="#:CraftsmanInfoDetailID #" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+        </td>
+        }
+        else{
+             <td class="innergrid-action-btn">
+             <span class="messageicon newmsgicon bg-red" data-View="Disbale" title="@RHome.Delete" data-itemid="#:CraftsmanInfoDetailID #" onclick="ConfirmDeleteOrder(this)"><img src="../../images/close.svg"></span>
+             </td>
+          }
+
+
+            <input class="PurchaseDetailId" type="hidden" value="#:CraftsmanInfoDetailID #" />
+
+</tr>
+
+</script>-->
+
+<script>
+   @*// var userid__ = '@Model.UserID';*@
+    var CheckView = '@ViewBag.Page';
+    var UnsaveChangesMsg = '@RHome.UnsaveChangesMsg';
+    var ProTitleMsgExist = '@RHome.ProTitleMsgExist'
+    var Culture = '@Culture';
+    var OrderId = '@ViewBag.MasterId';
+    var NoRecordFound = '@RHome.NoRecordFound';
+    var CraftsmanName = '@RHome.ContractorName';
+    @*var RelationshipCraftsman = '@RHome.RelationshipCraftsman';*@
+    var CityName = '@RHome.CityName';
+    var Father = '@RHome.Father';
+    var DurationOfTime = '@RHome.DurationOfTime';
+    var NatureOfWork = '@RHome.NatureOfWork';
+    var Approval = '@RHome.Approval';
+    var Priority = '@RHome.Priority';
+    var AddMsg = '@RHome.AddCraftsmanInfoMsg';
+    var UpdateMsg = '@RHome.UpdateCraftsmanInfoMsg';
+    var itemDeletemsg = '@RHome.ItemDeleteMsg'
+    var _UserID = @UserID;
+    var Edit = '@RHome.Edit';
+    var PrintTitle = '@RHome.Print';
+    var StartDate = '@RHome.StartDate';
+    var DateEnd = '@RHome.DateEnd';
+    var picturesSource = '@ViewBag.ImageData';
+    var ItemDeleteMsg = '@RHome.ItemDeleteMsg'
+
+
+</script>
+<script src="~/Scripts/VisitorInfo/CraftsmanInfoAddEdit.js"></script>
